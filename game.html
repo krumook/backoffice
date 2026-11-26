@@ -961,6 +961,55 @@ figure.msdemo figcaption{margin-top:6px;text-align:center;font:400 12px/1.4 "Jet
 .langbtn{position:absolute;right:12px;top:50%;transform:translateY(-50%);min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--ink);background:var(--cream);color:var(--ink);font:700 13px "DM Sans","Noto Sans Thai",sans-serif;cursor:pointer}
 .langbtn:hover{background:#f1f1ee}.langbtn:focus-visible{outline:3px solid #4f86cf;outline-offset:2px}
 @media(max-width:520px){.langbtn{right:6px;min-height:36px;padding:0 10px}}
+/* phone multiplayer */
+html.phonemode .site{display:none!important}
+#mpPhoneWrap{min-height:100vh;background:linear-gradient(#b6d0ec,#dfeaf6) fixed}
+.mpask input::-webkit-outer-spin-button,.mpask input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}.mpask input{-moz-appearance:textfield}
+.mptop{position:relative;background:#fffdf6;border-bottom:1px solid #efe6cc;text-align:center;padding:10px 12px}
+.mpmark{font:400 34px/1 "BBH Bogle","Mitr",sans-serif;letter-spacing:.02em}
+.mpmark span:nth-child(5n+1){color:#d63b30}.mpmark span:nth-child(5n+2){color:#ee5f9f}.mpmark span:nth-child(5n+3){color:#3fa45a}.mpmark span:nth-child(5n+4){color:#4f86cf}.mpmark span:nth-child(5n){color:#e8892f}.mpmark .w2{margin-left:.25em}
+.mptop .langbtn{right:8px}
+#mpPhone{max-width:520px;margin:0 auto;padding:18px 14px 40px}
+.mpcard{background:#fffdf6;border:4px solid #2f2f33;border-radius:22px;padding:20px;display:grid;gap:12px;text-align:center;box-shadow:0 8px 20px rgba(40,40,50,.14)}
+.mpcard.good{border-color:#3fa45a}.mpcard.bad{border-color:#d63b30}
+.mpcard h2{font:400 clamp(26px,7vw,34px)/1.15 "BBH Bogle","Mitr",sans-serif;margin:0}
+.mpgame{margin:0;font:600 12px "JetBrains Mono","Noto Sans Thai",monospace;letter-spacing:.08em;text-transform:uppercase;color:#5b5b63}
+.mpsub{margin:0;color:#5b5b63;font-size:17px}
+.mpnote{margin:0;font-weight:700}
+.mpme{margin:0;font:700 22px "DM Sans","Noto Sans Thai",sans-serif}
+.mpcard form{display:grid;gap:10px;text-align:left}
+.mpcard label{font-weight:600;color:#5b5b63}
+.mpcard input{font:700 22px "DM Sans","Noto Sans Thai",sans-serif;min-height:56px;border-radius:14px;border:2px solid #2f2f33;padding:0 14px;width:100%;background:#fff;color:#2f2f33}
+.mpask input{font-size:34px;text-align:center}
+.mpcard button{min-height:56px;border-radius:999px;border:2px solid #d63b30;background:#d63b30;color:#fff;font:700 15px "DM Sans","Noto Sans Thai",sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.mpcard button:disabled{opacity:.45;cursor:default}
+.mperr{background:#fde8ea;border:2px solid #d03b59;color:#8a1f33;border-radius:14px;padding:12px 14px;margin:0}
+.mpboard{list-style:none;margin:0;padding:0;display:grid;gap:6px;text-align:left}
+.mpboard li{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #e2e2e5;border-radius:12px;padding:8px 12px}
+.mpboard li.me{border-color:#4f86cf;background:#eef3fa}
+.mpboard .rk{font-weight:800;width:22px}.mpboard .nm{flex:1;font-weight:700}.mpboard .tm{font-weight:700}
+.tgmpscores{margin:0 0 6px;font-weight:600;color:#5b5b63}.tgmpscores b{color:#2f2f33}
+/* phone card arranging */
+.mptarget{font:700 18px "DM Sans","Noto Sans Thai",sans-serif}.mptarget b{display:inline-block;font-size:40px;margin-left:6px;vertical-align:middle}
+.mptiles{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.mpcard .mptile{min-height:64px;min-width:52px;padding:0 10px;border-radius:12px;font:800 26px "DM Sans",sans-serif;letter-spacing:0;border:3px solid #2f2f33;background:#fff;color:#2f2f33}
+.mpcard .mptile.o{background:#f1f1ee;min-width:44px}
+.mpcard .mptile.sel{border-color:#4f86cf;background:#dbe7f7;transform:translateY(-4px)}
+.mpcard .mptile:disabled{opacity:1}
+.mpres{margin:0;font:700 20px "DM Sans",sans-serif}.mpres.bad{color:#b0303b}.mpres small{font-size:15px;color:#5b5b63}
+/* host room panel */
+.mproom{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:18px;align-items:center;background:#fff;border:3px solid #2f2f33;border-radius:18px;padding:14px;margin:10px 0 14px}
+.mpqr svg{width:100%;height:auto;display:block}
+.mpcode{font:800 44px/1 "DM Sans",sans-serif;letter-spacing:.14em}
+.mplink{font-size:13px;color:#5b5b63;overflow-wrap:anywhere;margin:6px 0 10px}
+.mpcount{font-weight:700;margin:0 0 6px}
+.mpchips{display:flex;flex-wrap:wrap;gap:6px}
+.mpchip{background:#eef3fa;border:2px solid #4f86cf;border-radius:999px;padding:4px 12px;font-weight:700}
+.mpchip.away{opacity:.45}.mpwait{color:#5b5b63}
+@media(max-width:620px){.mproom{grid-template-columns:1fr;justify-items:center;text-align:center}.mpchips{justify-content:center}}
+.mpstatus{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
+.mpstatus span{border:2px solid #d4d4d8;background:#fff;border-radius:999px;padding:4px 12px;font-weight:700}
+.mpstatus span.out{opacity:.45;text-decoration:line-through}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -977,6 +1026,335 @@ figure.msdemo figcaption{margin-top:6px;text-align:center;font:400 12px/1.4 "Jet
   window.grSetLang=function(l){window.GR_LANG=l;try{localStorage.setItem('gr-lang',l)}catch(e){}window.grApplyLang();window.dispatchEvent(new CustomEvent('grlang',{detail:l}))};
   document.addEventListener('DOMContentLoaded',()=>{window.grApplyLang();const b=document.getElementById('grLang');if(b)b.onclick=()=>window.grSetLang(window.GR_LANG==='th'?'en':'th')});
   window.addEventListener('storage',e=>{if(e.key==='gr-lang'&&e.newValue&&e.newValue!==window.GR_LANG)window.grSetLang(e.newValue)});
+})();
+</script>
+<script>
+const HTML={"Everyone gets the same cards on their phone. Closest to the target scores a point, and hitting it exactly scores a bonus point. First to 7 wins.": "ทุกคนได้ไพ่ชุดเดียวกันในมือถือ ใครใกล้เป้าที่สุดได้ 1 คะแนน ถ้าตรงเป๊ะได้คะแนนโบนัส ใครได้ 7 คะแนนก่อนชนะ","Join on your phones": "เข้าร่วมด้วยมือถือ", "Everyone sees the grid on this screen and answers on their own phone. First right answer: 1 point. A wrong answer is out for that puzzle. Scores are shown at the end of the level.": "ทุกคนดูตารางบนจอนี้ และตอบในมือถือของตัวเอง ตอบถูกคนแรกได้ 1 คะแนน ตอบผิดหมดสิทธิ์ข้อนั้น คะแนนจะแสดงตอนจบระดับ", "Everyone sees the shape on this screen and answers on their own phone. First right answer: 1 point. A wrong answer is out for that shape. Scores are shown after 10 shapes.": "ทุกคนดูรูปทรงบนจอนี้ และตอบในมือถือของตัวเอง ตอบถูกคนแรกได้ 1 คะแนน ตอบผิดหมดสิทธิ์รูปนั้น คะแนนจะแสดงหลังครบ 10 รูป", "<b>Multiplayer:</b> everyone sees the puzzle on the big screen and answers on their own phone. First right answer scores.": "<b>ผู้เล่นหลายคน:</b> ทุกคนดูโจทย์บนจอใหญ่ และตอบในมือถือของตัวเอง ใครตอบถูกก่อนได้คะแนน", "Choose a level": "เลือกระดับ", "Change players": "เปลี่ยนผู้เล่น", "Play this level again": "เล่นระดับนี้อีกครั้ง", "Next level": "ระดับถัดไป", "Level complete": "จบระดับแล้ว","Target": "เป้าหมาย", "How to play": "วิธีเล่น", "<b>Fill every empty square.</b> A 3×3 grid uses the numbers 1 to 9, a 4×4 uses 1 to 16, and so on. Each number is used once.": "<b>เติมทุกช่องที่ว่าง</b> ตาราง 3×3 ใช้เลข 1 ถึง 9 ตาราง 4×4 ใช้ 1 ถึง 16 และต่อไปเรื่อยๆ แต่ละเลขใช้ได้ครั้งเดียว", "<b>The 1 is already placed</b> for you.": "<b>เลข 1 วางไว้ให้แล้ว</b>", "<b>Every row, every column and both diagonals</b> must add up to the same total: the <em>magic total</em>.": "<b>ทุกแถว ทุกคอลัมน์ และเส้นทแยงทั้งสองเส้น</b> ต้องรวมได้เท่ากัน เรียกว่า <em>ผลรวมมหัศจรรย์</em>", "<b>The magic total is shown at the top</b> (15 for a 3×3). Line sums turn green when they match it and red when they don't.": "<b>ผลรวมมหัศจรรย์แสดงอยู่ด้านบน</b> (ตาราง 3×3 คือ 15) ผลรวมแต่ละเส้นจะเป็นสีเขียวเมื่อตรง และเป็นสีแดงเมื่อไม่ตรง", "<b>Tap a square</b> and pick a number from the pad. Stuck? Use Hint or Undo.": "<b>แตะช่อง</b> แล้วเลือกเลขจากแป้น ติดอยู่? ใช้ คำใบ้ หรือ เลิกทำ", "I'm ready!": "พร้อมแล้ว!", "Choose a grid size": "เลือกขนาดตาราง", "Change size": "เปลี่ยนขนาด", "Magic!": "มหัศจรรย์!", "Same size again": "เล่นขนาดเดิมอีกครั้ง", "Next size": "ขนาดถัดไป", "Tap a square to choose a number for it. On a keyboard: arrows to move, type a number, Backspace to clear.": "แตะช่องเพื่อเลือกเลข ใช้คีย์บอร์ดได้: ลูกศรเพื่อเลื่อน พิมพ์เลข Backspace เพื่อลบ", "Undo": "เลิกทำ", "Clear square": "ลบช่องนี้", "Hint": "คำใบ้", "Restart": "เริ่มใหม่", "New puzzle": "โจทย์ใหม่", "Fill the grid using each number once so that every row, every column and both diagonals add up to the same total. Work out what that total must be and type it in the target box; the sums turn green when a line hits your target and red when it misses.": "เติมตารางโดยใช้แต่ละเลขครั้งเดียว ให้ทุกแถว ทุกคอลัมน์ และเส้นทแยงทั้งสองรวมได้เท่ากัน", "← Magic Square": "← Magic Square", "← Grid Games": "← เกมตาราง", "← Game Room": "← หน้าแรก", "<b>Fill every empty square</b> with a number. A 4×4 grid uses 1 to 4, a 9×9 uses 1 to 9, and so on. Sizes are 4×4, 6×6, 8×8, 9×9 and 10×10.": "<b>เติมทุกช่องที่ว่าง</b> ด้วยตัวเลข ตาราง 4×4 ใช้ 1 ถึง 4 ตาราง 9×9 ใช้ 1 ถึง 9 และต่อไป มีขนาด 4×4, 6×6, 8×8, 9×9 และ 10×10", "<b>Every row</b> must have each number exactly once.": "<b>ทุกแถว</b> ต้องมีเลขแต่ละตัวครั้งเดียว", "<b>Every column</b> must have each number exactly once.": "<b>ทุกคอลัมน์</b> ต้องมีเลขแต่ละตัวครั้งเดียว", "<b>Every box</b> (the blocks with thick outlines) must have each number exactly once.": "<b>ทุกกล่อง</b> (บล็อกที่มีเส้นขอบหนา) ต้องมีเลขแต่ละตัวครั้งเดียว", "<b>Tap a square</b> and pick a number from the pad. Turn on <em>Notes</em> to jot down small guesses. Stuck? Use Hint.": "<b>แตะช่อง</b> แล้วเลือกเลขจากแป้น เปิด <em>โน้ต</em> เพื่อจดเลขที่เดาไว้ ติดอยู่? ใช้ คำใบ้", "9×9 puzzles": "โจทย์ 9×9", "Making your puzzle…": "กำลังสร้างโจทย์…", "Change level": "เปลี่ยนระดับ", "Solved!": "สำเร็จ!", "Tap a square to choose a number. Numbers that break a rule turn red. On a keyboard: arrows to move, type a number, Backspace to clear, N for notes.": "แตะช่องเพื่อเลือกเลข เลขที่ผิดกติกาจะเป็นสีแดง ใช้คีย์บอร์ดได้: ลูกศรเพื่อเลื่อน พิมพ์เลข Backspace เพื่อลบ N เพื่อเปิดโน้ต", "Notes: off": "โน้ต: ปิด", "← Grid sizes": "← ขนาดตาราง", "← Sudoku": "← Sudoku", "<b>Fill every square</b> with a number. A 4×4 grid uses 1 to 4, a 6×6 uses 1 to 6, and so on up to 10×10.": "<b>เติมทุกช่อง</b> ด้วยตัวเลข ตาราง 4×4 ใช้ 1 ถึง 4 ตาราง 6×6 ใช้ 1 ถึง 6 ไปจนถึง 10×10", "<b>Every row and every column</b> must have each number exactly once.": "<b>ทุกแถวและทุกคอลัมน์</b> ต้องมีเลขแต่ละตัวครั้งเดียว", "<b>The thick outlines are cages.</b> Each cage has a target and a sign in its corner, like <em>6×</em> or <em>4+</em>.": "<b>เส้นขอบหนาคือกรอบ</b> แต่ละกรอบมีเป้าหมายและเครื่องหมายที่มุม เช่น <em>6×</em> หรือ <em>4+</em>", "<b>The numbers in a cage</b> must make the target with that sign. For <em>−</em> and <em>÷</em> cages, start with the bigger number. A cage with just a number is that number.": "<b>ตัวเลขในกรอบ</b> ต้องคำนวณได้เท่าเป้าหมายด้วยเครื่องหมายนั้น กรอบ <em>−</em> และ <em>÷</em> ให้เริ่มจากเลขที่มากกว่า กรอบที่มีแค่ตัวเลขก็คือเลขนั้นเลย", "<b>Tap a square</b> and pick a number from the pad. Turn on <em>Notes</em> to jot down guesses. Stuck? Use Hint.": "<b>แตะช่อง</b> แล้วเลือกเลขจากแป้น เปิด <em>โน้ต</em> เพื่อจดเลขที่เดาไว้ ติดอยู่? ใช้ คำใบ้", "Tap a square to choose a number. Repeated numbers and cages that miss their target turn red. On a keyboard: arrows to move, type a number (0 for 10), Backspace to clear, N for notes.": "แตะช่องเพื่อเลือกเลข เลขซ้ำและกรอบที่ไม่ตรงเป้าจะเป็นสีแดง ใช้คีย์บอร์ดได้: ลูกศรเพื่อเลื่อน พิมพ์เลข (0 คือ 10) Backspace เพื่อลบ N เพื่อเปิดโน้ต", "← KenKen": "← KenKen", "<b>Four towers of blocks.</b> Light grey blocks are plain numbers (one must go on top). The others carry a sign: <em>+</em> pink, <em>−</em> green, <em>×</em> orange.": "<b>หอคอยบล็อก 4 หอ</b> บล็อกสีเทาอ่อนเป็นตัวเลขธรรมดา (ต้องมีหนึ่งอันอยู่บนสุด) บล็อกอื่นมีเครื่องหมาย: <em>+</em> ชมพู <em>−</em> เขียว <em>×</em> ส้ม", "<b>Each round gives a Target and a number of Floors.</b> Make one tower exactly that tall, with a plain number on top, that equals the target. Read it top down, × first.": "<b>แต่ละรอบมีเป้าหมายและจำนวนชั้น</b> สร้างหอคอยหนึ่งหอให้สูงเท่านั้นพอดี มีตัวเลขธรรมดาอยู่บนสุด และคำนวณได้เท่าเป้าหมาย อ่านจากบนลงล่าง คูณก่อน", "<b>One move</b> = lift one or more blocks off the top of a tower and put them on another tower. Putting them upside down (order reversed) is also one move, even back on the same tower.": "<b>หนึ่งครั้ง</b> = ยกบล็อกหนึ่งอันหรือมากกว่าจากบนหอคอยไปวางบนอีกหอ การวางแบบกลับหัว (สลับลำดับ) ก็นับเป็นหนึ่งครั้ง แม้จะวางกลับหอเดิม", "<b>State your moves:</b> you and the bot each say how many moves you need. You get 5 minutes; after the first person states, the rest have 2. The lowest gets 2 minutes to do it.": "<b>บอกจำนวนครั้ง:</b> คุณกับบอทต่างบอกว่าต้องย้ายกี่ครั้ง มีเวลา 5 นาที หลังจากคนแรกบอกแล้ว คนที่เหลือมีเวลา 2 นาที คนที่บอกน้อยที่สุดมีเวลา 2 นาทีในการทำ", "<b>Points:</b> if only one person stated, ±1; if both did, ±2. The towers carry over to the next round. First to 7 points wins.": "<b>คะแนน:</b> ถ้ามีคนบอกคนเดียว ±1 ถ้าบอกทั้งคู่ ±2 หอคอยจะคงไว้ในรอบถัดไป ใครได้ 7 คะแนนก่อนชนะ", "Who's playing?": "ใครเล่นบ้าง?", "You vs the bot": "คุณ vs บอท", "Race a bot to state the fewest moves.": "แข่งกับบอทว่าใครบอกจำนวนครั้งได้น้อยกว่า", "Multiplayer": "ผู้เล่นหลายคน", "Play together, each on your own phone.": "เล่นด้วยกัน แต่ละคนใช้มือถือของตัวเอง", "Coming soon": "เร็วๆ นี้", "Choose your bot": "เลือกบอท", "Easy bot": "บอทง่าย", "Slower, and often needs an extra move.": "ช้ากว่า และมักต้องย้ายเกินหนึ่งครั้ง", "Smart bot": "บอทเก่ง", "Quick, and usually finds the best number of moves.": "เร็ว และมักหาจำนวนครั้งที่น้อยที่สุดได้", "Build the towers": "สร้างหอคอย", "first to 7": "ใครได้ 7 ก่อนชนะ", "Floors": "ชั้น", "← Equation Tower": "← Equation Tower", "← Equation Games": "← เกมสมการ", "<b>Each round shows a new Target</b> number.": "<b>แต่ละรอบมีตัวเลขเป้าหมายใหม่</b>", "<b>You get number cards and sign cards.</b> Arrange them into one equation using <em>all</em> of them. × and ÷ are worked out before + and −.": "<b>คุณได้ไพ่ตัวเลขและไพ่เครื่องหมาย</b> เรียงให้เป็นสมการเดียวโดยใช้ <em>ทุกใบ</em> คูณและหารทำก่อนบวกและลบ", "<b>Tap two cards to swap them.</b> Your answer and how far it is from the target update as you go. Lock in before the timer ends.": "<b>แตะไพ่สองใบเพื่อสลับกัน</b> คำตอบและระยะห่างจากเป้าจะอัปเดตทันที กดยืนยันก่อนหมดเวลา", "<b>Closest to the target wins the point.</b> Hit it exactly for a bonus point. A tie gives you both a point.": "<b>ใครใกล้เป้าที่สุดได้คะแนน</b> ถ้าได้ตรงเป๊ะได้คะแนนโบนัส ถ้าเสมอได้คะแนนทั้งคู่", "<b>First to 7 points wins.</b> After each round you'll see the best equation you could have made.": "<b>ใครได้ 7 คะแนนก่อนชนะ</b> หลังแต่ละรอบจะเห็นสมการที่ดีที่สุดที่ทำได้", "Race a bot to the closest equation.": "แข่งกับบอทว่าใครทำสมการได้ใกล้เป้ากว่า", "Choose a level": "เลือกระดับ", "Junior": "จูเนียร์", "4 numbers, + and − only, targets up to 20": "ไพ่ 4 ใบ ใช้แค่ + และ − เป้าไม่เกิน 20", "Standard": "มาตรฐาน", "4 numbers, + − × ÷, targets up to 50": "ไพ่ 4 ใบ + − × ÷ เป้าไม่เกิน 50", "Advanced": "ขั้นสูง", "5 numbers, + − × ÷, targets up to 100": "ไพ่ 5 ใบ + − × ÷ เป้าไม่เกิน 100", "Slower, and doesn't always find the best equation.": "ช้ากว่า และไม่ได้หาสมการที่ดีที่สุดเสมอ", "Quick, and usually finds the closest equation.": "เร็ว และมักหาสมการที่ใกล้ที่สุดได้", "Deal the cards": "แจกไพ่", "Time left": "เวลาที่เหลือ", "← Equation Target": "← Equation Target", "<b>A shape made of cubes</b> slowly turns on the screen. Drag it to turn it yourself.": "<b>รูปทรงจากลูกบาศก์</b> ค่อยๆ หมุนบนจอ ลากเพื่อหมุนเองได้", "<b>Every column stands on the floor.</b> Any part you can't see is filled in solid, so count those cubes too.": "<b>ทุกคอลัมน์ตั้งอยู่บนพื้น</b> ส่วนที่มองไม่เห็นถือว่าเต็ม จึงต้องนับลูกบาศก์ตรงนั้นด้วย", "<b>Count every cube</b>, type your answer and press Check. Wrong? Look again and try as many times as you like.": "<b>นับลูกบาศก์ทั้งหมด</b> พิมพ์คำตอบแล้วกด ตรวจ ผิด? ดูอีกครั้งแล้วลองใหม่ได้ไม่จำกัด", "<b>Tip:</b> count one layer at a time, or start from a full box and take away the missing cubes.": "<b>เคล็ดลับ:</b> นับทีละชั้น หรือเริ่มจากกล่องเต็มแล้วลบลูกบาศก์ที่หายไป", "<b>Multiplayer</b> is coming soon. For now, play on your own and beat your best.": "<b>ผู้เล่นหลายคน</b> เร็วๆ นี้ ตอนนี้เล่นคนเดียวและทำลายสถิติตัวเองก่อน", "Single player": "เล่นคนเดียว", "Count, check, and try again until you get it.": "นับ ตรวจ และลองใหม่จนกว่าจะถูก", "Easy": "ง่าย", "Boxes, strips and simple stairs": "กล่อง แถบ และบันไดง่ายๆ", "Medium": "ปานกลาง", "Pyramids, towers, stairs, triangles and diagonals": "พีระมิด หอคอย บันได สามเหลี่ยม และแนวทแยง", "Hard": "ยาก", "Cut-outs, uneven pyramids and diagonal triangle layers": "รูปที่มีส่วนเว้า พีระมิดไม่สม่ำเสมอ และชั้นสามเหลี่ยมแนวทแยง", "← Change player mode": "← เปลี่ยนโหมดผู้เล่น", "Ready?": "พร้อมไหม?", "Show the cubes": "แสดงลูกบาศก์", "The shape keeps turning. Drag it to turn it yourself.": "รูปทรงจะหมุนไปเรื่อยๆ ลากเพื่อหมุนเองได้", "How many cubes?": "มีลูกบาศก์กี่ลูก?", "Check": "ตรวจ", "Your name": "ชื่อของคุณ", "Save time": "บันทึกเวลา", "Pause turning": "หยุดหมุน", "Next shape": "รูปถัดไป", "Show answer": "ดูเฉลย", "New shape": "รูปใหม่", "Scoreboard": "ตารางคะแนน", "Clear this level's scores": "ล้างคะแนนระดับนี้", "← Counting Cubes": "← Counting Cubes", "← Counting Games": "← เกมนับ", "<b>You get a grid of numbers</b> and a target, like <em>10</em>.": "<b>คุณได้ตารางตัวเลข</b> และเป้าหมาย เช่น <em>10</em>", "<b>A rectangle</b> is any block of whole squares, even a single square.": "<b>สี่เหลี่ยม</b> คือกลุ่มช่องที่ต่อกันเป็นรูปสี่เหลี่ยม แม้แต่ช่องเดียวก็นับ", "<b>Count every rectangle</b> whose numbers add up to the target. Empty squares count as 0, and a rectangle can't cross a gap in the board.": "<b>นับสี่เหลี่ยมทั้งหมด</b> ที่ผลรวมตัวเลขเท่ากับเป้า ช่องว่างนับเป็น 0 และสี่เหลี่ยมข้ามช่องที่หายไปไม่ได้", "<b>Type how many</b> and press Check. Afterwards you'll see every rectangle drawn out, with a tip for the trick.": "<b>พิมพ์จำนวน</b> แล้วกด ตรวจ จากนั้นจะเห็นสี่เหลี่ยมทุกอันพร้อมเคล็ดลับ", "Who's racing?": "ใครแข่งบ้าง?", "Players": "ผู้เล่น", "Each puzzle, whoever taps their name first gets to answer. Right answer: 1 point. Wrong answer: out for that puzzle. Scores are shown at the end of the level.": "แต่ละข้อ ใครแตะชื่อก่อนได้ตอบ ตอบถูกได้ 1 คะแนน ตอบผิดหมดสิทธิ์ข้อนั้น คะแนนจะแสดงตอนจบระดับ", "Small grids, simple tricks": "ตารางเล็ก เทคนิคง่ายๆ", "Bigger grids, 1000s, rows and gaps": "ตารางใหญ่ขึ้น หลักพัน แถว และช่องว่าง", "Negatives, magic squares, \"or more\" targets": "เลขลบ ตารางมหัศจรรย์ เป้าแบบ \"หรือมากกว่า\"", "Show the grid": "แสดงตาราง", "How many rectangles?": "มีสี่เหลี่ยมกี่รูป?", "Next puzzle": "ข้อถัดไป", "End level now": "จบระดับเลย", "Level complete": "จบระดับแล้ว", "Next level": "ระดับถัดไป", "Play this level again": "เล่นระดับนี้อีกครั้ง", "Change players": "เปลี่ยนผู้เล่น", "← Counting Rectangles": "← Counting Rectangles", "<b>Everyone gets number cards</b> (one hidden) plus three signs: <em>+</em>, <em>−</em> and <em>÷</em>.": "<b>ทุกคนได้ไพ่ตัวเลข</b> (คว่ำหนึ่งใบ) และเครื่องหมายสามอัน: <em>+</em>, <em>−</em> และ <em>÷</em>", "<b>Bet like poker:</b> fold, check, call or raise over two rounds.": "<b>เดิมพันแบบโป๊กเกอร์:</b> หมอบ ผ่าน ตาม หรือเพิ่ม สองรอบ", "<b>Pick a target in secret:</b> <em>High 20</em> or <em>Low 1</em>.": "<b>เลือกเป้าแบบลับ:</b> <em>สูง 20</em> หรือ <em>ต่ำ 1</em>", "<b>Build one equation</b> using all your numbers and signs. × and ÷ are worked out first.": "<b>สร้างสมการเดียว</b> โดยใช้ตัวเลขและเครื่องหมายทั้งหมด คูณและหารทำก่อน", "<b>Closest to 20 and closest to 1 share the pot.</b> Spades beat hearts, hearts beat diamonds, diamonds beat clubs in a tie.": "<b>ใกล้ 20 ที่สุดกับใกล้ 1 ที่สุดแบ่งกองกลาง</b> ถ้าเสมอ โพดำชนะโพแดง โพแดงชนะข้าวหลามตัด ข้าวหลามตัดชนะดอกจิก", "Take the walk-through": "เรียนวิธีเล่นทีละขั้น", "You against fair bots. They only see what you could see.": "คุณเล่นกับบอทที่ยุติธรรม บอทเห็นแค่สิ่งที่คุณเห็นได้", "Bots": "บอท", "Starting chips": "ชิปเริ่มต้น", "Length": "ความยาว", "Deal the first hand": "แจกไพ่มือแรก", "Quick rules": "กติกาโดยย่อ", "<b>Chips:</b> everyone starts with the same number of chips and pays 1 chip to play each hand.": "<b>ชิป:</b> ทุกคนเริ่มด้วยชิปเท่ากัน และจ่าย 1 ชิปเพื่อเล่นแต่ละมือ", "<b>Your cards:</b> you always have three operators: <b>+</b>, <b>−</b> and <b>÷</b>. You get 1 hidden number card and 2 face-up cards, then a round of betting, then 1 more face-up card and a second round of betting. You end with 4 numbers.": "<b>ไพ่ของคุณ:</b> คุณมีเครื่องหมายสามอันเสมอ: <b>+</b>, <b>−</b> และ <b>÷</b> ได้ไพ่ตัวเลขคว่ำ 1 ใบและหงาย 2 ใบ เดิมพันหนึ่งรอบ ได้ไพ่หงายอีก 1 ใบ แล้วเดิมพันรอบที่สอง สุดท้ายมีตัวเลข 4 ตัว", "<b>Number cards</b> go from 0 to 10 in four suits, ranked Spade &gt; Heart &gt; Diamond &gt; Club.": "<b>ไพ่ตัวเลข</b> มีตั้งแต่ 0 ถึง 10 สี่ดอก เรียงจาก โพดำ &gt; โพแดง &gt; ข้าวหลามตัด &gt; ดอกจิก", "<b>× card:</b> it replaces one of your operators (you choose which), then you draw another card.": "<b>ไพ่ ×:</b> ใช้แทนเครื่องหมายหนึ่งอันของคุณ (คุณเลือกเอง) แล้วจั่วไพ่อีกใบ", "<b>√ card:</b> you must put it on one of your numbers in your equation, and you draw an extra card. You can only have one √: if you draw a second one, it's set aside and you draw again.": "<b>ไพ่ √:</b> ต้องใส่ให้ตัวเลขหนึ่งตัวในสมการ และได้จั่วไพ่เพิ่มหนึ่งใบ มี √ ได้แค่อันเดียว ถ้าจั่วได้อันที่สองจะถูกวางแยกแล้วจั่วใหม่", "<b>Betting:</b> fold, check, call or raise. A raise is 2 chips in the first round and 4 in the second, with up to 3 raises a round.": "<b>การเดิมพัน:</b> หมอบ ผ่าน ตาม หรือเพิ่ม การเพิ่มคือ 2 ชิปในรอบแรกและ 4 ในรอบที่สอง เพิ่มได้สูงสุด 3 ครั้งต่อรอบ", "<b>Target:</b> everyone still in secretly picks <b>High (20)</b> or <b>Low (1)</b>.": "<b>เป้าหมาย:</b> ทุกคนที่ยังอยู่เลือกแบบลับว่า <b>สูง (20)</b> หรือ <b>ต่ำ (1)</b>", "<b>Showdown:</b> arrange all your numbers and operators into one equation. × and ÷ are worked out before + and −. Closest to 20 among the High players and closest to 1 among the Low players split the pot. If everyone picked the same target, the closest one takes it all.": "<b>เปิดไพ่:</b> เรียงตัวเลขและเครื่องหมายทั้งหมดเป็นสมการเดียว คูณและหารทำก่อนบวกและลบ คนที่ใกล้ 20 ที่สุดในกลุ่มสูง และใกล้ 1 ที่สุดในกลุ่มต่ำ แบ่งกองกลาง ถ้าทุกคนเลือกเป้าเดียวกัน คนที่ใกล้ที่สุดได้ทั้งหมด", "<b>Ties:</b> the player with the best number card wins (higher number first, then suit: Spade &gt; Heart &gt; Diamond &gt; Club).": "<b>เสมอ:</b> คนที่มีไพ่ตัวเลขดีที่สุดชนะ (เลขสูงกว่าก่อน แล้วดูดอก: โพดำ &gt; โพแดง &gt; ข้าวหลามตัด &gt; ดอกจิก)", "Close": "ปิด", "Back": "ย้อนกลับ", "Next": "ถัดไป", "Quit game": "ออกจากเกม", "What happened": "เกิดอะไรขึ้น", "Show my cards": "ดูไพ่ของฉัน", "Game over": "จบเกม", "Play again": "เล่นอีกครั้ง", "← Equation Hi-Lo": "← Equation Hi-Lo"};
+const TXT={
+'Checked':'ผ่าน','Folded':'หมอบ','Dealing':'กำลังแจก','chips':'ชิป','folded':'หมอบ','It costs':'ต้องจ่าย','Showdown':'เปิดไพ่',"You're ready!":'พร้อมแล้ว!',"Choose an operator to give up for it. Then you'll draw another card.":'เลือกเครื่องหมายที่จะทิ้งเพื่อแลก แล้วจะได้จั่วไพ่อีกใบ','Build equations':'สร้างสมการ','Best times: ':'เวลาดีที่สุด: ','Play 3×3 again':'เล่น 3×3 อีกครั้ง','Backspace':'Backspace',
+'Clear':'ลบ','+ and − only':'แค่ + และ −','all four signs':'ครบสี่เครื่องหมาย','bigger cages':'กรอบใหญ่ขึ้น','no free squares':'ไม่มีช่องที่ให้ฟรี','Hints:':'คำใบ้:','target':'เป้า','Until one is left':'จนเหลือคนเดียว','Your name':'ชื่อของคุณ','Choose a level':'เลือกระดับ','Name':'ชื่อ','Choose a number':'เลือกตัวเลข',
+'Easy':'ง่าย','Medium':'ปานกลาง','Hard':'ยาก','Expert':'ผู้เชี่ยวชาญ','Junior':'จูเนียร์','Standard':'มาตรฐาน','Advanced':'ขั้นสูง',
+'Check':'ตรวจ','Next':'ถัดไป','Back':'ย้อนกลับ','Close':'ปิด','Undo':'เลิกทำ','Hint':'คำใบ้','Restart':'เริ่มใหม่','Play':'เล่น','Open':'เปิด','Pass':'ผ่าน','Give up':'ยอมแพ้','Put back':'วางคืน','Lock in':'ยืนยัน',
+'Single player':'เล่นคนเดียว','Multiplayer':'ผู้เล่นหลายคน','Players':'ผู้เล่น','Player':'ผู้เล่น','You':'คุณ','Bot':'บอท','Bots':'บอท','the bot':'บอท','The bot':'บอท',
+'Level:':'ระดับ:','Mode:':'โหมด:','Time:':'เวลา:','Tries:':'จำนวนครั้ง:','Puzzle:':'โจทย์:','Shape:':'รูปที่:','Moves:':'จำนวนครั้ง:','Mistakes on board:':'ผิดบนตาราง:','Magic total:':'ผลรวมมหัศจรรย์:','Target:':'เป้าหมาย:','Target':'เป้าหมาย','Floors':'ชั้น','Round':'รอบ','Pot':'กองกลาง','Hand':'มือ','Points:':'คะแนน:',
+'Notes: on':'โน้ต: เปิด','Notes: off':'โน้ต: ปิด','Notes':'โน้ต','Tap a square first.':'แตะช่องก่อน','Type a number first.':'พิมพ์ตัวเลขก่อน',
+'The 1 is already on the board.':'เลข 1 อยู่บนตารางแล้ว','The 1 is given, so it stays put.':'เลข 1 ให้มาแล้ว ย้ายไม่ได้',
+'Making a new puzzle…':'กำลังสร้างโจทย์ใหม่…','Making your puzzle…':'กำลังสร้างโจทย์…',
+'Ready?':'พร้อมไหม?','Ready to count?':'พร้อมนับหรือยัง?','Show the cubes':'แสดงลูกบาศก์','Show the grid':'แสดงตาราง','Next shape':'รูปถัดไป','Next player':'ผู้เล่นคนถัดไป','Next player, get ready!':'ผู้เล่นคนถัดไป เตรียมตัว!','Next puzzle':'ข้อถัดไป','New shape':'รูปใหม่','Show answer':'ดูเฉลย',
+'Pause turning':'หยุดหมุน','Keep turning':'หมุนต่อ','How many rectangles?':'มีสี่เหลี่ยมกี่รูป?','How many cubes?':'มีลูกบาศก์กี่ลูก?','End level now':'จบระดับเลย','Tap again to end the level':'แตะอีกครั้งเพื่อจบระดับ',
+'Nobody knows: show answer':'ไม่มีใครรู้: ดูเฉลย','See the level scores':'ดูคะแนนของระดับนี้','Know the answer? Tap your name first!':'รู้คำตอบไหม? แตะชื่อตัวเองก่อน!','Nobody scored this time.':'รอบนี้ไม่มีใครได้คะแนน',
+"Clear this level's scores":'ล้างคะแนนระดับนี้','No times yet. Be the first!':'ยังไม่มีเวลา เป็นคนแรกสิ!','Multiplayer':'ผู้เล่นหลายคน','Add up the layers':'บวกทีละชั้น','Or take away from a full box':'หรือลบออกจากกล่องเต็ม',
+"Layer 1 is the bottom. Each layer's number is how many cubes it has.":'ชั้นที่ 1 คือชั้นล่างสุด ตัวเลขของแต่ละชั้นคือจำนวนลูกบาศก์ในชั้นนั้น',
+'The 3D view could not load. Check the internet connection and reload the page.':'โหลดภาพ 3 มิติไม่ได้ ตรวจอินเทอร์เน็ตแล้วโหลดหน้าใหม่',
+'20-puzzle race':'แข่ง 20 ข้อ','not played yet':'ยังไม่ได้เล่น','Quit game':'ออกจากเกม','Tap again to quit':'แตะอีกครั้งเพื่อออก','Tap again to give up':'แตะอีกครั้งเพื่อยอมแพ้','Tap again to leave the game':'แตะอีกครั้งเพื่อออกจากเกม',
+'Your turn':'ตาคุณ','You win! 🎉':'คุณชนะ! 🎉','The bot wins this time':'รอบนี้บอทชนะ','You were closer!':'คุณใกล้กว่า!','The bot was closer.':'บอทใกล้กว่า','You gave up.':'คุณยอมแพ้','You ran out of moves.':'คุณใช้จำนวนครั้งหมดแล้ว',
+'🤖 The bot is thinking…':'🤖 บอทกำลังคิด…','🤖 The bot passes.':'🤖 บอทผ่าน','🤖 The bot has locked in':'🤖 บอทยืนยันแล้ว','The bot is moving':'บอทกำลังย้าย','Locked in! Waiting for the bot…':'ยืนยันแล้ว! รอบอท…',
+'Build your equation':'สร้างสมการของคุณ','Tap two numbers to swap them, or two signs to swap them. Use every card.':'แตะตัวเลขสองตัวเพื่อสลับ หรือเครื่องหมายสองอันเพื่อสลับ ใช้ไพ่ทุกใบ',
+'You found the best equation possible with your cards. ✨':'คุณหาสมการที่ดีที่สุดที่ไพ่ชุดนี้ทำได้แล้ว ✨','exactly on target 🎯':'ตรงเป้าเป๊ะ 🎯','· exactly on target! 🎯':'· ตรงเป้าเป๊ะ! 🎯',
+'Tap a block to pick it up, along with every block above it.':'แตะบล็อกเพื่อยกขึ้น พร้อมทุกบล็อกที่อยู่ข้างบน','Nobody stated a number of moves this round.':'รอบนี้ไม่มีใครบอกจำนวนครั้ง',
+'Someone has stated, so the time is now at most 2 minutes.':'มีคนบอกแล้ว ตอนนี้เหลือเวลาไม่เกิน 2 นาที','You have 5 minutes. After the first person states, everyone else has 2 minutes.':'มีเวลา 5 นาที หลังจากคนแรกบอก คนที่เหลือมีเวลา 2 นาที',
+'How many moves do you need?':'ต้องย้ายกี่ครั้ง?','both stated, so ±2 points':'บอกทั้งคู่ จึง ±2 คะแนน','only one stated, so ±1 point':'บอกคนเดียว จึง ±1 คะแนน','The towers stay as they are for the next round.':'หอคอยจะคงไว้สำหรับรอบถัดไป',
+'Next round':'รอบถัดไป','Deal next hand':'แจกมือถัดไป','Dealing cards…':'กำลังแจกไพ่…','One more card each…':'แจกเพิ่มคนละใบ…','Building the next round…':'กำลังเตรียมรอบถัดไป…','That was the last hand.':'นั่นคือมือสุดท้าย','See final standings':'ดูอันดับสุดท้าย','Hand over':'จบมือ',
+'Pick a target':'เลือกเป้า','Target picked':'เลือกเป้าแล้ว','Equation locked':'ยืนยันสมการแล้ว','Lock in this equation':'ยืนยันสมการนี้','Show me the best':'ดูสมการที่ดีที่สุด','Use your √ first.':'ใส่ √ ก่อน',
+'Fold':'หมอบ','Call':'ตาม','Raise':'เพิ่ม','Bet':'เดิมพัน','Check ':'ผ่าน','Betting round 1':'เดิมพันรอบที่ 1','Betting round 2':'เดิมพันรอบที่ 2','No one has bet yet.':'ยังไม่มีใครเดิมพัน',
+'High: 20':'สูง: 20','Low: 1':'ต่ำ: 1','High (20)':'สูง (20)','Low (1)':'ต่ำ (1)','High 20':'สูง 20','Low 1':'ต่ำ 1','Your chips':'ชิปของคุณ','Number cards and suits':'ไพ่ตัวเลขและดอก','Your three operators':'เครื่องหมายสามอันของคุณ','The deal':'การแจกไพ่','Special cards: × and √':'ไพ่พิเศษ: × และ √','Betting':'การเดิมพัน','Pick your target in secret':'เลือกเป้าแบบลับ','Who wins?':'ใครชนะ?',
+'Start playing':'เริ่มเล่น','Do the task to go on':'ทำภารกิจเพื่อไปต่อ','You can open this walk-through again any time from the setup screen.':'เปิดคำแนะนำนี้ได้อีกทุกเมื่อจากหน้าตั้งค่า',
+'Spade':'โพดำ','Heart':'โพแดง','Diamond':'ข้าวหลามตัด','Club':'ดอกจิก','chip':'ชิป','in pot':'ในกองกลาง','Fold ':'หมอบ',
+'Equation Games':'เกมสมการ','Counting Games':'เกมนับ','Grid Games':'เกมตาราง','Card Games':'เกมไพ่','Scoreboard':'ตารางคะแนน','Level complete':'จบระดับแล้ว','Game over':'จบเกม','Play again':'เล่นอีกครั้ง',
+'Race (2 players)':'แข่ง (2 คน)','won no rounds yet':'ยังไม่ชนะสักรอบ','no rounds won yet':'ยังไม่ชนะสักรอบ','Change level':'เปลี่ยนระดับ','Change size':'เปลี่ยนขนาด','Solved!':'สำเร็จ!','Magic!':'มหัศจรรย์!'
+};
+const PAT=[
+[/^(.+) got it first: (\d+) (cubes|rectangles) in ([\d:]+)\. \+1 point!$/,(m,n,a,u,b)=>`${n} ตอบถูกก่อน: ${a} ${u==='cubes'?'ลูก':'รูป'} ใน ${b} +1 คะแนน!`],
+[/^Not (-?\d+)\. (.+) is out for this (?:round|shape), everyone else keep counting!$/,(m,a,n)=>`ไม่ใช่ ${a} ${n} หมดสิทธิ์ข้อนี้ คนอื่นนับต่อ!`],
+[/^Nobody got it this time\. The answer was (\d+) (cubes|rectangles)\.$/,(m,a,u)=>`รอบนี้ไม่มีใครตอบถูก คำตอบคือ ${a} ${u==='cubes'?'ลูก':'รูป'}`],
+[/^Everyone get ready! Shape (\d+) of (\d+)\.$/,(m,a,b)=>`ทุกคนเตรียมตัว! รูปที่ ${a} จาก ${b}`],
+[/^Bot (\d+)$/,(m,a)=>`บอท ${a}`],
+[/^(.+?) (bet|raised) (\d+) \(pot (\d+)\)\.$/,(m,n,v,a,b)=>`${n.replace(/^Bot /,'บอท ')} ${v==='bet'?'เดิมพัน':'เพิ่ม'} ${a} (กองกลาง ${b})`],
+[/^(.+?) calls (\d+)\.$/,(m,n,a)=>`${n.replace(/^Bot /,'บอท ')} ตาม ${a}`],[/^(.+?) checks\.$/,(m,n)=>`${n.replace(/^Bot /,'บอท ')} ผ่าน`],[/^(.+?) folds\.$/,(m,n)=>`${n.replace(/^Bot /,'บอท ')} หมอบ`],
+[/^(.+?) drew × and gave up (.)\.$/,(m,n,o)=>`${n.replace(/^Bot /,'บอท ')} จั่วได้ × และทิ้ง ${o}`],
+[/^(.+?) drew √ and gets an extra card\.$/,(m,n)=>`${n.replace(/^Bot /,'บอท ')} จั่วได้ √ และได้ไพ่เพิ่มหนึ่งใบ`],
+[/^(.+?) drew a second √\. Only one is allowed, so it's set aside and they draw again\.$/,(m,n)=>`${n.replace(/^Bot /,'บอท ')} จั่วได้ √ ใบที่สอง มีได้แค่ใบเดียว จึงวางแยกแล้วจั่วใหม่`],
+[/^(.+?) drew × but has no operator left to swap, so it's thrown away\.$/,(m,n)=>`${n.replace(/^Bot /,'บอท ')} จั่วได้ × แต่ไม่มีเครื่องหมายให้แลก จึงทิ้งไป`],
+[/^(.+?) drew × and is choosing what to give up…$/,(m,n)=>`${n.replace(/^Bot /,'บอท ')} จั่วได้ × และกำลังเลือกว่าจะทิ้งอะไร…`],
+[/^(.+?) is thinking…$/,(m,n)=>`${n.replace(/^Bot /,'บอท ')} กำลังคิด…`],
+[/^(.+?), you drew ×$/,(m,n)=>`${n} คุณจั่วได้ ×`],[/^(.+?), your move$/,(m,n)=>`${n} ตาคุณ`],
+[/^(.+?) wins (\d+) chips \(everyone else folded\)\.$/,(m,n,a)=>`${n.replace(/^Bot /,'บอท ')} ได้ ${a} ชิป (คนอื่นหมอบหมด)`],
+[/^Wins (\d+) chips\. Everyone else folded\.$/,(m,a)=>`ได้ ${a} ชิป คนอื่นหมอบหมด`],
+[/^(.+?) wins High \((\d+)\), (.+?) wins Low \((\d+)\)\.$/,(m,a,b,c,d)=>`${a.replace(/^Bot /,'บอท ')} ชนะสูง (${b}) ${c.replace(/^Bot /,'บอท ')} ชนะต่ำ (${d})`],
+[/^(.+?) wins the whole pot of (\d+)\.$/,(m,n,a)=>`${n.replace(/^Bot /,'บอท ')} ได้กองกลางทั้งหมด ${a}`],
+[/^Closest to (20|1): wins (\d+)$/,(m,t,a)=>`ใกล้ ${t} ที่สุด: ได้ ${a}`],
+[/^Called (\d+)$/,(m,a)=>`ตาม ${a}`],[/^Raised (\d+)$/,(m,a)=>`เพิ่ม ${a}`],[/^Bet (\d+)$/,(m,a)=>`เดิมพัน ${a}`],
+[/^Hand (\d+): everyone pays 1 chip to play\.$/,(m,a)=>`มือที่ ${a}: ทุกคนจ่าย 1 ชิปเพื่อเล่น`],
+[/^No one has bet yet\. Pot: (\d+)\.$/,(m,a)=>`ยังไม่มีใครเดิมพัน กองกลาง: ${a}`],
+[/^to stay in\. Pot: (\d+)\.$/,(m,a)=>`เพื่ออยู่ต่อ กองกลาง: ${a}`],
+[/^· in pot (\d+)$/,(m,a)=>`· ลงกองกลาง ${a}`],
+[/^(\d+) of (\d+)$/,(m,a,b)=>`${a} จาก ${b}`],
+[/^Locked in: (.+)\. On to the showdown!$/,(m,a)=>`ยืนยันแล้ว: ${a} ไปเปิดไพ่กัน!`],
+[/^\((-?[\d.]+) away\)\.?$/,(m,a)=>`(ห่าง ${a})`],[/^\(exact!\)\.?$/,()=>'(ตรงเป๊ะ!)'],[/^(·\s)?(-?[\d.]+) away$/,(m,d,a)=>`${d||''}ห่าง ${a}`],
+[/^Closest you could have made:$/,()=>'ใกล้ที่สุดที่ทำได้:'],
+[/^\. Someone has stated, so the time is now at most 2 minutes\.$/,()=>' มีคนบอกแล้ว ตอนนี้เหลือเวลาไม่เกิน 2 นาที'],
+[/^\. You have 5 minutes\. After the first person states, everyone else has 2 minutes\.$/,()=>' มีเวลา 5 นาที หลังจากคนแรกบอก คนที่เหลือมีเวลา 2 นาที'],
+[/^Bot moves used:$/,()=>'บอทใช้ไป:'],
+[/^Move (\d+): (.*)$/,(m,n,r)=>`ครั้งที่ ${n}: `+r.replace(/moved the top (\d+) blocks of tower (\d+) onto tower (\d+)/g,'ย้าย $1 บล็อกบนสุดของหอที่ $2 ไปหอที่ $3').replace(/moved the top block of tower (\d+) onto tower (\d+)/g,'ย้ายบล็อกบนสุดของหอที่ $1 ไปหอที่ $2').replace(/the bot picks up the top (\d+) blocks from tower (\d+)/g,'บอทยก $1 บล็อกบนสุดจากหอที่ $2').replace(/the bot picks up the top block from tower (\d+)/g,'บอทยกบล็อกบนสุดจากหอที่ $1').replace(/…and puts (?:them|it) on tower (\d+)/g,'…แล้ววางบนหอที่ $1').replace(/…and flips (?:them|it)/g,'…แล้วกลับหัว').replace(/flipped/g,'กลับหัว').replace(/ upside down/g,' แบบกลับหัว').replace(/\.$/,'')],
+[/^State (\d+) moves?$/,(m,a)=>`บอก ${a} ครั้ง`],
+[/^The bot is moving · (.*)$/,(m,r)=>`บอทกำลังย้าย · ${TXT[r]||r}`],
+[/^You passed\.$/,()=>'คุณผ่าน'],[/^blocks that equals$/,()=>'บล็อก ที่ได้ผลเท่ากับ'],[/^moves\.$/,()=>'ครั้ง'],[/^🤖 The bot says$/,()=>'🤖 บอทบอกว่า'],
+[/^(\d+) full layers? \((\d+) × (\d+) = (\d+)\)(.*)$/,(m,n,w,d,b,r)=>`${n} ชั้นเต็ม (${w} × ${d} = ${b})${r}`],
+[/^(\d+) layers? of (\d+)(.*)$/,(m,n,v,r)=>`${n} ชั้น ชั้นละ ${v}${r}`],
+[/^(\d+) layers? missing (\d+)(.*)$/,(m,n,v,r)=>`${n} ชั้น ขาดชั้นละ ${v}${r}`],
+[/^Full box: (.+)$/,(m,a)=>`กล่องเต็ม: ${a}`],
+[/^(\d+) shapes? done$/,(m,a)=>`เล่นแล้ว ${a} รูป`],
+[/^Every square is 1, so you need rectangles with exactly (\d+) squares\. Think of the ways to make \d+ as rows × columns, then count where each one fits\.$/,(m,a)=>`ทุกช่องเป็น 1 จึงต้องหาสี่เหลี่ยมที่มี ${a} ช่องพอดี คิดว่า ${a} เป็น แถว × คอลัมน์ ได้แบบไหนบ้าง แล้วนับว่าแต่ละแบบวางได้กี่ที่`],
+[/^Target 0 means the rectangle must miss the (-?\d+)\. Count all the rectangles, then take away the ones that cover the -?\d+\.$/,(m,a)=>`เป้า 0 หมายถึงสี่เหลี่ยมต้องไม่ทับเลข ${a} นับสี่เหลี่ยมทั้งหมด แล้วลบอันที่ทับ ${a} ออก`],
+[/^Only one number, so every rectangle that covers it works\. Multiply the choices: top edge \((\d+)\) × bottom edge \((\d+)\) × left edge \((\d+)\) × right edge \((\d+)\)\.$/,(m,a,b,c,d)=>`มีตัวเลขเดียว ทุกสี่เหลี่ยมที่ทับมันใช้ได้หมด คูณจำนวนทางเลือก: ขอบบน (${a}) × ขอบล่าง (${b}) × ขอบซ้าย (${c}) × ขอบขวา (${d})`],
+[/^Start with single squares that equal (-?\d+), then pairs that make -?\d+, then longer strips\. Empty squares can stretch a rectangle without changing its sum\.$/,(m,a)=>`เริ่มจากช่องเดี่ยวที่เท่ากับ ${a} แล้วคู่ที่รวมได้ ${a} แล้วแถบที่ยาวขึ้น ช่องว่างช่วยยืดสี่เหลี่ยมได้โดยไม่เปลี่ยนผลรวม`],
+[/^Each row repeats one number, so ask how many of them make (\d+) \(\d+ ÷ that number\), then slide along the row\. Also check the left column going down\.$/,(m,a)=>`แต่ละแถวมีเลขซ้ำตัวเดียว ถามตัวเองว่าต้องใช้กี่ตัวถึงได้ ${a} (${a} ÷ เลขนั้น) แล้วเลื่อนไปตามแถว อย่าลืมดูคอลัมน์ซ้ายแนวตั้งด้วย`],
+[/^Check the last digits first: for 1000 they must add up to 10, 20 or 30\. Only then check the whole sum\.$/,()=>'ดูหลักหน่วยก่อน: ถ้าจะได้ 1000 หลักหน่วยต้องรวมได้ 10, 20 หรือ 30 จากนั้นค่อยเช็กผลรวมทั้งหมด'],
+[/^Look for opposites side by side \(like 6 and −6\), then bigger rectangles where the pluses and minuses cancel out\.$/,()=>'หาคู่ตรงข้ามที่อยู่ติดกัน (เช่น 6 กับ −6) แล้วหาสี่เหลี่ยมใหญ่ขึ้นที่บวกกับลบหักล้างกัน'],
+[/^Every square is 1, so the sum is the area\. Count rectangles with (\d+) or more squares that don't (?:cross|cover) a gap\.?$/,(m,a)=>`ทุกช่องเป็น 1 ผลรวมจึงเท่ากับพื้นที่ นับสี่เหลี่ยมที่มี ${a} ช่องขึ้นไปและไม่ข้ามช่องที่หายไป`],
+[/^Target 0 means the rectangle must avoid every 1\. The 1s split the shape into parts, so count the empty rectangles in each part separately\.$/,()=>'เป้า 0 หมายถึงสี่เหลี่ยมต้องไม่ทับเลข 1 เลย เลข 1 แบ่งรูปออกเป็นส่วนๆ จึงนับสี่เหลี่ยมว่างในแต่ละส่วนแยกกัน'],
+[/^Each arm uses its own number, so work out how many of each you need to make (\d+) — like cracking a code — then count where they fit\.$/,(m,a)=>`แต่ละแขนใช้เลขของตัวเอง คิดว่าต้องใช้แต่ละเลขกี่ตัวถึงได้ ${a} เหมือนไขรหัส แล้วนับว่าวางได้กี่ที่`],
+[/^Each 3×3 block is a magic square: every row and column adds to 15\. Count those first, then look for smaller pieces and anything across the bridge\.$/,()=>'แต่ละบล็อก 3×3 เป็นตารางมหัศจรรย์ ทุกแถวและคอลัมน์รวมได้ 15 นับพวกนั้นก่อน แล้วหาชิ้นเล็กและชิ้นที่ข้ามสะพาน'],
+[/^(-?\d+) can't be made as a rectangle of 1s on this board, so every answer must cover empty squares: (.*)$/,(m,a,r)=>`${a} ทำจากสี่เหลี่ยมของเลข 1 บนกระดานนี้ไม่ได้ ทุกคำตอบจึงต้องทับช่องว่าง: ${r.replace(/(\d+) squares with (\d+) empty/g,'$1 ช่องว่าง $2 ช่อง').replace(', and so on.',' และต่อไปเรื่อยๆ')}`],
+[/^numbers 1–(\d+)$/,(m,a)=>`เลข 1–${a}`],[/^boxes (\d+)×(\d+)$/,(m,a,b)=>`กล่อง ${a}×${b}`],[/^(\d+) numbers given$/,(m,a)=>`ให้มา ${a} ตัว`],
+[/^(\d+) hands$/,(m,a)=>`${a} มือ`],[/^(\d+) bots?$/,(m,a)=>`บอท ${a} ตัว`],
+[/^(\d+)×(\d+) · (Easy|Medium|Hard|Expert)$/,(m,a,b,l)=>`${a}×${b} · ${TXT[l]}`],
+[/^(\d+)×(\d+): choose a level$/,(m,a,b)=>`${a}×${b}: เลือกระดับ`],
+[/^(\d+) done$/,(m,a)=>`เล่นแล้ว ${a} ข้อ`],
+[/^Step (\d+) of (\d+)$/,(m,a,b)=>`ขั้นที่ ${a} จาก ${b}`],
+[/^(\d+) of (\d+)$/,(m,a,b)=>`${a} จาก ${b}`],
+[/^Race \((\d+) players\)$/,(m,a)=>`แข่ง (${a} คน)`],
+[/^Everyone get ready! Puzzle (\d+) of (\d+)\.$/,(m,a,b)=>`ทุกคนเตรียมตัว! ข้อ ${a} จาก ${b}`],
+[/^Correct! (\d+) cubes\. You got it in ([\d:]+) with (\d+) tr(?:y|ies)\.$/,(m,a,b,c)=>`ถูกต้อง! ${a} ลูก ใช้เวลา ${b} ตอบ ${c} ครั้ง`],
+[/^Correct! (\d+) cubes in ([\d:]+)\. Add your name to the scoreboard\.$/,(m,a,b)=>`ถูกต้อง! ${a} ลูก ใช้เวลา ${b} ใส่ชื่อลงตารางคะแนนได้เลย`],
+[/^Correct! (\d+) rectangles in ([\d:]+) with (\d+) tr(?:y|ies)\.$/,(m,a,b,c)=>`ถูกต้อง! ${a} รูป ใช้เวลา ${b} ตอบ ${c} ครั้ง`],
+[/^Not quite, (-?\d+) isn't right\. Look again and have another go!$/,(m,a)=>`ยังไม่ใช่ ${a} ไม่ถูก ดูอีกครั้งแล้วลองใหม่!`],
+[/^Not quite, it isn't (-?\d+)\. Look again and have another go!$/,(m,a)=>`ยังไม่ใช่ คำตอบไม่ใช่ ${a} ดูอีกครั้งแล้วลองใหม่!`],
+[/^The answer was (\d+) (cubes|rectangles)\.$/,(m,a,b)=>`คำตอบคือ ${a} ${b==='cubes'?'ลูก':'รูป'}`],
+[/^Nobody got it this time\. The answer was (\d+) rectangles\.$/,(m,a)=>`รอบนี้ไม่มีใครตอบถูก คำตอบคือ ${a} รูป`],
+[/^(.+) got it first: (\d+) rectangles in ([\d:]+)\. \+1 point!$/,(m,n,a,b)=>`${n} ตอบถูกก่อน: ${a} รูป ใน ${b} +1 คะแนน!`],
+[/^Not (-?\d+)\. (.+) is out for this round, everyone else keep counting!$/,(m,a,n)=>`ไม่ใช่ ${a} ${n} หมดสิทธิ์ข้อนี้ คนอื่นนับต่อ!`],
+[/^(.+), how many\?$/,(m,n)=>`${n} ได้กี่รูป?`],
+[/^Saved! (.+) is number (\d+) on the (\w+) scoreboard\.$/,(m,n,r,l)=>`บันทึกแล้ว! ${n} อยู่อันดับ ${r} ในตารางคะแนนระดับ${TXT[l]||l}`],
+[/^Tap again to clear all (\w+) scores$/,(m,l)=>`แตะอีกครั้งเพื่อล้างคะแนนระดับ${TXT[l]||l}ทั้งหมด`],
+[/^Play (\w+) level$/,(m,l)=>`เล่นระดับ${TXT[l]||l}`],
+[/^(\w+) level complete!$/,(m,l)=>`จบระดับ${TXT[l]||l}แล้ว!`],
+[/^(\w+) level: scores after (\d+) puzzles$/,(m,l,a)=>`ระดับ${TXT[l]||l}: คะแนนหลังจาก ${a} ข้อ`],
+[/^(.+) wins the level!$/,(m,n)=>`${n} ชนะระดับนี้!`],
+[/^won (\d+) rounds? · fastest ([\d:]+)$/,(m,a,b)=>`ชนะ ${a} รอบ · เร็วสุด ${b}`],
+[/^(\d+) pts?$/,(m,a)=>`${a} คะแนน`],
+[/^(\d+) cubes · (\d+) tr(?:y|ies)$/,(m,a,b)=>`${a} ลูก · ${b} ครั้ง`],
+[/^Hint: row (\d+), column (\d+) is (\d+)\.$/,(m,a,b,c)=>`คำใบ้: แถว ${a} คอลัมน์ ${b} คือ ${c}`],
+[/^Hint: (\d+) goes in row (\d+), column (\d+)\.$/,(m,c,a,b)=>`คำใบ้: ${c} อยู่แถว ${a} คอลัมน์ ${b}`],
+[/^You solved a (\d+)×(\d+) (\w+) KenKen in ([\d:]+)$/,(m,a,b,l,t)=>`คุณแก้ KenKen ${a}×${b} ระดับ${TXT[l]||l} ใน ${t}`],
+[/^You solved a (\d+)×(\d+) (\w+) puzzle in ([\d:]+)$/,(m,a,b,l,t)=>`คุณแก้โจทย์ ${a}×${b} ระดับ${TXT[l]||l} ใน ${t}`],
+[/^You solved the (\d+)×(\d+) square in ([\d:]+) with (\d+) moves$/,(m,a,b,t,n)=>`คุณแก้ตาราง ${a}×${b} ใน ${t} ใช้ ${n} ครั้ง`],
+[/^All squares are full, but (\d+) lines? (?:don't|doesn't) match yet\. Swap some tiles!$/,(m,a)=>`เต็มทุกช่องแล้ว แต่ยังมี ${a} เส้นที่ไม่ตรง ลองสลับเลขดู!`],
+[/^Pass to (.+)$/,(m,n)=>`ส่งต่อให้ ${n}`],
+[/^Total = (.+)$/,(m,a)=>`รวม = ${a}`],
+[/^↘ diagonal: (.+)$/,(m,a)=>`↘ ทแยง: ${a}`],[/^↙ diagonal: (.+)$/,(m,a)=>`↙ ทแยง: ${a}`],
+[/^Final score: You (\d+) · Bot (\d+)$/,(m,a,b)=>`คะแนนสุดท้าย: คุณ ${a} · บอท ${b}`],
+[/^Round (\d+) done$/,(m,a)=>`จบรอบที่ ${a}`],
+[/^Round (\d+)$/,(m,a)=>`รอบที่ ${a}`],
+[/^Pot: (\d+) chips?$/,(m,a)=>`กองกลาง: ${a} ชิป`],
+[/^(\d+) chips?$/,(m,a)=>`${a} ชิป`],
+[/^Give up (.)$/,(m,a)=>`ยอมทิ้ง ${a}`],
+[/^Call (\d+)$/,(m,a)=>`ตาม ${a}`],[/^Raise (\d+)(.*)$/,(m,a,b)=>`เพิ่ม ${a}${b.replace('pay','จ่าย')}`],[/^Bet (\d+)$/,(m,a)=>`เดิมพัน ${a}`],
+[/^Move (\d+): /,null],
+[/^tower (\d+)$/,(m,a)=>`หอที่ ${a}`],
+[/^(\d+) moves?$/,(m,a)=>`${a} ครั้ง`],
+[/^Make a tower of exactly$/,()=>'สร้างหอคอยสูงพอดี'],
+[/^(.*) away\)?$/,null],
+[/^(\d+) left$/,(m,a)=>`เหลือ ${a}`],
+[/^(\d+) rectangles$/,(m,a)=>`${a} รูป`],
+[/^All (\d+) rectangles$/,(m,a)=>`สี่เหลี่ยมทั้งหมด ${a} รูป`],
+[/^By size \(rows × columns\):$/,()=>'ตามขนาด (แถว × คอลัมน์):'],
+[/^Showing the first 30 of (\d+)\.$/,(m,a)=>`แสดง 30 รูปแรกจาก ${a} รูป`],
+[/^empty = 0$/,()=>'ว่าง = 0'],[/^sum = (.+)$/,(m,a)=>`ผลรวม = ${a}`],
+[/^or more$/,()=>'หรือมากกว่า'],
+];
+
+/* ---------- Thai translation of the games: element HTML, text nodes and patterns ---------- */
+(function(){
+  const norm=t=>t.replace(/\s+/g,' ').trim();
+  const SKIP=new Set(['SCRIPT','STYLE','TEXTAREA','INPUT','svg','SVG']);
+  const INL=new Set(['B','STRONG','EM','I','SPAN','SMALL','CODE','BR','U','KBD','SUP','SUB','ABBR']);
+  const origText=new WeakMap();let busy=false;
+  function trText(t){
+    const k=norm(t);if(!k||!/[A-Za-z]{2}/.test(k))return null;
+    if(TXT[k]!=null)return TXT[k];if(HTML[k]!=null&&!/</.test(HTML[k]))return HTML[k];
+    for(const [re,fn] of PAT){if(!fn)continue;const m=k.match(re);if(m)return k.replace(re,fn)}
+    return null;
+  }
+  function isBlock(el){
+    if(!el.children.length)return false;
+    for(const c of el.children){if(!INL.has(c.tagName)||c.id||c.children.length)return false}
+    return true;
+  }
+  function doEl(el){
+    if(el.nodeType!==1||SKIP.has(el.tagName)||el.closest('svg,[data-noi18n]'))return;
+    if(el.dataset.th!=null)return;
+    if(isBlock(el)&&!el.__en){
+      const k=norm(el.innerHTML);
+      if(HTML[k]!=null){el.__en=el.innerHTML;el.__th=HTML[k];el.innerHTML=HTML[k];return}
+    }else if(el.__en&&norm(el.innerHTML)===norm(el.__th)){return}
+    for(const n of [...el.childNodes]){
+      if(n.nodeType===3){const t=trText(n.textContent);if(t!=null&&t!==norm(n.textContent)){if(!origText.has(n))origText.set(n,n.textContent);n.textContent=t}}
+      else if(n.nodeType===1)doEl(n);
+    }
+    for(const a of ['placeholder','aria-label','title']){const v=el.getAttribute(a);if(v){const t=trText(v);if(t!=null&&t!==v){el.dataset['en'+a.replace('-','')]=v;el.setAttribute(a,t)}}}
+  }
+  function undo(root){
+    root.querySelectorAll('*').forEach(el=>{
+      if(el.__en){el.innerHTML=el.__en;el.__en=null}
+      for(const a of ['placeholder','aria-label','title']){const k='en'+a.replace('-','');if(el.dataset[k]){el.setAttribute(a,el.dataset[k]);delete el.dataset[k]}}
+      for(const n of el.childNodes)if(n.nodeType===3&&origText.has(n)){n.textContent=origText.get(n);origText.delete(n)}
+    });
+  }
+  window.grTranslate=function(root){
+    busy=true;try{if(window.GR_LANG==='th')doEl(root||document.body);else undo(root||document.body)}finally{busy=false}
+  };
+  const pending=new Set();let sched=false;
+  const obs=new MutationObserver(ms=>{
+    if(busy||window.GR_LANG!=='th')return;
+    for(const m of ms){const t=m.type==='characterData'?m.target.parentElement:m.target;if(t)pending.add(t)}
+    if(!sched){sched=true;queueMicrotask(()=>{sched=false;busy=true;try{pending.forEach(el=>{if(el.isConnected){
+      if(el.__en&&norm(el.innerHTML)!==norm(el.__th))el.__en=null;doEl(el)}})}finally{pending.clear();busy=false}})}
+  });
+  document.addEventListener('DOMContentLoaded',()=>{obs.observe(document.body,{subtree:true,childList:true,characterData:true});grTranslate()});
+  window.addEventListener('grlang',()=>grTranslate());
+})();
+</script>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script>
+/* ---------- Phone multiplayer rooms: the big screen hosts, phones join with a QR code ----------
+   Host:  const room=GR_ROOM.host({onChange,onMsg})  -> room.players, room.send(pid,state), room.mount(el), room.close()
+   Phone: game.html?join=CODE opens the phone screen (generic: name, waiting, answer pad, scores).
+   ?local uses BroadcastChannel so several tabs on one computer can test it. */
+(function(){
+  const Q=new URLSearchParams(location.search),LOCAL=Q.has('local'),JOIN=(Q.get('join')||'').toUpperCase(),PREFIX='gr-room-';
+  if(JOIN)document.documentElement.classList.add('phonemode');
+  const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const L=x=>x==null?'':typeof x==='string'?x:(x[window.GR_LANG]||x.en||'');
+  const randCode=()=>[...Array(4)].map(()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*32)]).join('');
+  const joinURL=code=>location.href.split('?')[0].split('#')[0]+'?join='+code+(LOCAL?'&local':'');
+  function qrSVG(text,cell){try{const q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({cellSize:cell||6,margin:2,scalable:true})}catch(e){return ''}}
+
+  function hostLink(code,onMsg,onReady,onErr){
+    if(LOCAL){const bc=new BroadcastChannel(PREFIX+code);bc.onmessage=e=>{const m=e.data;if(m&&m.to==='host')onMsg(m.from,m.data)};setTimeout(onReady,0);return {send:(to,data)=>bc.postMessage({to,from:'host',data}),close:()=>bc.close()}}
+    if(!window.Peer){setTimeout(()=>onErr('lib'),0);return {send(){},close(){}}}
+    const peer=new Peer(PREFIX+code),conns={};
+    peer.on('open',onReady);
+    peer.on('error',e=>onErr(e.type==='unavailable-id'?'taken':String(e.type||e)));
+    peer.on('connection',c=>{
+      c.on('data',d=>{if(d&&d.pid){conns[d.pid]=c;onMsg(d.pid,d)}});
+      c.on('close',()=>{for(const k in conns)if(conns[k]===c){delete conns[k];onMsg(k,{type:'gone'})}});
+    });
+    return {send:(to,data)=>{const c=conns[to];if(c&&c.open)c.send(data)},close:()=>peer.destroy()};
+  }
+  function playerLink(code,pid,onMsg,onOpen,onClose,onErr){
+    if(LOCAL){const bc=new BroadcastChannel(PREFIX+code);bc.onmessage=e=>{const m=e.data;if(m&&m.to===pid)onMsg(m.data)};setTimeout(onOpen,0);return {send:d=>bc.postMessage({to:'host',from:pid,data:{...d,pid}})}}
+    if(!window.Peer){setTimeout(()=>onErr('lib'),0);return {send(){}}}
+    const peer=new Peer();let conn=null;
+    peer.on('open',()=>{conn=peer.connect(PREFIX+code,{reliable:true});conn.on('open',onOpen);conn.on('data',onMsg);conn.on('close',onClose);conn.on('error',()=>onClose())});
+    peer.on('error',e=>onErr(e.type==='peer-unavailable'?'nogame':String(e.type||e)));
+    return {send:d=>{if(conn&&conn.open)conn.send({...d,pid})}};
+  }
+
+  /* ---------- host ---------- */
+  function host(opts){
+    const room={code:randCode(),players:[],err:null,mounted:null,open:true,closed:false,last:{}};
+    room.url=joinURL(room.code);
+    const changed=()=>{room.render();if(opts.onChange)opts.onChange()};
+    room.link=hostLink(room.code,(pid,m)=>{
+      let p=room.players.find(x=>x.id===pid);
+      if(m.type==='hello'){
+        const name=String(m.name||'').trim().slice(0,16)||'Player';
+        if(p){p.on=true;p.name=name}
+        else if(!room.open){room.link.send(pid,{type:'state',title:{en:'This game has already started',th:'เกมเริ่มไปแล้ว'},text:{en:'Ask the host to let you join at the start of the next level.',th:'ให้เจ้าภาพรับเข้าตอนเริ่มระดับถัดไป'}});return}
+        else if(room.players.length>=12){room.link.send(pid,{type:'state',title:{en:'The room is full',th:'ห้องเต็มแล้ว'},text:''});return}
+        else{p={id:pid,name,on:true};room.players.push(p)}
+        if(room.last[pid])room.link.send(pid,room.last[pid]);else room.link.send(pid,{type:'state',title:{en:`You're in, ${name}!`,th:`เข้าแล้ว ${name}!`},text:{en:'Look at the big screen. The game starts soon.',th:'ดูที่จอใหญ่ เกมกำลังจะเริ่ม'}});
+        changed();if(opts.onJoin)opts.onJoin(p);return;
+      }
+      if(!p)return;
+      if(m.type==='gone'){p.on=false;changed();return}
+      if(opts.onMsg)opts.onMsg(p,m);
+    },()=>room.render(),e=>{room.err=e;room.render()});
+    room.send=(pid,state)=>{state={type:'state',...state};room.last[pid]=state;room.link.send(pid,state)};
+    room.sendAll=fn=>room.players.forEach(p=>room.send(p.id,fn(p)));
+    room.active=()=>room.players.filter(p=>p.on);
+    room.mount=el=>{room.mounted=el;room.render()};
+    room.render=()=>{
+      const el=room.mounted;if(!el||!el.isConnected)return;
+      if(room.err){el.innerHTML=`<p class="mperr">${room.err==='lib'?tr('The connection library could not load. Check the internet connection.','โหลดระบบเชื่อมต่อไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ต'):tr('Connection problem: ','การเชื่อมต่อมีปัญหา: ')+esc(room.err)}</p>`;return}
+      el.innerHTML=`<div class="mpqr">${qrSVG(room.url,6)}</div><div class="mpinfo"><div class="mpcode">${room.code}</div><p class="mplink">${tr('Scan the code, or open','สแกนโค้ด หรือเปิดลิงก์')} <b>${esc(room.url)}</b></p>
+        <p class="mpcount">${tr('Players','ผู้เล่น')} (${room.active().length})</p><div class="mpchips">${room.players.length?room.players.map(p=>`<span class="mpchip${p.on?'':' away'}">${esc(p.name)}</span>`).join(''):`<span class="mpwait">${tr('Waiting for players to join…','รอผู้เล่นเข้าร่วม…')}</span>`}</div></div>`;
+    };
+    room.close=()=>{room.closed=true;try{room.link.close()}catch(e){}};
+    addEventListener('grlang',()=>room.render());
+    return room;
+  }
+
+  /* ---------- phone ---------- */
+  const PT={en:{joinGame:c=>`Join game ${c}`,yourName:'Your name',namePh:'e.g. Mint',join:'Join',joining:'Joining…',connecting:'Connecting to the big screen.',lost:'Connection lost',safe:'Your score is safe on the big screen.',rejoin:'Rejoin',send:'Send',nogame:c=>`No game found with code ${c}. Check the code on the big screen.`,lib:'The connection library could not load. Check the internet connection.',conn:'Connection problem: ',you:'you',pts:k=>`${k} ${k===1?'pt':'pts'}`,sent:'Sent!'},
+            th:{joinGame:c=>`เข้าร่วมเกม ${c}`,yourName:'ชื่อของคุณ',namePh:'เช่น มิ้นท์',join:'เข้าร่วม',joining:'กำลังเข้าร่วม…',connecting:'กำลังเชื่อมต่อกับจอใหญ่',lost:'การเชื่อมต่อหลุด',safe:'คะแนนของคุณยังอยู่ที่จอใหญ่',rejoin:'เข้าใหม่',send:'ส่ง',nogame:c=>`ไม่พบเกมรหัส ${c} กรุณาตรวจรหัสบนจอใหญ่`,lib:'โหลดระบบเชื่อมต่อไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ต',conn:'การเชื่อมต่อมีปัญหา: ',you:'คุณ',pts:k=>`${k} คะแนน`,sent:'ส่งแล้ว!'}};
+  function phone(code){
+    const T=()=>PT[window.GR_LANG]||PT.en;
+    let pid=null;try{const k='gr-room-pid-'+code;pid=(LOCAL?sessionStorage:localStorage).getItem(k);if(!pid){pid=Math.random().toString(36).slice(2,10);(LOCAL?sessionStorage:localStorage).setItem(k,pid)}}catch(e){pid=Math.random().toString(36).slice(2,10)}
+    let name='';try{name=localStorage.getItem('gr-room-name')||''}catch(e){}
+    const P={status:'name',state:null,err:null,link:null,sentAt:0};
+    const root=document.getElementById('mpPhone');
+    function connect(){
+      P.status='connecting';draw();
+      P.link=playerLink(code,pid,m=>{if(m.type==='state'){P.state=m;P.status='in';if(m.seq!==P.seq){P.seq=m.seq;P.sentAt=0}draw()}},()=>P.link.send({type:'hello',name}),()=>{P.status='lost';draw()},e=>{P.status='name';P.err=e;draw()});
+    }
+    function draw(){
+      const t=T();
+      if(P.status==='name'){
+        root.innerHTML=`<div class="mpcard"><h2>${t.joinGame(esc(code))}</h2><form id="mpName"><label for="mpNameIn">${t.yourName}</label><input id="mpNameIn" maxlength="16" autocomplete="nickname" value="${esc(name)}" placeholder="${t.namePh}" required><button class="go big">${t.join}</button></form>${P.err?`<p class="mperr">${esc(P.err==='nogame'?t.nogame(code):P.err==='lib'?t.lib:t.conn+P.err)}</p>`:''}</div>`;
+        document.getElementById('mpName').onsubmit=e=>{e.preventDefault();name=document.getElementById('mpNameIn').value.trim().slice(0,16);if(!name)return;try{localStorage.setItem('gr-room-name',name)}catch(er){}P.err=null;connect()};return;
+      }
+      if(P.status==='connecting'){root.innerHTML=`<div class="mpcard"><h2>${t.joining}</h2><p class="mpsub">${t.connecting}</p></div>`;return}
+      if(P.status==='lost'){root.innerHTML=`<div class="mpcard"><h2>${t.lost}</h2><p class="mpsub">${t.safe}</p><button class="go big" id="mpRe">${t.rejoin}</button></div>`;document.getElementById('mpRe').onclick=()=>location.reload();return}
+      const S=P.state||{};
+      const board=S.board?`<ol class="mpboard">${S.board.map((r,i)=>`<li class="${r.me?'me':''}"><span class="rk">${i+1}</span><span class="nm">${esc(r.name)}${r.me?` <small>(${t.you})</small>`:''}</span><span class="tm">${t.pts(r.pts)}</span></li>`).join('')}</ol>`:'';
+      const arr=S.arrange?arrangeHTML(S):'';
+      const ask=S.ask?`<form id="mpAsk" class="mpask"><label for="mpAns">${esc(L(S.ask.prompt))}</label><input id="mpAns" type="number" inputmode="numeric" ${S.ask.can&&!P.sentAt?'':'disabled'} autocomplete="off"><button class="go big" ${S.ask.can&&!P.sentAt?'':'disabled'}>${P.sentAt?t.sent:t.send}</button></form>`:'';
+      root.innerHTML=`<div class="mpcard ${S.tone||''}">${S.game?`<p class="mpgame">${esc(L(S.game))}</p>`:''}<h2>${esc(L(S.title))}</h2>${S.text?`<p class="mpsub">${esc(L(S.text))}</p>`:''}${arr}${ask}${S.note?`<p class="mpnote">${esc(L(S.note))}</p>`:''}${S.me!=null?`<p class="mpme">${t.pts(S.me)}</p>`:''}${board}</div>`;
+      bindArrange(S);
+      const f=document.getElementById('mpAsk');
+      if(f){const inp=document.getElementById('mpAns');if(!inp.disabled)inp.focus();f.onsubmit=e=>{e.preventDefault();const v=inp.value.trim();if(v===''||P.sentAt)return;P.sentAt=Date.now();P.link.send({type:'answer',v:Number(v),seq:S.seq});draw()}}
+    }
+    function evalEq(vals,ops){const terms=[vals[0]],signs=[];for(let i=0;i<ops.length;i++){const o=ops[i],v=vals[i+1];if(o==='×')terms[terms.length-1]*=v;else if(o==='÷'){if(v===0)return NaN;terms[terms.length-1]/=v}else{signs.push(o);terms.push(v)}}let r=terms[0];signs.forEach((sg,i)=>{r=sg==='+'?r+terms[i+1]:r-terms[i+1]});return r}
+    const fmtV=v=>Math.abs(v-Math.round(v))<1e-9?String(Math.round(v)):(Math.round(v*100)/100).toString();
+    function arrangeHTML(S){
+      const A=S.arrange;if(!P.arr||P.arr.seq!==S.seq)P.arr={seq:S.seq,order:A.nums.map((_,i)=>i),ops:A.ops.slice(),sel:null};
+      const a=P.arr,locked=!A.can||P.sentAt,vals=a.order.map(i=>A.nums[i]),v=evalEq(vals,a.ops),ok=isFinite(v),d=ok?Math.abs(v-A.target):null;
+      let h='';a.order.forEach((ni,k)=>{h+=`<button type="button" class="mptile n${a.sel==='n'+k?' sel':''}" data-k="n${k}" ${locked?'disabled':''}>${A.nums[ni]}</button>`;if(k<a.ops.length)h+=`<button type="button" class="mptile o${a.sel==='o'+k?' sel':''}" data-k="o${k}" ${locked?'disabled':''}>${a.ops[k]}</button>`});
+      const tt=window.GR_LANG==='th';
+      return `<div class="mptarget">${tt?'เป้า':'Target'} <b>${A.target}</b></div><div class="mptiles">${h}</div>
+        <p class="mpres ${ok?'':'bad'}">${vals.map((x,k)=>x+(k<a.ops.length?' '+a.ops[k]+' ':'')).join('')} = ${ok?fmtV(v):'÷0'}${ok?` <small>${d===0?(tt?'ตรงเป๊ะ! 🎯':'exact! 🎯'):(tt?'ห่าง ':'')+fmtV(d)+(tt?'':' away')}</small>`:''}</p>
+        ${locked?'':`<p class="mpsub">${tt?'แตะสองใบเพื่อสลับ':'Tap two cards to swap them'}</p><button type="button" class="go big" id="mpLock" ${ok?'':'disabled'}>${tt?'ยืนยัน':'Lock in'}</button>`}`;
+    }
+    function bindArrange(S){
+      if(!S.arrange)return;const a=P.arr;
+      root.querySelectorAll('.mptile[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(!a.sel||a.sel[0]!==k[0])a.sel=k;else if(a.sel===k)a.sel=null;else{const x=+a.sel.slice(1),y=+k.slice(1);if(k[0]==='n')[a.order[x],a.order[y]]=[a.order[y],a.order[x]];else[a.ops[x],a.ops[y]]=[a.ops[y],a.ops[x]];a.sel=null}draw()});
+      const lb=document.getElementById('mpLock');if(lb)lb.onclick=()=>{P.sentAt=Date.now();P.link.send({type:'lock',order:a.order.slice(),ops:a.ops.slice(),seq:S.seq});draw()};
+    }
+    addEventListener('grlang',draw);
+    draw();
+  }
+  window.GR_ROOM={host,joinURL,LOCAL};
+  document.addEventListener('DOMContentLoaded',()=>{
+    if(!JOIN)return;
+    const box=document.createElement('div');box.id='mpPhoneWrap';
+    box.innerHTML=`<header class="mptop"><span class="mpmark"><span>G</span><span>a</span><span>m</span><span>e</span><span class="w2">R</span><span>o</span><span>o</span><span>m</span></span></header><main id="mpPhone"></main>`;
+    document.body.appendChild(box);
+    const lb=document.getElementById('grLang');if(lb)box.querySelector('.mptop').appendChild(lb);
+    phone(JOIN);
+  });
 })();
 </script>
 </head>
@@ -1360,21 +1738,22 @@ figure.msdemo figcaption{margin-top:6px;text-align:center;font:400 12px/1.4 "Jet
 
   <section id="tg-setup" hidden>
     <h2 class="steph">Who's playing?</h2>
-    <div class="choices">
-      <button class="choice" aria-pressed="true"><b>You vs the bot</b><span>Race a bot to the closest equation.</span></button>
-      <button class="choice soonchoice" disabled aria-disabled="true"><b>Multiplayer</b><span>Play together, each on your own phone.</span><em class="soontag">Coming soon</em></button>
+    <div class="choices" id="tgModes">
+      <button class="choice" data-m="bot" aria-pressed="true"><b>You vs the bot</b><span>Race a bot to the closest equation.</span></button>
+      <button class="choice" data-m="multi" aria-pressed="false"><b>Multiplayer</b><span>Play together, each on your own phone.</span></button>
     </div>
+    <div id="tgRoomWrap" hidden><h2 class="steph">Join on your phones</h2><div class="mproom" id="tgRoom"></div><p class="sub">Everyone gets the same cards on their phone. Closest to the target scores a point, and hitting it exactly scores a bonus point. First to 7 wins.</p></div>
     <h2 class="steph">Choose a level</h2>
     <div class="choices three" id="tgLevels">
       <button class="choice" data-l="0" aria-pressed="true"><b>Junior</b><span>4 numbers, + and − only, targets up to 20</span></button>
       <button class="choice" data-l="1" aria-pressed="false"><b>Standard</b><span>4 numbers, + − × ÷, targets up to 50</span></button>
       <button class="choice" data-l="2" aria-pressed="false"><b>Advanced</b><span>5 numbers, + − × ÷, targets up to 100</span></button>
     </div>
-    <h2 class="steph">Choose your bot</h2>
+    <div id="tgBotWrap"><h2 class="steph">Choose your bot</h2>
     <div class="choices" id="tgBots">
       <button class="choice" data-b="easy" aria-pressed="true"><b>Easy bot</b><span>Slower, and doesn't always find the best equation.</span></button>
       <button class="choice" data-b="smart" aria-pressed="false"><b>Smart bot</b><span>Quick, and usually finds the closest equation.</span></button>
-    </div>
+    </div></div>
     <div class="ctrl"><button class="go big" id="tgStart">Deal the cards</button></div>
   </section>
 
@@ -1404,7 +1783,7 @@ figure.msdemo figcaption{margin-top:6px;text-align:center;font:400 12px/1.4 "Jet
         <li><b>Every column stands on the floor.</b> Any part you can't see is filled in solid, so count those cubes too.</li>
         <li><b>Count every cube</b>, type your answer and press Check. Wrong? Look again and try as many times as you like.</li>
         <li><b>Tip:</b> count one layer at a time, or start from a full box and take away the missing cubes.</li>
-        <li><b>Multiplayer</b> is coming soon. For now, play on your own and beat your best.</li>
+        <li><b>Multiplayer:</b> everyone sees the puzzle on the big screen and answers on their own phone. First right answer scores.</li>
       </ol>
     </div>
     <button class="go big" id="ccReady2">I'm ready!</button>
@@ -1414,8 +1793,15 @@ figure.msdemo figcaption{margin-top:6px;text-align:center;font:400 12px/1.4 "Jet
     <h2 class="steph">Who's playing?</h2>
     <div class="choices">
       <button class="choice" data-mode="single"><b>Single player</b><span>Count, check, and try again until you get it.</span></button>
-      <button class="choice soonchoice" data-mode="multi" disabled aria-disabled="true"><b>Multiplayer</b><span>Play together, each on your own phone.</span><em class="soontag">Coming soon</em></button>
+      <button class="choice" data-mode="multi"><b>Multiplayer</b><span>Play together, each on your own phone.</span></button>
     </div>
+  </section>
+
+  <section id="cc-room" class="ccstep" hidden>
+    <h2 class="steph">Join on your phones</h2>
+    <div class="mproom" id="ccRoom"></div>
+    <p class="sub">Everyone sees the shape on this screen and answers on their own phone. First right answer: 1 point. A wrong answer is out for that shape. Scores are shown after 10 shapes.</p>
+    <div class="ctrl" style="justify-content:flex-start"><button class="go" id="ccRoomGo" disabled>Choose a level</button><button class="linkbtn" id="ccRoomBack" style="margin:0">← Change player mode</button></div>
   </section>
 
   <section id="cc-level" class="ccstep" hidden>
@@ -1447,6 +1833,7 @@ figure.msdemo figcaption{margin-top:6px;text-align:center;font:400 12px/1.4 "Jet
     </div>
     <p class="trayhelp">The shape keeps turning. Drag it to turn it yourself.</p>
 
+    <div class="buzz" id="ccBuzz" hidden></div>
     <form id="ccForm" class="answer" autocomplete="off">
       <label for="ccAns">How many cubes?</label>
       <input id="ccAns" type="text" inputmode="numeric" maxlength="4" placeholder="?" disabled>
@@ -1468,6 +1855,13 @@ figure.msdemo figcaption{margin-top:6px;text-align:center;font:400 12px/1.4 "Jet
       <button id="ccNew">New shape</button>
       <button id="ccChange">Change level</button>
     </div>
+  </section>
+
+  <section id="cc-summary" hidden>
+    <h2 class="steph" id="ccSumTitle">Level complete</h2>
+    <ol class="scores" id="ccSumList"></ol>
+    <p class="sumnote" id="ccSumNote"></p>
+    <div class="ctrl"><button class="go" id="ccSumNext">Next level</button><button id="ccSumAgain">Play this level again</button><button id="ccSumPlayers">Change players</button></div>
   </section>
 
   <section id="cc-board" class="board" hidden>
@@ -1495,7 +1889,7 @@ figure.msdemo figcaption{margin-top:6px;text-align:center;font:400 12px/1.4 "Jet
         <li><b>A rectangle</b> is any block of whole squares, even a single square.</li>
         <li><b>Count every rectangle</b> whose numbers add up to the target. Empty squares count as 0, and a rectangle can't cross a gap in the board.</li>
         <li><b>Type how many</b> and press Check. Afterwards you'll see every rectangle drawn out, with a tip for the trick.</li>
-        <li><b>Multiplayer</b> is coming soon. For now, play on your own and beat your best.</li>
+        <li><b>Multiplayer:</b> everyone sees the puzzle on the big screen and answers on their own phone. First right answer scores.</li>
       </ol>
     </div>
     <button class="go big" id="crReady2">I'm ready!</button>
@@ -1505,16 +1899,16 @@ figure.msdemo figcaption{margin-top:6px;text-align:center;font:400 12px/1.4 "Jet
     <h2 class="steph">Who's playing?</h2>
     <div class="choices">
       <button class="choice" data-mode="single"><b>Single player</b><span>Count, check, and try again until you get it.</span></button>
-      <button class="choice soonchoice" data-mode="multi" disabled aria-disabled="true"><b>Multiplayer</b><span>Play together, each on your own phone.</span><em class="soontag">Coming soon</em></button>
+      <button class="choice" data-mode="multi"><b>Multiplayer</b><span>Play together, each on your own phone.</span></button>
     </div>
   </section>
 
   <section id="cr-players" hidden>
-    <h2 class="steph">Who's racing?</h2>
-    <div class="ehrow"><label>Players</label><div class="sizes" id="crCount"></div></div>
-    <div class="ehnames" id="crNames" style="margin-top:12px"></div>
-    <p class="sub">Each puzzle, whoever taps their name first gets to answer. Right answer: 1 point. Wrong answer: out for that puzzle. Scores are shown at the end of the level.</p>
-    <div class="ctrl" style="justify-content:flex-start"><button class="go" id="crPlayersGo">Choose a level</button><button class="linkbtn" id="crPlayersBack" style="margin:0">← Change player mode</button></div>
+    <h2 class="steph">Join on your phones</h2>
+    <div class="mproom" id="crRoom"></div>
+    <div hidden><div id="crCount"></div><div id="crNames"></div></div>
+    <p class="sub">Everyone sees the grid on this screen and answers on their own phone. First right answer: 1 point. A wrong answer is out for that puzzle. Scores are shown at the end of the level.</p>
+    <div class="ctrl" style="justify-content:flex-start"><button class="go" id="crPlayersGo" disabled>Choose a level</button><button class="linkbtn" id="crPlayersBack" style="margin:0">← Change player mode</button></div>
   </section>
 
   <section id="cr-level" hidden>
@@ -2071,7 +2465,7 @@ function loop(t){
 function go(){if(!raf&&active){last=0;raf=requestAnimationFrame(loop)}}
 
 /* ---------- game flow ---------- */
-function show(step){window.scrollTo(0,0);for(const id of ['cc-intro','cc-mode','cc-level','cc-play'])$(id).hidden=id!==step;$('cc-board').hidden=!(mode==='multi'&&step!=='cc-mode');if(!$('cc-board').hidden)renderBoard()}
+function show(step){window.scrollTo(0,0);for(const id of ['cc-intro','cc-mode','cc-room','cc-level','cc-play','cc-summary'])$(id).hidden=id!==step;$('cc-board').hidden=true;ccSync()}
 function tick(){const s=elapsed+(running?Math.floor((Date.now()-t0)/1000):0);$('ccTime').textContent=fmt(s);return s}
 function stopClock(){if(running){elapsed+=Math.floor((Date.now()-t0)/1000);running=false}clearInterval(timer)}
 function startClock(){t0=Date.now();running=true;clearInterval(timer);timer=setInterval(tick,500);tick()}
@@ -2091,18 +2485,21 @@ function freshShape(){
   for(let a=0;a<20;a++){const sh=makeShape(level,Math.random),key=sh.w+'x'+sh.d+':'+sh.H.join(',');if(key!==lastKey||a===19){lastKey=key;return sh}}
 }
 function newRound(){
-  finished=false;
+  if(mode==='multi'&&ccIdx>=CCPER){ccSummary();return}
+  finished=false;locked=new Set();ccWinner=null;
   const sh=freshShape();W=sh.w;D=sh.d;heights=sh.H;total=sh.sum;roundDone=false;$('ccHow').hidden=true;
   played[level]++;
   $('ccNum').textContent=played[level];$('ccStart').textContent='Show the cubes';
   tries=0;elapsed=0;running=false;solved=false;clearInterval(timer);
   $('ccTries').textContent=0;$('ccTime').textContent='0:00';
-  $('ccModeL').textContent=mode==='multi'?'Multiplayer':'Single player';
+  $('ccModeL').textContent=mode==='multi'?`Race (${players.length} players)`:'Single player';
+  if(mode==='multi'){$('ccNum').textContent=`${ccIdx+1} of ${CCPER}`}
   $('ccLevelL').textContent=LEVELS[level].name;
   $('ccAns').value='';$('ccAns').disabled=true;$('ccCheck').disabled=true;
-  $('ccNameForm').hidden=true;$('ccNext').hidden=true;$('ccGiveup').hidden=mode==='multi';$('ccNew').hidden=false;
+  $('ccNameForm').hidden=true;$('ccNext').hidden=true;$('ccGiveup').hidden=false;$('ccNew').hidden=mode==='multi';$('ccForm').hidden=mode==='multi';$('ccBuzz').hidden=true;
+  $('ccGiveup').textContent=mode==='multi'?'Nobody knows: show answer':'Show answer';$('ccTries').parentElement.hidden=mode==='multi';
   msg('');
-  $('ccReadyText').textContent=mode==='multi'?'Next player, get ready!':'Ready to count?';
+  $('ccReadyText').textContent=mode==='multi'?`Everyone get ready! Shape ${ccIdx+1} of ${CCPER}.`:'Ready to count?';
   $('ccReady').hidden=false;
   if(mesh){mesh.visible=false;draw()}
   show('cc-play');
@@ -2110,7 +2507,9 @@ function newRound(){
 $('ccStart').onclick=()=>{
   if(!window.THREE){msg('The 3D view could not load. Check the internet connection and reload the page.','bad');return}
   build();if(mesh)mesh.visible=true;
-  $('ccReady').hidden=true;$('ccAns').disabled=false;$('ccCheck').disabled=false;$('ccAns').focus();
+  $('ccReady').hidden=true;
+  if(mode==='multi'){startClock();go();ccBuzz();ccSync();return}
+  $('ccAns').disabled=false;$('ccCheck').disabled=false;$('ccAns').focus();
   startClock();go();
 };
 $('ccForm').addEventListener('submit',e=>{
@@ -2137,14 +2536,68 @@ $('ccNameForm').addEventListener('submit',e=>{
   msg(`Saved! ${name} is number ${rank} on the ${LEVELS[level].name} scoreboard.`,'ok');
   renderBoard();
 });
-$('ccNext').onclick=()=>{$('ccNext').textContent='Next shape';newRound()};
+$('ccNext').onclick=()=>{$('ccNext').textContent='Next shape';if(mode==='multi')ccIdx++;newRound()};
 $('ccNew').onclick=()=>newRound();
-$('ccGiveup').onclick=()=>{if(solved||!running)return;solved=true;showHow();stopClock();$('ccAns').disabled=true;$('ccCheck').disabled=true;$('ccGiveup').hidden=true;$('ccNew').hidden=true;$('ccNext').hidden=false;msg(`The answer was ${total} cubes.`,'')};
+$('ccGiveup').onclick=()=>{if(solved||!running)return;ccReveal(`The answer was ${total} cubes.`)};
+function ccReveal(text,cls){solved=true;showHow();stopClock();$('ccAns').disabled=true;$('ccCheck').disabled=true;$('ccGiveup').hidden=true;$('ccNew').hidden=true;$('ccBuzz').hidden=true;$('ccNext').hidden=false;
+  if(mode==='multi')$('ccNext').textContent=ccIdx>=CCPER-1?'See the level scores':'Next shape';msg(text,cls||'');ccSync()}
 $('ccSpin').onclick=()=>{spin=!spin;$('ccSpin').textContent=spin?'Pause turning':'Keep turning'};
 $('ccChange').onclick=()=>{stopClock();levelLabels();show('cc-level')};
 $('ccBackMode').onclick=()=>show('cc-mode');
-document.querySelectorAll('#cc-mode .choice').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;levelLabels();show('cc-level')});
-document.querySelectorAll('#cc-level .choice').forEach(b=>b.onclick=()=>{level=b.dataset.level;boardLevel=level;newRound()});
+document.querySelectorAll('#cc-mode .choice').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;levelLabels();if(mode==='multi'){ccRoomOpen();show('cc-room')}else show('cc-level')});
+document.querySelectorAll('#cc-level .choice').forEach(b=>b.onclick=()=>{level=b.dataset.level;boardLevel=level;if(mode==='multi')ccStartLevel();else newRound()});
+
+/* ---------- phone multiplayer race: the big screen shows the shape, phones answer ---------- */
+const CCPER=10,CCNAME={en:'Counting Cubes',th:'Counting Cubes'};
+var ccRoom=null,players=[],locked=new Set(),ccIdx=0,ccWinner=null;
+function ccRoomOpen(){
+  if(!ccRoom||ccRoom.closed)ccRoom=GR_ROOM.host({onChange:()=>{$('ccRoomGo').disabled=!ccRoom.active().length},onMsg:ccAnswer});
+  ccRoom.mount($('ccRoom'));$('ccRoomGo').disabled=!ccRoom.active().length;
+}
+$('ccRoomGo').onclick=()=>{if(!ccRoom||!ccRoom.active().length)return;players=ccRoom.active().map(p=>({id:p.id,name:p.name,pts:0,times:[]}));levelLabels();show('cc-level')};
+$('ccRoomBack').onclick=()=>show('cc-mode');
+function ccStartLevel(){ccIdx=0;players.forEach(p=>{p.pts=0;p.times=[]});newRound()}
+function ccBuzz(){
+  $('ccBuzz').hidden=mode!=='multi'||!running||solved;
+  $('ccBuzz').innerHTML=`<p>${tr('Answer on your phones!','ตอบในมือถือของคุณ!')}</p><div class="mpstatus">${players.map((p,i)=>`<span class="${locked.has(i)?'out':''}">${esc(p.name)}</span>`).join('')}</div>`;
+}
+function ccAnswer(rp,m){
+  if(m.type!=='answer'||mode!=='multi')return;
+  const i=players.findIndex(p=>p.id===rp.id);if(i<0||!running||solved||locked.has(i))return;
+  const p=players[i],v=Number(m.v);
+  if(v===total){const secs=tick();p.pts++;p.times.push(secs);ccWinner=p;ccReveal(`${p.name} got it first: ${total} cubes in ${fmt(secs)}. +1 point!`,'ok')}
+  else{locked.add(i);
+    if(locked.size>=players.length)ccReveal(`Nobody got it this time. The answer was ${total} cubes.`);
+    else{msg(`Not ${v}. ${p.name} is out for this shape, everyone else keep counting!`,'bad');ccBuzz();ccSync()}}
+}
+function ccSummary(){
+  stopClock();
+  const st=players.slice().sort((a,b)=>b.pts-a.pts||a.times.reduce((x,y)=>x+y,0)-b.times.reduce((x,y)=>x+y,0)),top=st[0];
+  $('ccSumTitle').textContent=`${LEVELS[level].name} level complete!`;
+  $('ccSumList').innerHTML=st.map((p,i)=>`<li class="${p.pts&&p.pts===top.pts?'new':''}"><span class="rk">${i+1}</span><span class="nm">${esc(p.name)}<small>${p.times.length?`won ${p.times.length} ${p.times.length>1?'rounds':'round'} · fastest ${fmt(Math.min(...p.times))}`:'no rounds won yet'}</small></span><span class="tm">${p.pts} ${p.pts===1?'pt':'pts'}</span></li>`).join('');
+  $('ccSumNote').textContent=!top.pts?'Nobody scored this time.':`${top.name} wins the level!`;
+  const nx={easy:'medium',medium:'hard',hard:null}[level];$('ccSumNext').hidden=!nx;if(nx)$('ccSumNext').textContent=`Play ${LEVELS[nx].name} level`;
+  show('cc-summary');
+}
+$('ccSumNext').onclick=()=>{level={easy:'medium',medium:'hard'}[level]||level;boardLevel=level;ccStartLevel()};
+$('ccSumAgain').onclick=ccStartLevel;
+$('ccSumPlayers').onclick=()=>{ccRoomOpen();show('cc-room')};
+function ccBoard(me){return players.slice().sort((a,b)=>b.pts-a.pts).map(p=>({name:p.name,pts:p.pts,me:p.id===me}))}
+function ccSync(){
+  if(!ccRoom||mode!=='multi')return;
+  ccRoom.players.forEach(rp=>{
+    const i=players.findIndex(p=>p.id===rp.id),me=players[i];let st;
+    if(i<0)st={title:{en:`You're in, ${rp.name}!`,th:`เข้าแล้ว ${rp.name}!`},text:{en:'You can play from the next level.',th:'คุณจะได้เล่นตั้งแต่ระดับถัดไป'}};
+    else if(!$('cc-summary').hidden)st={title:{en:'Level complete!',th:'จบระดับแล้ว!'},text:{en:'Final scores',th:'คะแนนรวม'},board:ccBoard(rp.id)};
+    else if($('cc-play').hidden)st={title:{en:'Get ready!',th:'เตรียมตัว!'},text:{en:'The host is choosing a level.',th:'เจ้าภาพกำลังเลือกระดับ'},me:me.pts};
+    else if(!$('ccReady').hidden)st={title:{en:`Shape ${ccIdx+1} of ${CCPER}`,th:`รูปที่ ${ccIdx+1} จาก ${CCPER}`},text:{en:'Look at the big screen. The shape appears soon!',th:'ดูที่จอใหญ่ รูปกำลังจะมา!'},me:me.pts};
+    else if(!solved)st={title:{en:'How many cubes?',th:'มีลูกบาศก์กี่ลูก?'},text:{en:'Count the shape on the big screen.',th:'นับรูปทรงบนจอใหญ่'},ask:{prompt:{en:'Your answer',th:'คำตอบของคุณ'},can:!locked.has(i)},note:locked.has(i)?{en:"Not right, so you're out for this shape.",th:'ตอบผิด หมดสิทธิ์รูปนี้'}:null,me:me.pts,tone:locked.has(i)?'bad':''};
+    else st={title:ccWinner?(ccWinner.id===rp.id?{en:'You got it first! +1',th:'คุณตอบถูกก่อน! +1'}:{en:`${ccWinner.name} got it first`,th:`${ccWinner.name} ตอบถูกก่อน`}):{en:'Nobody got it',th:'ไม่มีใครตอบถูก'},
+      text:{en:`The answer was ${total} cubes.`,th:`คำตอบคือ ${total} ลูก`},me:me.pts,board:ccBoard(rp.id),tone:ccWinner&&ccWinner.id===rp.id?'good':''};
+    st.game=CCNAME;st.seq=ccIdx;ccRoom.send(rp.id,st);
+  });
+}
+window.__ccAns=()=>total;
 
 /* ---------- scoreboard ---------- */
 function loadScores(){try{return JSON.parse(localStorage.getItem('cc-scores')||'{}')||{}}catch(e){return {}}}
@@ -2312,6 +2765,7 @@ function drawGrid(hidden){
 }
 function drawBuzz(){
   $('crBuzz').hidden=!MULTI()||!running||solved;
+  if(MULTI()){$('crBuzz').innerHTML=`<p>${tr('Answer on your phones!','ตอบในมือถือของคุณ!')}</p><div class="mpstatus">${players.map((p,i)=>`<span class="${locked.has(i)?'out':''}">${esc(p.name)}</span>`).join('')}</div>`;return}
   $('crBuzz').innerHTML=`<p>Know the answer? Tap your name first!</p><div class="row">${players.map((p,i)=>`<button class="${answering===i?'on':''}" data-p="${i}" ${locked.has(i)||answering!==null?'disabled':''}>${esc(p.name)}${locked.has(i)?' (out)':''}</button>`).join('')}</div>`;
   $('crBuzz').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{answering=+b.dataset.p;drawBuzz();
     $('crForm').hidden=false;$('crAnsLabel').textContent=`${players[answering].name}, how many?`;$('crAns').value='';$('crAns').disabled=false;$('crCheck').disabled=false;$('crAns').focus();msg('')});
@@ -2336,11 +2790,11 @@ function newRound(){
   $('crNum').textContent=MULTI()?`${roundIdx+1} of ${PER}`:played[level];$('crGiveup').hidden=false;$('crSkip').hidden=MULTI();
   $('crReadyText').textContent=MULTI()?`Everyone get ready! Puzzle ${roundIdx+1} of ${PER}.`:'Ready to count?';
   $('crStart').textContent='Show the grid';
-  $('crReady').hidden=false;show('cr-play');
+  $('crReady').hidden=false;show('cr-play');crWinner=null;crSync();
 }
 $('crStart').onclick=()=>{
   drawGrid(false);$('crReady').hidden=true;startClock();
-  if(MULTI()){drawBuzz()}else{$('crAns').disabled=false;$('crCheck').disabled=false;$('crAns').focus()}
+  if(MULTI()){drawBuzz();crSync()}else{$('crAns').disabled=false;$('crCheck').disabled=false;$('crAns').focus()}
 };
 function showSol(){
   const sizes={};sols.forEach(([r1,c1,r2,c2])=>{const k=`${r2-r1+1} × ${c2-c1+1}`;sizes[k]=(sizes[k]||0)+1});
@@ -2360,7 +2814,7 @@ function endRound(text,cls){
   solved=true;stopClock();markDone();showSol();answering=null;
   $('crAns').disabled=true;$('crCheck').disabled=true;$('crGiveup').hidden=true;$('crSkip').hidden=true;$('crBuzz').hidden=true;if(MULTI())$('crForm').hidden=true;
   msg(text,cls);$('crNext').hidden=false;
-  $('crNext').textContent=MULTI()&&roundIdx>=PER-1?'See the level scores':'Next puzzle';$('crNext').focus();
+  $('crNext').textContent=MULTI()&&roundIdx>=PER-1?'See the level scores':'Next puzzle';$('crNext').focus();crSync();
 }
 $('crForm').addEventListener('submit',e=>{
   e.preventDefault();if(solved||!running)return;
@@ -2369,11 +2823,11 @@ $('crForm').addEventListener('submit',e=>{
   if(MULTI()){
     if(answering===null)return;
     const p=players[answering];
-    if(v===sols.length){const secs=tick();p.pts++;p.times.push(secs);endRound(`${p.name} got it first: ${sols.length} rectangles in ${fmt(secs)}. +1 point!`,'ok')}
+    if(v===sols.length){const secs=tick();p.pts++;p.times.push(secs);crWinner=p;endRound(`${p.name} got it first: ${sols.length} rectangles in ${fmt(secs)}. +1 point!`,'ok')}
     else{
       locked.add(answering);answering=null;$('crForm').hidden=true;
       if(locked.size>=players.length)endRound(`Nobody got it this time. The answer was ${sols.length} rectangles.`,'');
-      else{msg(`Not ${v}. ${p.name} is out for this round, everyone else keep counting!`,'bad');drawBuzz()}
+      else{msg(`Not ${v}. ${p.name} is out for this round, everyone else keep counting!`,'bad');drawBuzz();crSync()}
     }
     return;
   }
@@ -2387,10 +2841,40 @@ $('crGiveup').onclick=()=>{if(solved||!running)return;endRound(`The answer was $
 $('crEnd').onclick=()=>{const b=$('crEnd');if(b.dataset.sure){delete b.dataset.sure;b.textContent='End level now';stopClock();showSummary(true)}else{b.dataset.sure='1';b.textContent='Tap again to end the level';setTimeout(()=>{delete b.dataset.sure;b.textContent='End level now'},3000)}};
 $('crChange').onclick=()=>{stopClock();levelLabels();show('cr-level')};
 $('crBackMode').onclick=()=>show(MULTI()?'cr-players':'cr-mode');
-document.querySelectorAll('#cr-mode .choice').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;levelLabels();if(MULTI()){drawPlayers();show('cr-players')}else show('cr-level')});
+document.querySelectorAll('#cr-mode .choice').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;levelLabels();if(MULTI()){crRoomOpen();show('cr-players')}else show('cr-level')});
 document.querySelectorAll('#cr-level .choice').forEach(b=>b.onclick=()=>{level=b.dataset.level;if(MULTI())startLevel();else newRound()});
 function startLevel(){roundIdx=0;players.forEach(p=>{p.pts=0;p.times=[]});newRound()}
 
+/* ---------- phone multiplayer: the big screen shows the grid, phones answer ---------- */
+let crRoom=null,crWinner=null;
+const CRNAME={en:'Counting Rectangles',th:'Counting Rectangles'};
+function crRoomOpen(){
+  if(!crRoom||crRoom.closed)crRoom=GR_ROOM.host({onChange:()=>{$('crPlayersGo').disabled=!crRoom.active().length},onMsg:crAnswer});
+  crRoom.mount($('crRoom'));$('crPlayersGo').disabled=!crRoom.active().length;
+}
+function crAnswer(rp,m){
+  if(m.type!=='answer'||!MULTI())return;
+  const i=players.findIndex(p=>p.id===rp.id);
+  if(i<0||!running||solved||locked.has(i)||answering!==null)return;
+  answering=i;$('crAns').value=String(m.v);$('crForm').requestSubmit();
+}
+window.__crAns=()=>sols&&sols.length;
+function crBoard(me){return players.slice().sort((a,b)=>b.pts-a.pts).map(p=>({name:p.name,pts:p.pts,me:p.id===me}))}
+function crSync(final){
+  if(!crRoom||!MULTI())return;
+  crRoom.players.forEach(rp=>{
+    const i=players.findIndex(p=>p.id===rp.id),me=players[i],seq=roundIdx;
+    let st;
+    if(i<0)st={title:{en:`You're in, ${rp.name}!`,th:`เข้าแล้ว ${rp.name}!`},text:{en:'You can play from the next level.',th:'คุณจะได้เล่นตั้งแต่ระดับถัดไป'}};
+    else if(final)st={title:{en:'Level complete!',th:'จบระดับแล้ว!'},text:{en:'Final scores',th:'คะแนนรวม'},board:crBoard(rp.id)};
+    else if($('cr-play').hidden)st={title:{en:'Get ready!',th:'เตรียมตัว!'},text:{en:'The host is choosing a level.',th:'เจ้าภาพกำลังเลือกระดับ'},me:me.pts};
+    else if(!$('crReady').hidden)st={title:{en:`Puzzle ${roundIdx+1} of ${PER}`,th:`ข้อ ${roundIdx+1} จาก ${PER}`},text:{en:'Look at the big screen. The grid appears soon!',th:'ดูที่จอใหญ่ ตารางกำลังจะมา!'},me:me.pts};
+    else if(!solved)st={title:{en:'How many rectangles?',th:'มีสี่เหลี่ยมกี่รูป?'},text:{en:`Target ${cur.T}${cur.ge?' or more':''}. Count on the big screen.`,th:`เป้า ${cur.T}${cur.ge?' หรือมากกว่า':''} นับจากจอใหญ่`},ask:{prompt:{en:'Your answer',th:'คำตอบของคุณ'},can:!locked.has(i)},note:locked.has(i)?{en:"Not right, so you're out for this puzzle.",th:'ตอบผิด หมดสิทธิ์ข้อนี้'}:null,me:me.pts,tone:locked.has(i)?'bad':''};
+    else st={title:crWinner?(crWinner.id===rp.id?{en:'You got it first! +1',th:'คุณตอบถูกก่อน! +1'}:{en:`${crWinner.name} got it first`,th:`${crWinner.name} ตอบถูกก่อน`}):{en:'Nobody got it',th:'ไม่มีใครตอบถูก'},
+      text:{en:`The answer was ${sols.length} rectangles.`,th:`คำตอบคือ ${sols.length} รูป`},me:me.pts,board:crBoard(rp.id),tone:crWinner&&crWinner.id===rp.id?'good':''};
+    st.game=CRNAME;st.seq=seq;crRoom.send(rp.id,st);
+  });
+}
 /* ---------- players and the end-of-level summary ---------- */
 function drawPlayers(){
   const keep=[...document.querySelectorAll('#crNames input')].map(i=>i.value);
@@ -2398,7 +2882,7 @@ function drawPlayers(){
   $('crNames').innerHTML=[...Array(pcount)].map((_,i)=>`<input maxlength="16" placeholder="Player ${i+1}" value="${esc(keep[i]||(players[i]&&players[i].name!=='Player '+(i+1)?players[i].name:''))}" aria-label="Player ${i+1} name">`).join('');
 }
 $('crCount').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pcount=+b.dataset.v;drawPlayers()}});
-$('crPlayersGo').onclick=()=>{players=[...document.querySelectorAll('#crNames input')].map((i,k)=>({name:i.value.trim()||'Player '+(k+1),pts:0,times:[]}));levelLabels();show('cr-level')};
+$('crPlayersGo').onclick=()=>{if(!crRoom||!crRoom.active().length)return;players=crRoom.active().map(p=>({id:p.id,name:p.name,pts:0,times:[]}));levelLabels();show('cr-level');crSync()};
 $('crPlayersBack').onclick=()=>show('cr-mode');
 function showSummary(early){
   stopClock();
@@ -2408,11 +2892,11 @@ function showSummary(early){
   $('crSumList').innerHTML=st.map((p,i)=>`<li class="${p.pts&&p.pts===top.pts?'new':''}"><span class="rk">${i+1}</span><span class="nm">${esc(p.name)}<small>${p.times.length?`won ${p.times.length} ${p.times.length>1?'rounds':'round'} · fastest ${fmt(Math.min(...p.times))}`:'no rounds won yet'}</small></span><span class="tm">${p.pts} ${p.pts===1?'pt':'pts'}</span></li>`).join('');
   $('crSumNote').textContent=!top.pts?'Nobody scored this time.':tied.length>1?`It's a tie on points between ${tied.map(p=>p.name).join(' and ')}. The faster total time puts ${top.name} first.`:`${top.name} wins the level!`;
   const nx=NEXT[level];$('crSumNext').hidden=!nx;if(nx)$('crSumNext').textContent=`Play ${LV[nx].name} level`;
-  show('cr-summary');
+  show('cr-summary');crSync(true);
 }
 $('crSumNext').onclick=()=>{level=NEXT[level];startLevel()};
 $('crSumAgain').onclick=startLevel;
-$('crSumPlayers').onclick=()=>{drawPlayers();show('cr-players')};
+$('crSumPlayers').onclick=()=>{crRoomOpen();show('cr-players')};
 
 addEventListener('resize',()=>{if(cur&&!$('cr-play').hidden)drawGrid(!$('crReady').hidden)});
 (()=>{
@@ -2780,82 +3264,82 @@ function tourBuilder(el,target,onLock){
 }
 const TOUR=[
   {title:'Your chips',draw:el=>{
-    el.innerHTML=`<p>Everyone starts with the same pile of <b>chips</b> for betting. In a real game you choose 25, 50 or 100 chips each.</p>
-      <p>To join a hand, everyone pays <b>1 chip</b> into the pot.</p>
-      <p class="task">Tap a chip to pay it into the pot.</p>
-      <div class="row">${[0,1,2,3,4].map(i=>`<button class="coin ${T.paid&&i===0?'cashed':''}" data-i="${i}" ${T.paid&&i===0?'disabled':''}>${T.paid&&i===0?'in pot':'chip'}</button>`).join('')}</div>
-      <p class="sumup">Pot: ${T.paid?1:0} chip${T.paid?'':'s'}</p>
-      <p class="fb ok">${T.paid?'You\'re in the hand! The winners of each hand take the chips in the pot.':''}</p>`;
+    el.innerHTML=`<p>${tr(`Everyone starts with the same pile of <b>chips</b> for betting. In a real game you choose 25, 50 or 100 chips each.`,`ทุกคนเริ่มด้วย<b>ชิป</b>จำนวนเท่ากันไว้เดิมพัน ในเกมจริงเลือกได้คนละ 25, 50 หรือ 100 ชิป`)}</p>
+      <p>${tr(`To join a hand, everyone pays <b>1 chip</b> into the pot.`,`เพื่อเข้าเล่นแต่ละมือ ทุกคนจ่าย <b>1 ชิป</b> ลงกองกลาง`)}</p>
+      <p class="task">${tr(`Tap a chip to pay it into the pot.`,`แตะชิปเพื่อจ่ายลงกองกลาง`)}</p>
+      <div class="row">${[0,1,2,3,4].map(i=>`<button class="coin ${T.paid&&i===0?'cashed':''}" data-i="${i}" ${T.paid&&i===0?'disabled':''}>${T.paid&&i===0?tr('in pot','ในกองกลาง'):tr('chip','ชิป')}</button>`).join('')}</div>
+      <p class="sumup">${tr(`Pot: ${T.paid?1:0} chip${T.paid?'':'s'}`,`กองกลาง: ${T.paid?1:0} ชิป`)}</p>
+      <p class="fb ok">${T.paid?tr('You\'re in the hand! The winners of each hand take the chips in the pot.','คุณเข้าเล่นมือนี้แล้ว! ผู้ชนะของแต่ละมือได้ชิปในกองกลาง'):''}</p>`;
     el.querySelectorAll('.coin:not([disabled])').forEach(b=>b.onclick=()=>{T.paid=true;drawTour()});
   },done:()=>T.paid},
 
   {title:'Number cards and suits',draw:el=>{
     const sevens=T.sevens||(T.sevens=['diamond','spade','club','heart'].map(c=>N(7,c)));
-    el.innerHTML=`<p>Number cards go from <b>0 to 10</b>, and each number comes in four suits. The suit only matters to <b>break a tie</b>:</p>
+    el.innerHTML=`<p>${tr(`Number cards go from <b>0 to 10</b>, and each number comes in four suits. The suit only matters to <b>break a tie</b>:`,`ไพ่ตัวเลขมีตั้งแต่ <b>0 ถึง 10</b> แต่ละเลขมีสี่ดอก ดอกมีผลแค่ตอน<b>ตัดสินเสมอ</b>:`)}</p>
       <p class="suitrank">${['spade','heart','diamond','club'].map(x=>`<span class="s-${x}">${suitSVG(x,true)}<b>${CNAME[x]}</b></span>`).join('<em>&gt;</em>')}</p>
-      <p class="task">These are all 7s. Tap the strongest one.</p>
+      <p class="task">${tr(`These are all 7s. Tap the strongest one.`,`ทั้งหมดนี้คือเลข 7 แตะใบที่แรงที่สุด`)}</p>
       <div class="row">${sevens.map((c,i)=>`<button class="tap" data-i="${i}">${bigCard(c)}</button>`).join('')}</div>
-      <p class="fb ${T.gold?'ok':T.miss?'bad':''}">${T.gold?'Yes! Spade is the strongest suit.':T.miss?`Not quite, ${T.miss} isn't the strongest. Try again.`:''}</p>`;
+      <p class="fb ${T.gold?'ok':T.miss?'bad':''}">${T.gold?tr('Yes! Spade is the strongest suit.','ใช่! โพดำแรงที่สุด'):T.miss?tr(`Not quite, ${T.miss} isn't the strongest. Try again.`,`ยังไม่ใช่ ${T.miss} ไม่ใช่ใบที่แรงที่สุด ลองใหม่`):''}</p>`;
     el.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const c=sevens[+b.dataset.i];if(c.c==='spade')T.gold=true;else T.miss=CNAME[c.c];drawTour()});
   },done:()=>T.gold},
 
   {title:'Your three operators',draw:el=>{
-    el.innerHTML=`<p>You always have three operator cards: <b>+</b>, <b>−</b> and <b>÷</b>. At the end you must use <b>all of them</b> with your <b>4 numbers</b> to make one equation, like this:</p>
+    el.innerHTML=`<p>${tr(`You always have three operator cards: <b>+</b>, <b>−</b> and <b>÷</b>. At the end you must use <b>all of them</b> with your <b>4 numbers</b> to make one equation, like this:`,`คุณมีไพ่เครื่องหมายสามใบเสมอ: <b>+</b>, <b>−</b> และ <b>÷</b> ตอนจบต้องใช้<b>ทั้งหมด</b>กับ<b>ตัวเลข 4 ตัว</b>ให้เป็นสมการเดียว แบบนี้:`)}</p>
       <div class="row">${[N(7,'heart'),'+',N(3,'spade'),'−',N(8,'diamond'),'÷',N(2,'club')].map((x,i)=>typeof x==='string'?`<button class="tap" data-op="${x}">${opHTML(x)}</button>`:cardHTML(x)).join('')}</div>
-      <p class="task">Normal maths rules apply. Tap the operator that gets worked out first.</p>
-      <p class="fb ${T.div?'ok':T.wrongOp?'bad':''}">${T.div?'Right! × and ÷ always go before + and −. So 8 ÷ 2 = 4 first, then 7 + 3 − 4 = 6.':T.wrongOp?`Not ${T.wrongOp}. Remember: × and ÷ come before + and −.`:''}</p>`;
+      <p class="task">${tr(`Normal maths rules apply. Tap the operator that gets worked out first.`,`ใช้กฎคณิตศาสตร์ปกติ แตะเครื่องหมายที่ต้องคำนวณก่อน`)}</p>
+      <p class="fb ${T.div?'ok':T.wrongOp?'bad':''}">${T.div?tr('Right! × and ÷ always go before + and −. So 8 ÷ 2 = 4 first, then 7 + 3 − 4 = 6.','ถูกต้อง! × และ ÷ ทำก่อน + และ − เสมอ ดังนั้น 8 ÷ 2 = 4 ก่อน แล้ว 7 + 3 − 4 = 6'):T.wrongOp?tr(`Not ${T.wrongOp}. Remember: × and ÷ come before + and −.`,`ไม่ใช่ ${T.wrongOp} จำไว้ว่า × และ ÷ มาก่อน + และ −`):''}</p>`;
     el.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>{if(b.dataset.op==='÷')T.div=true;else T.wrongOp=b.dataset.op;drawTour()});
   },done:()=>T.div},
 
   {title:'The deal',draw:el=>{
-    el.innerHTML=`<p>Each player gets <b>1 hidden card</b> and <b>2 face-up cards</b>. Only you can see your hidden card. Everyone can see the face-up ones, so keep an eye on your opponents' cards.</p>
+    el.innerHTML=`<p>${tr(`Each player gets <b>1 hidden card</b> and <b>2 face-up cards</b>. Only you can see your hidden card. Everyone can see the face-up ones, so keep an eye on your opponents' cards.`,`ทุกคนได้<b>ไพ่คว่ำ 1 ใบ</b>และ<b>ไพ่หงาย 2 ใบ</b> ไพ่คว่ำเห็นแค่คุณ ไพ่หงายทุกคนเห็น จึงควรสังเกตไพ่ของคู่แข่ง`)}</p>
       <div class="tbl">
-        <div><span class="who">You</span><button class="tap" id="tPeek" aria-label="your hidden card">${T.peek?bigCard(ME[0],' flip'):'<span class="ecard big back"></span>'}</button>${bigCard(ME[1])}${bigCard(ME[2])}</div>
-        <div><span class="who">Bot</span><span class="ecard big back"></span>${bigCard(BOT[1])}${bigCard(BOT[2])}</div>
+        <div><span class="who">${tr('You','คุณ')}</span><button class="tap" id="tPeek" aria-label="your hidden card">${T.peek?bigCard(ME[0],' flip'):'<span class="ecard big back"></span>'}</button>${bigCard(ME[1])}${bigCard(ME[2])}</div>
+        <div><span class="who">${tr('Bot','บอท')}</span><span class="ecard big back"></span>${bigCard(BOT[1])}${bigCard(BOT[2])}</div>
       </div>
-      <p class="task" style="margin-top:12px">Tap your hidden card to peek at it.</p>
-      <p class="fb ok">${T.peek?'Your hidden card is the 3 of Spades. The Bot can\'t see it, and you can\'t see the Bot\'s.':''}</p>`;
+      <p class="task" style="margin-top:12px">${tr(`Tap your hidden card to peek at it.`,`แตะไพ่คว่ำของคุณเพื่อแอบดู`)}</p>
+      <p class="fb ok">${T.peek?tr('Your hidden card is the 3 of Spades. The Bot can\'t see it, and you can\'t see the Bot\'s.','ไพ่คว่ำของคุณคือ 3 โพดำ บอทมองไม่เห็น และคุณก็มองไม่เห็นของบอท'):''}</p>`;
     $('tPeek').onclick=()=>{T.peek=true;drawTour()};
   },done:()=>T.peek},
 
   {title:'Special cards: × and √',draw:el=>{
     const ops=['+','−','÷'],have=T.gave?ops.map(o=>o===T.gave?'×':o):ops;
-    el.innerHTML=`<p>The deck also has two special cards.</p>
-      <p><b>× card:</b> you swap it for one of your operators. You choose which one to give up, then you draw another card.</p>
+    el.innerHTML=`<p>${tr('The deck also has two special cards.','สำรับมีไพ่พิเศษสองใบ')}</p>
+      <p>${tr('<b>× card:</b> you swap it for one of your operators. You choose which one to give up, then you draw another card.','<b>ไพ่ ×:</b> ใช้แลกกับเครื่องหมายหนึ่งอันของคุณ คุณเลือกเองว่าจะทิ้งอันไหน แล้วจั่วไพ่อีกใบ')}</p>
       <div class="row"><span class="ecard special big">×</span>${have.map(o=>opHTML(o)).join('')}${T.gave?opHTML(T.gave,true):''}</div>
-      ${T.gave?`<p class="fb ok">You gave up ${T.gave}. Now your operators are ${have.join(' ')}. Then you'd draw another card.</p>`:`<p class="task">You drew ×. Pick an operator to give up:</p><div class="row">${ops.map(o=>`<button class="go" data-g="${o}">Give up ${o}</button>`).join('')}</div>`}
-      <p style="margin-top:14px"><b>√ card:</b> you must put it on one of your numbers, for example √9 = 3. You also draw an extra card. You can only have <b>one √</b>: a second one is set aside and you draw again.</p>`;
+      ${T.gave?`<p class="fb ok">${tr(`You gave up ${T.gave}. Now your operators are ${have.join(' ')}. Then you'd draw another card.`,`คุณทิ้ง ${T.gave} ตอนนี้เครื่องหมายของคุณคือ ${have.join(' ')} แล้วจะได้จั่วไพ่อีกใบ`)}</p>`:`<p class="task">${tr('You drew ×. Pick an operator to give up:','คุณจั่วได้ × เลือกเครื่องหมายที่จะทิ้ง:')}</p><div class="row">${ops.map(o=>`<button class="go" data-g="${o}">${tr('Give up','ทิ้ง')} ${o}</button>`).join('')}</div>`}
+      <p style="margin-top:14px">${tr('<b>√ card:</b> you must put it on one of your numbers, for example √9 = 3. You also draw an extra card. You can only have <b>one √</b>: a second one is set aside and you draw again.','<b>ไพ่ √:</b> ต้องใส่ให้ตัวเลขหนึ่งตัว เช่น √9 = 3 และได้จั่วไพ่เพิ่มหนึ่งใบ มี <b>√ ได้แค่อันเดียว</b> อันที่สองจะถูกวางแยกแล้วจั่วใหม่')}</p>`;
     el.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{T.gave=b.dataset.g;drawTour()});
   },done:()=>T.gave},
 
   {title:'Betting',draw:el=>{
-    const info={fold:'You drop out of this hand and lose the 1 chip you already paid. Good when your cards look hopeless.',call:'You pay 2 to match the Bot and stay in. The pot is now 6.',raise:'You pay 2 to match, plus 2 more. Now the Bot has to call your raise or fold.'};
-    el.innerHTML=`<p>After the deal there's a round of betting, like poker. On your turn you can:</p>
-      <ul><li><b>Check</b> if nobody has bet yet, or <b>Call</b> to match the bet</li><li><b>Bet or Raise</b>: 2 chips in the first round, 4 in the second (up to 3 raises a round)</li><li><b>Fold</b>: give up this hand</li></ul>
-      <p style="margin-top:12px">The pot has 2 chips. <b>The Bot bets 2.</b></p>
-      <p class="task">What do you do?</p>
-      <div class="row"><button data-a="fold">Fold</button><button class="go" data-a="call">Call 2</button><button class="go" data-a="raise">Raise 2 (pay 4)</button></div>
+    const info={fold:tr('You drop out of this hand and lose the 1 chip you already paid. Good when your cards look hopeless.','คุณออกจากมือนี้และเสีย 1 ชิปที่จ่ายไปแล้ว เหมาะเมื่อไพ่ดูไม่มีหวัง'),call:tr('You pay 2 to match the Bot and stay in. The pot is now 6.','คุณจ่าย 2 เท่าบอทเพื่ออยู่ต่อ ตอนนี้กองกลางมี 6'),raise:tr('You pay 2 to match, plus 2 more. Now the Bot has to call your raise or fold.','คุณจ่าย 2 เพื่อตาม และเพิ่มอีก 2 ตอนนี้บอทต้องตามหรือหมอบ')};
+    el.innerHTML=`<p>${tr('After the deal there\'s a round of betting, like poker. On your turn you can:','หลังแจกไพ่มีการเดิมพันหนึ่งรอบแบบโป๊กเกอร์ ในตาของคุณทำได้:')}</p>
+      ${tr('<ul><li><b>Check</b> if nobody has bet yet, or <b>Call</b> to match the bet</li><li><b>Bet or Raise</b>: 2 chips in the first round, 4 in the second (up to 3 raises a round)</li><li><b>Fold</b>: give up this hand</li></ul>','<ul><li><b>ผ่าน</b> ถ้ายังไม่มีใครเดิมพัน หรือ <b>ตาม</b> ให้เท่ากับที่เดิมพัน</li><li><b>เดิมพันหรือเพิ่ม</b>: 2 ชิปในรอบแรก 4 ในรอบที่สอง (เพิ่มได้สูงสุด 3 ครั้งต่อรอบ)</li><li><b>หมอบ</b>: ยอมแพ้มือนี้</li></ul>')}
+      <p style="margin-top:12px">${tr('The pot has 2 chips. <b>The Bot bets 2.</b>','กองกลางมี 2 ชิป <b>บอทเดิมพัน 2</b>')}</p>
+      <p class="task">${tr('What do you do?','คุณจะทำอะไร?')}</p>
+      <div class="row"><button data-a="fold">${tr('Fold','หมอบ')}</button><button class="go" data-a="call">${tr('Call 2','ตาม 2')}</button><button class="go" data-a="raise">${tr('Raise 2 (pay 4)','เพิ่ม 2 (จ่าย 4)')}</button></div>
       <p class="fb ok">${T.bet?info[T.bet]:''}</p>
-      ${T.bet?'<p>Then everyone still in gets <b>1 more face-up card</b> and there\'s a <b>second round of betting</b>. You end up with 4 numbers.</p>':''}`;
+      ${T.bet?'<p>'+tr('Then everyone still in gets <b>1 more face-up card</b> and there\'s a <b>second round of betting</b>. You end up with 4 numbers.','จากนั้นทุกคนที่ยังอยู่ได้<b>ไพ่หงายอีก 1 ใบ</b> และมี<b>การเดิมพันรอบที่สอง</b> สุดท้ายคุณจะมีตัวเลข 4 ตัว')+'</p>':''}`;
     el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{T.bet=b.dataset.a;drawTour()});
   },done:()=>T.bet},
 
   {title:'Pick your target in secret',draw:el=>{
     const hi=best(ME.map(c=>c.v),['+','−','÷'],0,20),lo=best(ME.map(c=>c.v),['+','−','÷'],0,1);
-    el.innerHTML=`<p>Everyone still in now secretly picks a target: <b>High (20)</b> or <b>Low (1)</b>. Here's your final hand:</p>
+    el.innerHTML=`<p>${tr('Everyone still in now secretly picks a target: <b>High (20)</b> or <b>Low (1)</b>. Here\'s your final hand:','ทุกคนที่ยังอยู่เลือกเป้าแบบลับ: <b>สูง (20)</b> หรือ <b>ต่ำ (1)</b> นี่คือไพ่สุดท้ายของคุณ:')}</p>
       <div class="row">${ME.map((c,i)=>bigCard(c,i?'':' hid')).join('')}<span class="sep"></span>${['+','−','÷'].map(o=>opHTML(o)).join('')}</div>
-      <p>Tip: adding big numbers helps for High, and dividing helps for Low.</p>
-      <p class="task">Which target do you pick?</p>
-      <div class="row"><button class="go" data-t="high">High: 20</button><button class="go" data-t="low">Low: 1</button></div>
-      <p class="fb ok">${T.target?(T.target==='high'?`High it is. With these cards you can get within ${fmtV(hi.d)} of 20.`:`Low it is. With these cards you can get within ${fmtV(lo.d)} of 1.`):''}</p>`;
+      <p>${tr('Tip: adding big numbers helps for High, and dividing helps for Low.','เคล็ดลับ: บวกเลขใหญ่ช่วยให้ได้สูง การหารช่วยให้ได้ต่ำ')}</p>
+      <p class="task">${tr('Which target do you pick?','คุณเลือกเป้าไหน?')}</p>
+      <div class="row"><button class="go" data-t="high">${tr('High: 20','สูง: 20')}</button><button class="go" data-t="low">${tr('Low: 1','ต่ำ: 1')}</button></div>
+      <p class="fb ok">${T.target?(T.target==='high'?tr(`High it is. With these cards you can get within ${fmtV(hi.d)} of 20.`,`เลือกสูง ไพ่ชุดนี้ทำได้ห่างจาก 20 ไม่เกิน ${fmtV(hi.d)}`):tr(`Low it is. With these cards you can get within ${fmtV(lo.d)} of 1.`,`เลือกต่ำ ไพ่ชุดนี้ทำได้ห่างจาก 1 ไม่เกิน ${fmtV(lo.d)}`)):''}</p>`;
     el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{T.target=b.dataset.t;T.locked=null;drawTour()});
   },done:()=>T.target},
 
   {title:'Build your equation',draw:el=>{
     const target=T.target==='low'?1:20;
-    el.innerHTML=`<p>Now arrange all 4 numbers and all 3 operators into one equation. Get as close to <b>${target}</b> as you can.</p>
-      <p class="task">Tap two numbers to swap them, or two operators to swap them. Then lock it in.</p><div id="tB"></div>
-      <p class="fb ok">${T.locked!=null?`Locked in: ${fmtV(T.locked)}. On to the showdown!`:''}</p>`;
+    el.innerHTML=`<p>${tr(`Now arrange all 4 numbers and all 3 operators into one equation. Get as close to <b>${target}</b> as you can.`,`เรียงตัวเลขทั้ง 4 ตัวและเครื่องหมายทั้ง 3 อันให้เป็นสมการเดียว ให้ใกล้ <b>${target}</b> ที่สุด`)}</p>
+      <p class="task">${tr('Tap two numbers to swap them, or two operators to swap them. Then lock it in.','แตะตัวเลขสองตัวเพื่อสลับ หรือเครื่องหมายสองอันเพื่อสลับ แล้วกดยืนยัน')}</p><div id="tB"></div>
+      <p class="fb ok">${T.locked!=null?tr(`Locked in: ${fmtV(T.locked)}. On to the showdown!`,`ยืนยันแล้ว: ${fmtV(T.locked)} ไปเปิดไพ่กัน!`):''}</p>`;
     tourBuilder($('tB'),target,(v,txt)=>{T.locked=v;T.eqText=txt;drawTour()});
   },done:()=>T.locked!=null},
 
@@ -2864,33 +3348,34 @@ const TOUR=[
     const botEq=bo.map((c,i)=>c.v+(i<3?' '+bh.ops[i]+' ':'')).join(''),me=T.locked,pot=14;
     const myD=Math.abs(me-(T.target==='low'?1:20)),botD=bh.d;
     let res;
-    if(T.target==='low')res=`You're the only one who picked Low, so you win the Low half: <b>7 chips</b>. The Bot wins the High half: <b>7 chips</b>.`;
-    else if(Math.abs(myD-botD)<1e-9)res=`You're both exactly ${fmtV(myD)} away, a tie! Your best card is the 9 of Diamonds and the Bot's is the 10 of Spades, so the Bot wins all ${pot} chips.`;
-    else res=myD<botD?`You both picked High and you're closer to 20, so you win the whole pot: <b>${pot} chips</b>!`:`You both picked High and the Bot is closer to 20, so the Bot wins the whole pot of ${pot}. The Bot's face-up 8 and 4 were a clue it might go High, so picking Low would have won you half the pot!`;
-    el.innerHTML=`<p>Everyone shows their cards, their target and their equation. Pot: <b>${pot} chips</b>.</p>
+    if(T.target==='low')res=tr(`You're the only one who picked Low, so you win the Low half: <b>7 chips</b>. The Bot wins the High half: <b>7 chips</b>.`,`คุณเป็นคนเดียวที่เลือกต่ำ จึงได้ครึ่งของต่ำ: <b>7 ชิป</b> บอทได้ครึ่งของสูง: <b>7 ชิป</b>`);
+    else if(Math.abs(myD-botD)<1e-9)res=tr(`You're both exactly ${fmtV(myD)} away, a tie! Your best card is the 9 of Diamonds and the Bot's is the 10 of Spades, so the Bot wins all ${pot} chips.`,`ห่างเท่ากันพอดีที่ ${fmtV(myD)} เสมอ! ไพ่ดีที่สุดของคุณคือ 9 ข้าวหลามตัด ของบอทคือ 10 โพดำ บอทจึงได้ทั้งหมด ${pot} ชิป`);
+    else res=myD<botD?tr(`You both picked High and you're closer to 20, so you win the whole pot: <b>${pot} chips</b>!`,`ทั้งคู่เลือกสูงและคุณใกล้ 20 กว่า คุณได้กองกลางทั้งหมด: <b>${pot} ชิป</b>!`):tr(`You both picked High and the Bot is closer to 20, so the Bot wins the whole pot of ${pot}. The Bot's face-up 8 and 4 were a clue it might go High, so picking Low would have won you half the pot!`,`ทั้งคู่เลือกสูงและบอทใกล้ 20 กว่า บอทได้กองกลางทั้งหมด ${pot} ชิป ไพ่หงาย 8 กับ 4 ของบอทเป็นเบาะแสว่าจะเลือกสูง ถ้าคุณเลือกต่ำจะได้ครึ่งกองกลาง!`);
+    el.innerHTML=`<p>${tr(`Everyone shows their cards, their target and their equation. Pot: <b>${pot} chips</b>.`,`ทุกคนเปิดไพ่ เป้า และสมการ กองกลาง: <b>${pot} ชิป</b>`)}</p>
       <div class="tbl">
-        <div><span class="who">You</span>${ME.map(c=>cardHTML(c)).join('')}<span class="tag ${T.target==='high'?'hi':'lo'}">${T.target==='high'?'High 20':'Low 1'}</span><b>${esc(T.eqText||'')} = ${fmtV(me)}</b></div>
-        <div><span class="who">Bot</span>${BOT.map(c=>cardHTML(c)).join('')}<span class="tag hi">High 20</span><b>${botEq} = ${fmtV(bh.v)}</b></div>
+        <div><span class="who">${tr('You','คุณ')}</span>${ME.map(c=>cardHTML(c)).join('')}<span class="tag ${T.target==='high'?'hi':'lo'}">${T.target==='high'?tr('High 20','สูง 20'):tr('Low 1','ต่ำ 1')}</span><b>${esc(T.eqText||'')} = ${fmtV(me)}</b></div>
+        <div><span class="who">${tr('Bot','บอท')}</span>${BOT.map(c=>cardHTML(c)).join('')}<span class="tag hi">${tr('High 20','สูง 20')}</span><b>${botEq} = ${fmtV(bh.v)}</b></div>
       </div>
-      <p class="sumup" style="margin-top:14px">Who wins?</p>
+      <p class="sumup" style="margin-top:14px">${tr('Who wins?','ใครชนะ?')}</p>
       <p>${res}</p>
-      <p>The rules: the player closest to 20 among the High players and the one closest to 1 among the Low players <b>split the pot</b>. If everyone picked the same target, the closest takes <b>everything</b>. In a tie, the player with the best number card wins.</p>`;
+      <p>${tr('The rules: the player closest to 20 among the High players and the one closest to 1 among the Low players <b>split the pot</b>. If everyone picked the same target, the closest takes <b>everything</b>. In a tie, the player with the best number card wins.','กติกา: คนที่ใกล้ 20 ที่สุดในกลุ่มสูง และคนที่ใกล้ 1 ที่สุดในกลุ่มต่ำ <b>แบ่งกองกลาง</b> ถ้าทุกคนเลือกเป้าเดียวกัน คนที่ใกล้ที่สุดได้<b>ทั้งหมด</b> ถ้าเสมอ คนที่มีไพ่ตัวเลขดีที่สุดชนะ')}</p>`;
   }},
 
   {title:'You\'re ready!',draw:el=>{
-    el.innerHTML=`<p>Here's everything in one place:</p>
+    el.innerHTML=`<p>${tr('Here\'s everything in one place:','สรุปทั้งหมดไว้ที่นี่:')}</p>
       <ul>
-        <li>Everyone starts with the same chips. Pay 1 chip to play each hand.</li>
-        <li>You have + − ÷, plus 1 hidden and 2 face-up number cards.</li>
-        <li>Betting round, 1 more face-up card, then a second betting round.</li>
-        <li>× swaps out one of your operators. √ goes on one number (only one √ each). Both give you another card.</li>
-        <li>Pick High (20) or Low (1) in secret.</li>
-        <li>Use all 4 numbers and all 3 operators. × and ÷ go first.</li>
-        <li>Closest to 20 and closest to 1 split the pot. Same target for everyone? Closest takes all.</li>
+        <li>${tr('Everyone starts with the same chips. Pay 1 chip to play each hand.','ทุกคนเริ่มด้วยชิปเท่ากัน จ่าย 1 ชิปเพื่อเล่นแต่ละมือ')}</li>
+        <li>${tr('You have + − ÷, plus 1 hidden and 2 face-up number cards.','คุณมี + − ÷ และไพ่ตัวเลขคว่ำ 1 ใบ หงาย 2 ใบ')}</li>
+        <li>${tr('Betting round, 1 more face-up card, then a second betting round.','เดิมพันรอบแรก ได้ไพ่หงายอีก 1 ใบ แล้วเดิมพันรอบที่สอง')}</li>
+        <li>${tr('× swaps out one of your operators. √ goes on one number (only one √ each). Both give you another card.','× ใช้แลกเครื่องหมายหนึ่งอัน √ ใส่ให้ตัวเลขหนึ่งตัว (มีได้คนละอัน) ทั้งสองแบบได้จั่วไพ่เพิ่ม')}</li>
+        <li>${tr('Pick High (20) or Low (1) in secret.','เลือกสูง (20) หรือต่ำ (1) แบบลับ')}</li>
+        <li>${tr('Use all 4 numbers and all 3 operators. × and ÷ go first.','ใช้ตัวเลขทั้ง 4 ตัวและเครื่องหมายทั้ง 3 อัน × และ ÷ ทำก่อน')}</li>
+        <li>${tr('Closest to 20 and closest to 1 split the pot. Same target for everyone? Closest takes all.','ใกล้ 20 ที่สุดกับใกล้ 1 ที่สุดแบ่งกองกลาง ถ้าทุกคนเลือกเป้าเดียวกัน คนที่ใกล้ที่สุดได้ทั้งหมด')}</li>
       </ul>
-      <p style="margin-top:12px">You can open this walk-through again any time from the setup screen.</p>`;
+      <p style="margin-top:12px">${tr('You can open this walk-through again any time from the setup screen.','เปิดคำแนะนำนี้ได้อีกทุกเมื่อจากหน้าตั้งค่า')}</p>`;
   }}
 ];
+addEventListener('grlang',()=>{if(!$('eh-tour').hidden)drawTour()});
 function drawTour(){
   const st=TOUR[ts];
   $('ehTourStep').textContent=`Step ${ts+1} of ${TOUR.length}`;
@@ -3688,10 +4173,14 @@ function deal(){
   T=made.length&&Math.random()<.65?made[Math.floor(Math.random()*made.length)]:L.lo+Math.floor(Math.random()*(L.hi-L.lo+1));
   me.order=me.nums.slice();me.opsCur=me.ops.slice();
 }
-function startGame(){score={you:0,bot:0};round=0;started=true;stage('play');nextRound()}
+function startGame(){
+  if(MP){if(!tgRoom||!tgRoom.active().length)return;players=tgRoom.active().map(p=>({id:p.id,name:p.name,pts:0}))}
+  $('tgYou').parentElement.hidden=MP;$('tgBot').parentElement.hidden=MP;
+  score={you:0,bot:0};round=0;started=true;stage('play');nextRound()}
 function nextRound(){
   round++;deal();phase='play';youLocked=false;botLocked=false;sel=null;note='';
   endAt=Date.now()+ROUND_S*1000;
+  if(MP){players.forEach(p=>{p.locked=false;p.order=null;p.ops=null;p.res=null});render();tgSync();return}
   botAt=Date.now()+(botLvl==='smart'?12+Math.random()*25:30+Math.random()*45)*1000;
   render();
 }
@@ -3705,7 +4194,9 @@ function lockYou(){if(phase!=='play'||youLocked)return;youLocked=true;if(!botLoc
 function lockBot(){if(botLocked)return;botLocked=true;bot.pick=botPick();render();maybeReveal()}
 function maybeReveal(){if(youLocked&&botLocked)setTimeout(reveal,700)}
 function reveal(){
-  if(phase!=='play')return;phase='reveal';
+  if(phase!=='play')return;
+  if(MP){mpReveal();return}
+  phase='reveal';
   if(!bot.pick)bot.pick=botPick();
   const mv=evalEq(me.order.map(c=>c.v),me.opsCur),md=isFinite(mv)?Math.abs(mv-T):Infinity,bd=bot.pick.d;
   let msg='';const gain={you:0,bot:0};
@@ -3723,6 +4214,7 @@ function reveal(){
 function tick(){
   if(!active||pauseAt||phase!=='play')return;
   const now=Date.now();
+  if(MP){const left=Math.max(0,Math.ceil((endAt-now)/1000));$('tgClock').textContent=fmt(left);$('tgClock').parentElement.classList.toggle('hurry',left<=15);if(left<=0)reveal();return}
   if(!botLocked&&now>=botAt)lockBot();
   const left=Math.max(0,Math.ceil((endAt-now)/1000));$('tgClock').textContent=fmt(left);
   $('tgClock').parentElement.classList.toggle('hurry',left<=15);
@@ -3734,6 +4226,7 @@ function render(){
   $('tgRound').textContent=round;$('tgYou').textContent=score.you;$('tgBot').textContent=score.bot;
   $('tgTarget').textContent=phase==='idle'?'…':T;
   const P=$('tgPanel');
+  if(MP){mpRender(P);return}
   if(phase==='play'){
     const v=evalEq(me.order.map(c=>c.v),me.opsCur),ok=isFinite(v),d=ok?Math.abs(v-T):null;
     let h='';me.order.forEach((c,i)=>{h+=`<button class="tap${sel==='n'+i?' sel':''}" data-k="n${i}" ${youLocked?'disabled':''} aria-label="number ${c.v}">${card(c)}</button>`;if(i<me.opsCur.length)h+=`<button class="tap${sel==='o'+i?' sel':''}" data-k="o${i}" ${youLocked?'disabled':''} aria-label="sign ${me.opsCur[i]}">${opc(me.opsCur[i])}</button>`});
@@ -3759,6 +4252,68 @@ function render(){
   }
 }
 
+/* ---------- phone multiplayer: everyone gets the same cards on their phone ---------- */
+var MP=false,tgRoom=null,players=[];
+const TGNAME={en:'Equation Target',th:'Equation Target'};
+function tgRoomOpen(){
+  if(!tgRoom||tgRoom.closed)tgRoom=GR_ROOM.host({onChange:tgSetupBtn,onMsg:tgMsg});
+  tgRoom.mount($('tgRoom'));tgSetupBtn();
+}
+function tgSetupBtn(){$('tgStart').disabled=MP&&!(tgRoom&&tgRoom.active().length)}
+function tgMsg(rp,m){
+  if(!MP||m.type!=='lock'||phase!=='play'||m.seq!==round)return;
+  const p=players.find(x=>x.id===rp.id);if(!p||p.locked)return;
+  const n=me.nums.length,ord=Array.isArray(m.order)?m.order:[];
+  if(ord.length!==n||new Set(ord).size!==n||ord.some(i=>!(i>=0&&i<n)))return;
+  if(!Array.isArray(m.ops)||m.ops.slice().sort().join()!==me.ops.slice().sort().join())return;
+  p.order=ord.map(i=>me.nums[i]);p.ops=m.ops.slice();p.locked=true;
+  render();tgSync();
+  if(players.every(q=>q.locked))setTimeout(reveal,700);
+}
+function mpReveal(){
+  phase='reveal';
+  players.forEach(p=>{const v=p.locked?evalEq(p.order.map(c=>c.v),p.ops):NaN;p.res={v,d:isFinite(v)?Math.abs(v-T):Infinity,gain:0}});
+  const min=Math.min(...players.map(p=>p.res.d));
+  players.forEach(p=>{if(isFinite(min)&&p.res.d===min)p.res.gain=1;if(p.res.d===0)p.res.gain++;p.pts+=p.res.gain});
+  me.best=allEq(me.nums,me.ops).map(e=>({...e,d:Math.abs(e.v-T)})).sort((a,b)=>a.d-b.d)[0];
+  if(players.some(p=>p.pts>=WIN))phase='over';
+  render();tgSync();
+}
+function mpBoard(id){return players.slice().sort((a,b)=>b.pts-a.pts).map(p=>({name:p.name,pts:p.pts,me:p.id===id}))}
+function mpRender(P){
+  const chips=players.map(p=>`<span class="${p.locked?'':'out'}">${esc(p.name)}${p.locked?' ✓':''}</span>`).join('');
+  const scores=`<p class="tgmpscores">${players.slice().sort((a,b)=>b.pts-a.pts).map(p=>`${esc(p.name)} <b>${p.pts}</b>`).join(' · ')}</p>`;
+  if(phase==='play'){
+    P.innerHTML=`${scores}<p class="big">${tr('Build your equation on your phone!','สร้างสมการในมือถือของคุณ!')}</p>
+      <div class="tgcards" style="justify-content:center">${me.nums.map(card).join('')}${me.ops.map(opc).join('')}</div>
+      <p class="hint">${tr('Everyone has these cards. Lock in before the timer ends.','ทุกคนได้ไพ่ชุดนี้ กดยืนยันก่อนหมดเวลา')}</p>
+      <div class="mpstatus">${chips}</div>
+      <div class="row"><button id="tgReveal">${tr('Reveal now','เปิดผลเลย')}</button></div>`;
+    $('tgReveal').onclick=reveal;return;
+  }
+  const over=phase==='over',rows=players.slice().sort((a,b)=>a.res.d-b.res.d).map(p=>`<div class="tgrow${p.res.gain?' won':''}"><span class="who">${esc(p.name)}</span>${p.locked?`<div class="tgcards">${p.order.map((c,i)=>card(c)+(i<p.ops.length?opc(p.ops[i]):'')).join('')}</div><p><b>${esc(eqStr(p.order,p.ops))} = ${isFinite(p.res.v)?fmtV(p.res.v):'÷0'}</b> <small>${p.res.d===0?tr('exactly on target 🎯','ตรงเป้าเป๊ะ 🎯'):isFinite(p.res.d)?tr(`${fmtV(p.res.d)} away`,`ห่าง ${fmtV(p.res.d)}`):''}</small>${p.res.gain?` <b>+${p.res.gain}</b>`:''}</p>`:`<p>${tr('No answer locked in','ไม่ได้ยืนยันคำตอบ')}</p>`}</div>`).join('');
+  const b=me.best,top=Math.max(...players.map(p=>p.pts)),winners=players.filter(p=>p.pts===top);
+  P.innerHTML=`${scores}<p class="big">${over?tr(`${winners.map(p=>p.name).join(' & ')} ${winners.length>1?'win':'wins'}! 🎉`,`${winners.map(p=>p.name).join(' และ ')} ชนะ! 🎉`):tr('Round results','ผลรอบนี้')}</p>${rows}
+    <p class="best">${tr('Closest possible:','ใกล้ที่สุดที่ทำได้:')} <b>${esc(eqStr(b.order,b.ops))} = ${fmtV(b.v)}</b></p>
+    <div class="row">${over?`<button class="go" id="tgAgain">${tr('Play again','เล่นอีกครั้ง')}</button>`:`<button class="go" id="tgNext">${tr('Next round','รอบถัดไป')}</button>`}</div>`;
+  if(over)$('tgAgain').onclick=startGame;else $('tgNext').onclick=nextRound;
+}
+function tgSync(){
+  if(!tgRoom||!MP)return;
+  tgRoom.players.forEach(rp=>{
+    const p=players.find(x=>x.id===rp.id);let st;
+    if(!p||!started)st={title:{en:`You're in, ${rp.name}!`,th:`เข้าแล้ว ${rp.name}!`},text:{en:'Look at the big screen. The game starts soon.',th:'ดูที่จอใหญ่ เกมกำลังจะเริ่ม'}};
+    else if(phase==='play'&&!p.locked)st={title:{en:'Build your equation',th:'สร้างสมการของคุณ'},arrange:{nums:me.nums.map(c=>c.v),ops:me.ops.slice(),target:T,can:true},me:p.pts};
+    else if(phase==='play')st={title:{en:'Locked in!',th:'ยืนยันแล้ว!'},text:{en:'Waiting for the others…',th:'รอคนอื่น…'},me:p.pts};
+    else{const r=p.res||{d:Infinity,gain:0};const over=phase==='over',top=Math.max(...players.map(q=>q.pts));
+      st={title:over?(p.pts===top?{en:'You win! 🎉',th:'คุณชนะ! 🎉'}:{en:'Game over',th:'จบเกม'}):r.gain?{en:`+${r.gain} point${r.gain>1?'s':''}!`,th:`+${r.gain} คะแนน!`}:{en:'No point this round',th:'รอบนี้ไม่ได้คะแนน'},
+        text:p.locked?`${eqStr(p.order,p.ops)} = ${isFinite(r.v)?fmtV(r.v):'÷0'}`:{en:'You did not lock in.',th:'คุณไม่ได้ยืนยัน'},
+        board:mpBoard(p.id),me:p.pts,tone:r.gain?'good':''}}
+    st.game=TGNAME;st.seq=round;tgRoom.send(rp.id,st);
+  });
+}
+$('tgModes').onclick=e=>{const b=e.target.closest('button');if(!b)return;MP=b.dataset.m==='multi';$('tgModes').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $('tgRoomWrap').hidden=!MP;$('tgBotWrap').hidden=MP;if(MP)tgRoomOpen();else tgSetupBtn()};
 /* ---------- setup + navigation ---------- */
 $('tgReady').onclick=()=>stage('setup');
 $('tgLevels').onclick=e=>{const b=e.target.closest('button');if(!b)return;lvl=+b.dataset.l;L=LEVELS[lvl];$('tgLevels').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
@@ -3773,7 +4328,7 @@ window.tgRoute=on=>{
   if(!started)stage('intro');
 };
 window.tgRoute(location.hash==='#equation-target');
-window.__tg={get T(){return T},get me(){return me},get phase(){return phase},get score(){return score},bestFor:()=>allEq(me.nums,me.ops).map(e=>({...e,d:Math.abs(e.v-T)})).sort((a,b)=>a.d-b.d)[0]};
+window.__tg={get players(){return players},get T(){return T},get me(){return me},get phase(){return phase},get score(){return score},bestFor:()=>allEq(me.nums,me.ops).map(e=>({...e,d:Math.abs(e.v-T)})).sort((a,b)=>a.d-b.d)[0]};
 }
 </script>
 
