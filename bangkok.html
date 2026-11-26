@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bangkok Tycoon · Game Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BBH+Bogle&family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Mitr:wght@400;500&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap">
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<style>
+/*
+VOICE: the Game Room's calm sky theme, a friendly Bangkok property game for a party or classroom
+IDEA: a pastel board on the TV with the city in the middle; each phone is your wallet and your hand of title deeds
+PICTURE: the square board fills the big screen; tokens hop around; the centre shows dice, whose turn it is and what just happened
+COLOUR and TYPE: sky background, cream tiles, dark grey lines, eight pastel colour groups from the Game Room palette; BBH Bogle/Mitr headings, DM Sans/Noto Sans Thai text
+LAYOUT: header, then lobby / walkthrough / board + player list; phones get one column of cards and buttons
+*/
+:root{color-scheme:light;--ink:#2f2f33;--soft:#5b5b63;--cream:#fffdf6;--line:#d4d4d8;--coral:#d63b30}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:16px/1.5 "DM Sans","Noto Sans Thai",system-ui,sans-serif;color:var(--ink);min-height:100vh;background-color:#c9ddf2;background-image:radial-gradient(ellipse 30% 22% at 12% 20%,rgba(255,255,255,.85),transparent),radial-gradient(ellipse 34% 20% at 80% 12%,rgba(255,255,255,.7),transparent),radial-gradient(ellipse 45% 28% at 65% 95%,rgba(255,255,255,.75),transparent),linear-gradient(#b6d0ec,#dfeaf6);background-attachment:fixed}
+.top{position:relative;background:var(--cream);border-bottom:1px solid #efe6cc;text-align:center;padding:10px 12px 6px}
+.wordmark{display:inline-flex;text-decoration:none;font:400 clamp(34px,6vw,58px)/1 "BBH Bogle","Mitr",sans-serif;letter-spacing:.02em}
+.wm span:nth-child(5n+1){color:#d63b30}.wm span:nth-child(5n+2){color:#ee5f9f}.wm span:nth-child(5n+3){color:#3fa45a}.wm span:nth-child(5n+4){color:#4f86cf}.wm span:nth-child(5n){color:#e8892f}
+.wm .gap{margin-left:.28em}
+.langbtn{position:absolute;right:12px;top:50%;transform:translateY(-50%);min-height:40px;padding:0 14px;font-size:13px;letter-spacing:.04em;text-transform:none}
+@media(max-width:520px){.wordmark{font-size:30px}.langbtn{right:8px;min-height:36px;padding:0 10px}}
+main{max-width:1280px;margin:0 auto;padding:clamp(14px,2.5vw,28px) 14px 48px}
+h2{font:400 clamp(26px,4vw,38px)/1.1 "BBH Bogle","Mitr",sans-serif;text-align:center;margin:6px 0 16px}
+.panel{background:var(--cream);border:4px solid var(--ink);border-radius:22px;padding:clamp(14px,2.5vw,24px);box-shadow:0 8px 20px rgba(40,40,50,.14)}
+button{font:700 13px "DM Sans","Noto Sans Thai",sans-serif;letter-spacing:.06em;text-transform:uppercase;min-height:46px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:var(--cream);color:var(--ink);cursor:pointer}
+button:hover{background:#f1f1ee}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #4f86cf;outline-offset:2px}
+.go{background:var(--coral);border-color:var(--coral);color:#fff}.go:hover{background:#bf3329}
+.big{min-height:56px;font-size:15px;padding:0 26px}
+input,select{font:600 18px "DM Sans","Noto Sans Thai",sans-serif;min-height:50px;border-radius:14px;border:2px solid var(--ink);padding:0 12px;width:100%;background:#fff;color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+.muted{color:var(--soft)}.mono{font-family:"JetBrains Mono",monospace}
+.err{background:#fde8ea;border:2px solid #d03b59;color:#8a1f33;border-radius:14px;padding:12px 14px;margin:10px 0 0}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.choice{display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
+.choice h3{font:400 28px/1.1 "BBH Bogle","Mitr",sans-serif;margin:0}
+/* lobby */
+.lobby{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.qr{background:#fff;border-radius:16px;padding:12px;display:grid;place-items:center}.qr svg{width:100%;max-width:280px;height:auto}
+.code{font:800 clamp(40px,7vw,60px)/1 "DM Sans",sans-serif;letter-spacing:.12em;text-align:center;margin:10px 0 4px}
+.link{font-size:13px;text-align:center;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700}
+.chip.away{opacity:.45}
+.check{display:flex;gap:10px;align-items:center;justify-content:center;font-weight:600;margin:4px 0 12px}
+.check input{width:22px;min-height:22px;height:22px;accent-color:var(--coral)}
+@media(max-width:760px){.lobby{grid-template-columns:1fr}}
+/* walkthrough */
+.tour{display:grid;gap:12px;text-align:center}
+.tour .stepno{font:600 13px "JetBrains Mono",monospace;color:var(--soft);letter-spacing:.06em}
+.tour h3{font:400 clamp(28px,4.5vw,44px)/1.1 "BBH Bogle","Mitr",sans-serif;margin:0}
+.tour .tx{font-size:clamp(17px,2vw,21px);max-width:720px;margin:0 auto}
+.tour .vis{display:flex;flex-wrap:wrap;gap:clamp(10px,2.5vw,24px);justify-content:center;align-items:center;min-height:150px;padding:6px 0}
+.tour .ex{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:190px;font-weight:600;font-size:15px}
+.tour .arrow{font-size:36px;color:var(--soft)}
+.tour .tile2{background:#fff;border:3px solid var(--line);border-radius:16px;padding:12px;max-width:230px;font-size:15px}
+.tour .tile2 b{display:block;font-size:40px;line-height:1.1}
+.dots{display:flex;gap:6px;justify-content:center}.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--ink)}
+.deed{color:var(--ink);width:150px;background:#fff;border:2px solid var(--ink);border-radius:10px;overflow:hidden;text-align:center;font-size:12px;line-height:1.35}
+.deed .band{padding:8px 6px;color:#fff;font-weight:800;font-size:13px}
+.deed .rows{padding:6px 8px}.deed .rows div{display:flex;justify-content:space-between}
+.die{color:var(--ink);display:inline-grid;place-items:center;width:52px;height:52px;border-radius:12px;background:#fff;border:3px solid var(--ink);font:800 26px "DM Sans",sans-serif;box-shadow:0 3px 0 rgba(40,40,50,.2)}
+.house{display:inline-block;width:14px;height:14px;background:#3fa45a;border:2px solid #1f5e31;border-radius:3px}
+.hotel{display:inline-block;width:22px;height:14px;background:#d63b30;border:2px solid #8c241d;border-radius:3px}
+/* board */
+.game{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media(max-width:1100px){.game{grid-template-columns:1fr}}
+.board{--n:11;display:grid;grid-template-columns:1.55fr repeat(9,1fr) 1.55fr;grid-template-rows:1.55fr repeat(9,1fr) 1.55fr;width:min(100%,calc(100vh - 150px));min-width:min(100%,620px);aspect-ratio:1;margin:0 auto;background:#e9f2e2;border:4px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:0 10px 24px rgba(40,40,50,.18)}
+.sq{position:relative;background:var(--cream);border:1px solid #c9c4b4;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;font-size:clamp(7px,.78vw,11px);line-height:1.15;padding:2px;overflow:hidden}
+.sq .bd{position:absolute;background:var(--c)}
+.sq.bottom .bd{left:0;right:0;top:0;height:24%}.sq.top .bd{left:0;right:0;bottom:0;height:24%}.sq.left .bd{top:0;bottom:0;right:0;width:24%}.sq.right .bd{top:0;bottom:0;left:0;width:24%}
+.sq .nm{font-weight:700;z-index:1;overflow-wrap:anywhere;padding:0 1px}
+.sq .pr{color:var(--soft);font-weight:600;z-index:1}
+.sq.top .nm{margin-bottom:auto}
+.sq.left .nm,.sq.right .nm{margin:auto 0}
+.sq.left{padding-right:26%}.sq.right{padding-left:26%}.sq.top{padding-bottom:42%}.sq.bottom{padding-top:42%}
+.sq .ic{font-size:1.9em;line-height:1;z-index:1}
+.sq.corner{background:#fff3df;font-weight:800;justify-content:center;gap:2px}
+.sq.corner .ic{font-size:2.6em}
+.sq .own{position:absolute;width:14%;aspect-ratio:1;border-radius:50%;background:var(--oc);border:2px solid #fff;box-shadow:0 0 0 1px var(--ink);z-index:2}
+.sq.bottom .own{bottom:3px;right:3px}.sq.top .own{top:3px;right:3px}.sq.left .own{bottom:3px;left:3px}.sq.right .own{bottom:3px;right:3px}
+.sq.mort{filter:grayscale(.8) opacity(.6)}
+.sq .hs{position:absolute;display:flex;gap:1px;z-index:2}
+.sq.bottom .hs{top:3%;left:50%;transform:translateX(-50%)}.sq.top .hs{bottom:3%;left:50%;transform:translateX(-50%)}.sq.left .hs{right:2%;top:50%;transform:translateY(-50%);flex-direction:column}.sq.right .hs{left:2%;top:50%;transform:translateY(-50%);flex-direction:column}
+.sq .hs i{width:.95em;height:.95em;background:#3fa45a;border:1px solid #1f5e31;border-radius:2px}.sq .hs i.h{background:#d63b30;border-color:#8c241d;width:1.6em}
+.sq .tok{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:0;z-index:3;pointer-events:none}
+.sq .tok span{font-size:clamp(14px,1.9vw,26px);line-height:1;filter:drop-shadow(0 2px 1px rgba(0,0,0,.35));margin:-2px}
+.sq.now{box-shadow:inset 0 0 0 3px #4f86cf}
+.center{grid-column:2/11;grid-row:2/11;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(4px,1vw,12px);padding:clamp(8px,1.6vw,22px);background:radial-gradient(ellipse at 50% 30%,#fffdf6,#eaf3e3 70%)}
+.center .wm{font:400 clamp(26px,3.6vw,52px)/1 "BBH Bogle","Mitr",sans-serif;display:flex}
+.center .sky svg{width:min(60%,360px);height:auto;display:block}
+.center .turn{font:400 clamp(18px,2.2vw,30px)/1.1 "BBH Bogle","Mitr",sans-serif;text-align:center}
+.center .dice{display:flex;gap:10px}
+.center .card{background:#fff;border:3px solid var(--ink);border-radius:14px;padding:8px 14px;max-width:80%;text-align:center;font-weight:600;font-size:clamp(12px,1.2vw,16px)}
+.center .card b{display:block;font:400 clamp(14px,1.5vw,20px) "BBH Bogle","Mitr",sans-serif}
+.center .log{list-style:none;margin:0;padding:0;width:min(92%,520px);display:grid;gap:3px}
+.center .log li{background:rgba(255,255,255,.75);border-radius:8px;padding:3px 10px;font-size:clamp(11px,1.05vw,14px);color:var(--soft)}
+.center .log li:last-child{background:#fff;color:var(--ink);font-weight:700}
+.side{display:grid;gap:12px}
+.pl{display:flex;align-items:center;gap:10px;background:#fff;border:3px solid var(--line);border-radius:16px;padding:8px 12px}
+.pl.turn{border-color:#4f86cf;box-shadow:0 0 0 4px rgba(79,134,207,.25)}
+.pl.out{opacity:.45}.pl.away{opacity:.6}
+.pl .tk{font-size:28px}.pl .who{flex:1}.pl .who b{display:block;font:400 20px/1.1 "BBH Bogle","Mitr",sans-serif}
+.pl .who small{color:var(--soft)}.pl .cash{font:800 18px "DM Sans",sans-serif}
+.pl .props{display:flex;flex-wrap:wrap;gap:2px;margin-top:3px}.pl .props i{width:9px;height:12px;border-radius:2px;background:var(--c)}.pl .props i.m{opacity:.35}
+.smallqr{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:13px}.smallqr .qr{padding:5px;border-radius:10px;flex:none;width:96px}.smallqr svg{width:84px}
+/* phone */
+.phone{max-width:560px;margin:0 auto;display:grid;gap:12px}
+.me{display:flex;align-items:center;gap:12px}
+.me .tk{font-size:44px}.me .who{flex:1}.me .who b{display:block;font:400 26px/1.05 "BBH Bogle","Mitr",sans-serif}
+.me .cash{font:800 26px "DM Sans",sans-serif}
+.status{text-align:center}
+.status h3{font:400 26px/1.15 "BBH Bogle","Mitr",sans-serif;margin:0 0 6px}
+.status.yourturn{background:#4f86cf;border-color:#4f86cf;color:#fff}.status.yourturn .muted{color:#e7efff}
+.acts{display:grid;gap:10px;margin-top:10px}
+.acts button{width:100%}
+.offer{display:flex;gap:12px;align-items:center;justify-content:center;text-align:left}
+.mylist{display:grid;gap:8px}
+.mp{display:grid;grid-template-columns:10px 1fr auto;gap:10px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 10px}
+.mp .cb{align-self:stretch;border-radius:4px;background:var(--c)}
+.mp .t b{display:block}.mp .t small{color:var(--soft)}
+.mp .bt{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.mp .bt button{min-height:38px;padding:0 10px;font-size:11px}
+.mp.mort{opacity:.6}
+.sheet{position:fixed;inset:0;background:rgba(30,30,40,.45);display:grid;place-items:center;padding:12px;z-index:30;overflow:auto}
+.sheet>.panel{max-width:620px;width:100%;max-height:calc(100vh - 24px);overflow:auto}
+.tradecols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tradecols h4{margin:0 0 6px}
+.pick{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--line);border-radius:10px;padding:6px 8px;margin-bottom:6px;font-size:14px;cursor:pointer}
+.pick input{width:20px;min-height:20px;height:20px}
+.pick i{width:10px;height:22px;border-radius:3px;background:var(--c);flex:none}
+.winner{text-align:center}.winner h3{font:400 clamp(36px,5vw,56px)/1 "BBH Bogle","Mitr",sans-serif;margin:6px 0 12px}
+.biglog{list-style:none;margin:0;padding:0;display:grid;gap:4px}.biglog li{background:#f4f4f2;border-radius:8px;padding:5px 10px;color:var(--soft);font-size:14px}.biglog li:last-child{background:#eef3fa;color:var(--ink);font-weight:700}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><a class="wordmark wm" id="mark" href="game.html#board-games" aria-label="Bangkok Tycoon. Back to Game Room"></a><button class="langbtn" id="langBtn" type="button"></button></header>
+<main id="app"></main>
+<script>
+{
+/* ---------- basics ---------- */
+const Q=new URLSearchParams(location.search),LOCAL=Q.has('local'),JOIN=(Q.get('join')||'').toUpperCase();
+const $=id=>document.getElementById(id),$app=$('app');
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ST=()=>LOCAL?sessionStorage:localStorage;
+const store={get:k=>{try{return ST().getItem(k)}catch(e){return null}},set:(k,v)=>{try{ST().setItem(k,v)}catch(e){}}};
+const PREFIX='gr-bkk-';
+let LANG=(()=>{try{return localStorage.getItem('gr-lang')}catch(e){return null}})()||'en';
+const th=()=>LANG==='th';
+const B=(en,t)=>LANG==='th'?t:en;
+const money=v=>(v<0?'−':'')+'฿'+Math.abs(Math.round(v)).toLocaleString('en-US');
+
+/* ---------- the board: 40 squares, values in Baht ---------- */
+const GROUPS=[
+  {c:'#b98b73',hc:5000},{c:'#7ec8e3',hc:5000},{c:'#ee5f9f',hc:10000},{c:'#e8892f',hc:10000},
+  {c:'#d63b30',hc:15000},{c:'#f2c94c',hc:15000},{c:'#3fa45a',hc:20000},{c:'#4f86cf',hc:20000}];
+const PR=(en,t,g,price,rent)=>({type:'prop',en,th:t,g,price:price*100,rent:rent.map(r=>r*100)});
+const SQ=[
+  {type:'start',en:'Start',th:'จุดเริ่ม',ic:'🏁'},
+  PR('Khlong Toei','คลองเตย',0,60,[2,10,30,90,160,250]),
+  {type:'food',en:'Street Food',th:'สตรีทฟู้ด',ic:'🍜'},
+  PR('Bang Na','บางนา',0,60,[4,20,60,180,320,450]),
+  {type:'tax',en:'City Tax',th:'ภาษีเมือง',ic:'🧾',amt:20000},
+  {type:'stn',en:'Hua Lamphong Station',th:'สถานีหัวลำโพง',ic:'🚆',price:20000},
+  PR('Chatuchak','จตุจักร',1,100,[6,30,90,270,400,550]),
+  {type:'lucky',en:'Lucky Card',th:'การ์ดโชคดี',ic:'🍀'},
+  PR('Victory Monument','อนุสาวรีย์ชัยฯ',1,100,[6,30,90,270,400,550]),
+  PR('Ari','อารีย์',1,120,[8,40,100,300,450,600]),
+  {type:'jam',en:'Traffic Jam',th:'รถติด',ic:'🚦'},
+  PR('Yaowarat','เยาวราช',2,140,[10,50,150,450,625,750]),
+  {type:'util',en:'Tuk-tuk Co.',th:'บริษัทตุ๊กตุ๊ก',ic:'🛺',price:15000},
+  PR('Khao San Road','ถนนข้าวสาร',2,140,[10,50,150,450,625,750]),
+  PR('Banglamphu','บางลำพู',2,160,[12,60,180,500,700,900]),
+  {type:'stn',en:'Mo Chit Station',th:'สถานีหมอชิต',ic:'🚆',price:20000},
+  PR('Lat Phrao','ลาดพร้าว',3,180,[14,70,200,550,750,950]),
+  {type:'food',en:'Street Food',th:'สตรีทฟู้ด',ic:'🍜'},
+  PR('Huai Khwang','ห้วยขวาง',3,180,[14,70,200,550,750,950]),
+  PR('Ratchada','รัชดา',3,200,[16,80,220,600,800,1000]),
+  {type:'rest',en:'Rest Stop',th:'จุดพัก',ic:'🥥'},
+  PR('Pathum Wan','ปทุมวัน',4,220,[18,90,250,700,875,1050]),
+  {type:'lucky',en:'Lucky Card',th:'การ์ดโชคดี',ic:'🍀'},
+  PR('Pratunam','ประตูน้ำ',4,220,[18,90,250,700,875,1050]),
+  PR('Siam Square','สยามสแควร์',4,240,[20,100,300,750,925,1100]),
+  {type:'stn',en:'Sam Yan Station',th:'สถานีสามย่าน',ic:'🚇',price:20000},
+  PR('Ekkamai','เอกมัย',5,260,[22,110,330,800,975,1150]),
+  PR('Phrom Phong','พร้อมพงษ์',5,260,[22,110,330,800,975,1150]),
+  {type:'util',en:'River Ferry',th:'เรือด่วนเจ้าพระยา',ic:'⛴️',price:15000},
+  PR('Thong Lo','ทองหล่อ',5,280,[24,120,360,850,1025,1200]),
+  {type:'gojam',en:'Stuck in Traffic!',th:'ติดไฟแดง!',ic:'🚓'},
+  PR('Sathorn','สาทร',6,300,[26,130,390,900,1100,1275]),
+  PR('Silom','สีลม',6,300,[26,130,390,900,1100,1275]),
+  {type:'food',en:'Street Food',th:'สตรีทฟู้ด',ic:'🍜'},
+  PR('Lumphini','ลุมพินี',6,320,[28,150,450,1000,1200,1400]),
+  {type:'stn',en:'Makkasan Station',th:'สถานีมักกะสัน',ic:'🚄',price:20000},
+  {type:'lucky',en:'Lucky Card',th:'การ์ดโชคดี',ic:'🍀'},
+  PR('Riverside','ริมน้ำเจ้าพระยา',7,350,[35,175,500,1100,1300,1500]),
+  {type:'tax',en:'Luxury Tax',th:'ภาษีหรู',ic:'💎',amt:10000},
+  PR('Ratchaprasong','ราชประสงค์',7,400,[50,200,600,1400,1700,2000])];
+SQ.forEach((s,i)=>{s.i=i;if(s.type==='prop')s.hc=GROUPS[s.g].hc});
+const BUYABLE=s=>s.type==='prop'||s.type==='stn'||s.type==='util';
+const GROUP_SQ=GROUPS.map((_,g)=>SQ.filter(s=>s.g===g&&s.type==='prop').map(s=>s.i));
+const STN=SQ.filter(s=>s.type==='stn').map(s=>s.i),UTIL=SQ.filter(s=>s.type==='util').map(s=>s.i);
+const sqName=i=>th()?SQ[i].th:SQ[i].en;
+const sqColor=i=>SQ[i].type==='prop'?GROUPS[SQ[i].g].c:SQ[i].type==='stn'?'#5b5b63':SQ[i].type==='util'?'#9aa5b1':'#ddd';
+const START_CASH=150000,PASS_START=20000,JAM_FINE=5000;
+const TOKENS=['🛺','🐘','🛵','🚤','🍜','🥭','🐓','🪷'],TCOL=['#d63b30','#4f86cf','#3fa45a','#e8892f','#ee5f9f','#7d5ba6','#2f9c9c','#a0703c'];
+
+/* ---------- cards ---------- */
+// fx: move:{to}, money:{v}, each:{v} (+ collect from each, − pay each), back3, jam, free (keep), repairs:{h,ho}, nearStn, nearUtil
+const LUCKY=[
+  {en:'Free tuk-tuk ride! Go to Start and collect ฿20,000.',th:'นั่งตุ๊กตุ๊กฟรี! ไปจุดเริ่ม รับ ฿20,000',fx:{move:0}},
+  {en:'Shopping trip: go to Siam Square.',th:'ไปช้อปปิ้ง: ไปสยามสแควร์',fx:{move:24}},
+  {en:'Temple visit: go to Yaowarat.',th:'ไปไหว้พระ: ไปเยาวราช',fx:{move:11}},
+  {en:'Dinner by the river: go to Ratchaprasong.',th:'ดินเนอร์ริมน้ำ: ไปราชประสงค์',fx:{move:39}},
+  {en:'Catch the nearest train. If someone owns it, pay double rent.',th:'ขึ้นรถไฟสถานีที่ใกล้ที่สุด ถ้ามีเจ้าของ จ่ายค่าเช่า 2 เท่า',fx:{nearStn:1}},
+  {en:'Catch the nearest train. If someone owns it, pay double rent.',th:'ขึ้นรถไฟสถานีที่ใกล้ที่สุด ถ้ามีเจ้าของ จ่ายค่าเช่า 2 เท่า',fx:{nearStn:1}},
+  {en:'Hop on the nearest tuk-tuk or ferry. If owned, roll and pay 10 × the dice.',th:'ไปตุ๊กตุ๊กหรือเรือที่ใกล้ที่สุด ถ้ามีเจ้าของ ทอยแล้วจ่าย 10 × แต้ม',fx:{nearUtil:1}},
+  {en:'Your food stall did well. Collect ฿5,000.',th:'ร้านอาหารของคุณขายดี รับ ฿5,000',fx:{money:5000}},
+  {en:'Police escort! Keep this card to leave the Traffic Jam for free.',th:'ตำรวจนำทาง! เก็บการ์ดนี้ไว้ออกจากรถติดได้ฟรี',fx:{free:1}},
+  {en:'Wrong turn! Go back 3 squares.',th:'เลี้ยวผิด! ถอยหลัง 3 ช่อง',fx:{back3:1}},
+  {en:'Stuck in traffic! Go to the Traffic Jam. Do not pass Start.',th:'ติดไฟแดง! ไปที่รถติด ไม่ผ่านจุดเริ่ม',fx:{jam:1}},
+  {en:'Renovate your places: pay ฿2,500 per house and ฿10,000 per hotel.',th:'ซ่อมแซมบ้าน: จ่ายหลังละ ฿2,500 โรงแรมละ ฿10,000',fx:{repairs:[2500,10000]}},
+  {en:'Speeding on the expressway. Pay ฿1,500.',th:'ขับเร็วบนทางด่วน จ่าย ฿1,500',fx:{money:-1500}},
+  {en:'Take a boat to Hua Lamphong Station.',th:'นั่งเรือไปสถานีหัวลำโพง',fx:{move:5}},
+  {en:'You hosted a party. Pay each player ฿5,000.',th:'คุณจัดปาร์ตี้ จ่ายทุกคนคนละ ฿5,000',fx:{each:-5000}},
+  {en:'Your condo loan is paid out. Collect ฿15,000.',th:'ได้เงินกู้คอนโด รับ ฿15,000',fx:{money:15000}}];
+const FOOD=[
+  {en:'Mango sticky rice prize! Go to Start and collect ฿20,000.',th:'ได้รางวัลข้าวเหนียวมะม่วง! ไปจุดเริ่ม รับ ฿20,000',fx:{move:0}},
+  {en:'The bank made a mistake in your favour. Collect ฿20,000.',th:'ธนาคารโอนเงินผิดมาให้คุณ รับ ฿20,000',fx:{money:20000}},
+  {en:'Too much som tam! Doctor’s fee ฿5,000.',th:'กินส้มตำเผ็ดไป! ค่าหมอ ฿5,000',fx:{money:-5000}},
+  {en:'You sold your old motorbike. Collect ฿5,000.',th:'ขายมอเตอร์ไซค์คันเก่า รับ ฿5,000',fx:{money:5000}},
+  {en:'Police escort! Keep this card to leave the Traffic Jam for free.',th:'ตำรวจนำทาง! เก็บการ์ดนี้ไว้ออกจากรถติดได้ฟรี',fx:{free:1}},
+  {en:'Stuck in traffic! Go to the Traffic Jam. Do not pass Start.',th:'ติดไฟแดง! ไปที่รถติด ไม่ผ่านจุดเริ่ม',fx:{jam:1}},
+  {en:'Songkran bonus! Collect ฿10,000.',th:'โบนัสสงกรานต์! รับ ฿10,000',fx:{money:10000}},
+  {en:'Tax refund. Collect ฿2,000.',th:'ได้คืนภาษี รับ ฿2,000',fx:{money:2000}},
+  {en:'It’s your birthday! Collect ฿1,000 from each player.',th:'วันเกิดคุณ! รับจากทุกคนคนละ ฿1,000',fx:{each:1000}},
+  {en:'Your savings grew. Collect ฿10,000.',th:'เงินออมงอกเงย รับ ฿10,000',fx:{money:10000}},
+  {en:'Hospital bill. Pay ฿10,000.',th:'ค่าโรงพยาบาล จ่าย ฿10,000',fx:{money:-10000}},
+  {en:'School fees. Pay ฿5,000.',th:'ค่าเทอม จ่าย ฿5,000',fx:{money:-5000}},
+  {en:'You taught a cooking class. Collect ฿2,500.',th:'คุณสอนทำอาหาร รับ ฿2,500',fx:{money:2500}},
+  {en:'Street repairs: pay ฿4,000 per house and ฿11,500 per hotel.',th:'ซ่อมถนน: จ่ายหลังละ ฿4,000 โรงแรมละ ฿11,500',fx:{repairs:[4000,11500]}},
+  {en:'Second prize in a cooking contest. Collect ฿1,000.',th:'ได้ที่ 2 ประกวดทำอาหาร รับ ฿1,000',fx:{money:1000}},
+  {en:'A relative left you some gold. Collect ฿10,000.',th:'ญาติให้ทองมา รับ ฿10,000',fx:{money:10000}}];
+
+/* ---------- words ---------- */
+const T={
+en:{switchTo:'ไทย',playTogether:'Play together',hostTitle:'Host on this screen',hostDesc:'Use a TV, laptop or iPad as the board. Everyone else joins on their phone by scanning a QR code.',hostBtn:'Host a game',joinTitle:'Join a game',joinDesc:'Type the 4-letter code shown on the big screen.',joinBtn:'Join',seeRules:'See the rules step by step',wifi:'Tip: phones and the big screen work best on the same Wi-Fi.',
+ joinOnPhone:'Join on your phone',scanOr:'Scan the code, or open',players:'Players',waiting:'Waiting for players to join…',lobbyNote:'2 to 6 players. Everyone starts with ฿150,000. Last player who isn’t broke wins.',showTour:'Show how to play first',start:'Start the game',
+ back:'Back',next:'Next',skip:'Skip the rules',letsPlay:'Let’s play!',close:'Close',rules:'Rules',step:(i,n)=>`STEP ${i} OF ${n}`,hostMoves:'The host moves to the next step on the big screen.',
+ turnOf:n=>`${n}'s turn`,yourTurn:'Your turn!',roll:'Roll the dice',buy:p=>`Buy for ${p}`,noBuy:'Don’t buy',endTurn:'End turn',rollAgain:'Doubles! Roll again',payFine:`Pay ${'฿5,000'} to leave`,useCard:'Use your police escort card',tryDoubles:'Try to roll doubles',
+ inJam:'You are in the Traffic Jam.',owe:(v,n)=>`You owe ${v}${n?' to '+n:''}. Sell houses or mortgage places to pay.`,bankrupt:'I can’t pay: go bankrupt',myPlaces:'Your places',none:'You don’t own any places yet.',
+ build:'Build',sell:'Sell',mortgage:'Mortgage',unmortgage:'Pay off',houses:k=>k===5?'hotel':`${k} house${k===1?'':'s'}`,mortgaged:'mortgaged',trade:'Make a trade',tradeWith:'Trade with',youGive:'You give',youGet:'You get',cash:'Cash',send:'Send offer',cancel:'Cancel',
+ offerFrom:n=>`${n} offers you a trade`,accept:'Accept',decline:'Decline',waitReply:n=>`Waiting for ${n} to answer…`,cards:k=>`${k} police escort card${k===1?'':'s'}`,
+ joinGame:c=>`Join game ${c}`,yourName:'Your name',namePh:'e.g. Mint',joining:'Joining…',connecting:'Connecting to the big screen.',lost:'Connection lost',safe:'Your money and places are safe on the big screen.',rejoin:'Rejoin',
+ youreIn:n=>`You're in, ${n}!`,waitHost:'Waiting for the host to start the game…',out:'out',youreOut:'You’re out of the game. Watch the big screen!',wins:n=>`${n} wins! 🎉`,netWorth:'Net worth',endNow:'End game now: richest wins',endSure:'Tap again to end the game',
+ libFail:'The connection library could not load. Check the internet connection.',noGame:c=>`No game found with code ${c}. Check the code on the big screen.`,connProb:'Connection problem: ',refused_started:'This game has already started.',refused_full:'This game is full (6 players).',cantHost:'Can’t start hosting',tryAgain:'Try again',
+ rejoinQR:c=>`Lost connection? Scan to rejoin with the same name. Code <b>${c}</b>`,skipTurn:'Skip their turn',isAway:n=>`${n} is away.`,owned:n=>`Owned by ${n}`,rent:'Rent',price:'Price',housePrice:'House',back2:'Back to lobby',newGame:'New game',
+ log:{
+  start:a=>`The game begins! ${a.n} goes first.`,roll:a=>`${a.n} rolls ${a.d1} + ${a.d2}${a.d1===a.d2?' (doubles!)':''}.`,pass:a=>`${a.n} passes Start and collects ฿20,000.`,land:a=>`${a.n} lands on ${sqName(a.s)}.`,
+  buy:a=>`${a.n} buys ${sqName(a.s)} for ${money(a.v)}.`,rent:a=>`${a.n} pays ${money(a.v)} rent to ${a.o}.`,tax:a=>`${a.n} pays ${money(a.v)} tax.`,card:a=>`${a.n}: ${(a.deck==='lucky'?LUCKY:FOOD)[a.c][LANG]}`,
+  jam:a=>`${a.n} is stuck in the Traffic Jam.`,three:a=>`${a.n} rolled doubles three times: straight to the Traffic Jam!`,fine:a=>`${a.n} pays ฿5,000 to leave the Traffic Jam.`,free:a=>`${a.n} uses a police escort to leave the Traffic Jam.`,
+  freed:a=>`${a.n} rolls doubles and drives out of the Traffic Jam!`,stuck:a=>`${a.n} is still stuck.`,build:a=>`${a.n} builds on ${sqName(a.s)}.`,sell:a=>`${a.n} sells a building on ${sqName(a.s)}.`,mort:a=>`${a.n} mortgages ${sqName(a.s)}.`,unmort:a=>`${a.n} pays off ${sqName(a.s)}.`,
+  trade:a=>`${a.n} and ${a.o} make a trade.`,broke:a=>`${a.n} goes bankrupt${a.o?' to '+a.o:''}.`,win:a=>`${a.n} wins the game! 🎉`,skipped:a=>`${a.n}'s turn was skipped.`,each:a=>`${a.n} ${a.v>0?'collects':'pays'} ${money(Math.abs(a.v))} ${a.v>0?'from':'to'} each player.`,mortlanded:a=>`${sqName(a.s)} is mortgaged, so no rent.`,end:a=>`The game ends. ${a.n} is the richest!`}},
+th:{switchTo:'EN',playTogether:'เล่นด้วยกัน',hostTitle:'เป็นเจ้าภาพบนจอนี้',hostDesc:'ใช้ทีวี แล็ปท็อป หรือ iPad เป็นกระดาน คนอื่นสแกน QR code เพื่อเข้าร่วมด้วยมือถือ',hostBtn:'สร้างห้องเกม',joinTitle:'เข้าร่วมเกม',joinDesc:'พิมพ์รหัส 4 ตัวที่แสดงบนจอใหญ่',joinBtn:'เข้าร่วม',seeRules:'ดูกติกาทีละขั้น',wifi:'เคล็ดลับ: มือถือกับจอใหญ่ควรต่อ Wi-Fi เดียวกัน',
+ joinOnPhone:'เข้าร่วมด้วยมือถือ',scanOr:'สแกนโค้ด หรือเปิดลิงก์',players:'ผู้เล่น',waiting:'รอผู้เล่นเข้าร่วม…',lobbyNote:'ผู้เล่น 2–6 คน ทุกคนเริ่มด้วย ฿150,000 คนสุดท้ายที่ยังไม่ล้มละลายชนะ',showTour:'อธิบายวิธีเล่นก่อนเริ่ม',start:'เริ่มเกม',
+ back:'ย้อนกลับ',next:'ถัดไป',skip:'ข้ามกติกา',letsPlay:'เริ่มเล่นเลย!',close:'ปิด',rules:'กติกา',step:(i,n)=>`ขั้นที่ ${i} จาก ${n}`,hostMoves:'เจ้าภาพจะกดไปขั้นต่อไปบนจอใหญ่',
+ turnOf:n=>`ตาของ ${n}`,yourTurn:'ตาคุณแล้ว!',roll:'ทอยลูกเต๋า',buy:p=>`ซื้อ ${p}`,noBuy:'ไม่ซื้อ',endTurn:'จบตา',rollAgain:'ได้แต้มคู่! ทอยอีกครั้ง',payFine:'จ่าย ฿5,000 เพื่อออก',useCard:'ใช้การ์ดตำรวจนำทาง',tryDoubles:'ลองทอยให้ได้แต้มคู่',
+ inJam:'คุณติดอยู่ที่รถติด',owe:(v,n)=>`คุณติดหนี้ ${v}${n?' กับ '+n:''} ขายบ้านหรือจำนองที่ดินเพื่อจ่าย`,bankrupt:'จ่ายไม่ไหว: ยอมล้มละลาย',myPlaces:'ที่ดินของคุณ',none:'คุณยังไม่มีที่ดิน',
+ build:'สร้าง',sell:'ขาย',mortgage:'จำนอง',unmortgage:'ไถ่ถอน',houses:k=>k===5?'โรงแรม':`บ้าน ${k} หลัง`,mortgaged:'จำนองอยู่',trade:'แลกเปลี่ยน',tradeWith:'แลกกับ',youGive:'คุณให้',youGet:'คุณได้',cash:'เงินสด',send:'ส่งข้อเสนอ',cancel:'ยกเลิก',
+ offerFrom:n=>`${n} เสนอแลกเปลี่ยนกับคุณ`,accept:'ตกลง',decline:'ปฏิเสธ',waitReply:n=>`รอ ${n} ตอบ…`,cards:k=>`การ์ดตำรวจนำทาง ${k} ใบ`,
+ joinGame:c=>`เข้าร่วมเกม ${c}`,yourName:'ชื่อของคุณ',namePh:'เช่น มิ้นท์',joining:'กำลังเข้าร่วม…',connecting:'กำลังเชื่อมต่อกับจอใหญ่',lost:'การเชื่อมต่อหลุด',safe:'เงินและที่ดินของคุณยังอยู่ที่จอใหญ่',rejoin:'เข้าใหม่',
+ youreIn:n=>`เข้าแล้ว ${n}!`,waitHost:'รอเจ้าภาพเริ่มเกม…',out:'ออกแล้ว',youreOut:'คุณออกจากเกมแล้ว ดูต่อที่จอใหญ่!',wins:n=>`${n} ชนะ! 🎉`,netWorth:'ทรัพย์สินรวม',endNow:'จบเกมเลย: คนรวยสุดชนะ',endSure:'แตะอีกครั้งเพื่อจบเกม',
+ libFail:'โหลดระบบเชื่อมต่อไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ต',noGame:c=>`ไม่พบเกมรหัส ${c} กรุณาตรวจรหัสบนจอใหญ่`,connProb:'การเชื่อมต่อมีปัญหา: ',refused_started:'เกมเริ่มไปแล้ว',refused_full:'ห้องเต็มแล้ว (6 คน)',cantHost:'สร้างห้องไม่ได้',tryAgain:'ลองอีกครั้ง',
+ rejoinQR:c=>`หลุด? สแกนเพื่อกลับเข้าเกมด้วยชื่อเดิม รหัส <b>${c}</b>`,skipTurn:'ข้ามตานี้',isAway:n=>`${n} หลุดการเชื่อมต่อ`,owned:n=>`เจ้าของ: ${n}`,rent:'ค่าเช่า',price:'ราคา',housePrice:'ค่าบ้าน',back2:'กลับห้องรอ',newGame:'เกมใหม่',
+ log:{
+  start:a=>`เริ่มเกม! ${a.n} เริ่มก่อน`,roll:a=>`${a.n} ทอยได้ ${a.d1} + ${a.d2}${a.d1===a.d2?' (แต้มคู่!)':''}`,pass:a=>`${a.n} ผ่านจุดเริ่ม รับ ฿20,000`,land:a=>`${a.n} มาถึง${sqName(a.s)}`,
+  buy:a=>`${a.n} ซื้อ${sqName(a.s)} ราคา ${money(a.v)}`,rent:a=>`${a.n} จ่ายค่าเช่า ${money(a.v)} ให้ ${a.o}`,tax:a=>`${a.n} จ่ายภาษี ${money(a.v)}`,card:a=>`${a.n}: ${(a.deck==='lucky'?LUCKY:FOOD)[a.c][LANG]}`,
+  jam:a=>`${a.n} ติดอยู่ที่รถติด`,three:a=>`${a.n} ได้แต้มคู่ 3 ครั้ง: ไปรถติดทันที!`,fine:a=>`${a.n} จ่าย ฿5,000 เพื่อออกจากรถติด`,free:a=>`${a.n} ใช้การ์ดตำรวจนำทางออกจากรถติด`,
+  freed:a=>`${a.n} ทอยได้แต้มคู่ ออกจากรถติดได้!`,stuck:a=>`${a.n} ยังติดอยู่`,build:a=>`${a.n} สร้างบน${sqName(a.s)}`,sell:a=>`${a.n} ขายสิ่งปลูกสร้างบน${sqName(a.s)}`,mort:a=>`${a.n} จำนอง${sqName(a.s)}`,unmort:a=>`${a.n} ไถ่ถอน${sqName(a.s)}`,
+  trade:a=>`${a.n} กับ ${a.o} แลกเปลี่ยนกัน`,broke:a=>`${a.n} ล้มละลาย${a.o?' ให้ '+a.o:''}`,win:a=>`${a.n} ชนะเกม! 🎉`,skipped:a=>`ข้ามตาของ ${a.n}`,each:a=>`${a.n} ${a.v>0?'รับจาก':'จ่ายให้'}ทุกคนคนละ ${money(Math.abs(a.v))}`,mortlanded:a=>`${sqName(a.s)} จำนองอยู่ จึงไม่ต้องจ่ายค่าเช่า`,end:a=>`จบเกม ${a.n} รวยที่สุด!`}}};
+const L=()=>T[LANG];
+const logText=e=>{const f=L().log[e.k];return f?f(e):''};
+
+/* ---------- walkthrough ---------- */
+const TOUR=[
+ {en:['The goal','Buy places around Bangkok, collect rent from the other players, and be the last player who isn’t broke.'],th:['เป้าหมาย','ซื้อที่ดินทั่วกรุงเทพฯ เก็บค่าเช่าจากผู้เล่นคนอื่น และเป็นคนสุดท้ายที่ยังไม่ล้มละลาย'],vis:'goal'},
+ {en:['Roll and move','On your turn, tap Roll on your phone and move that many squares. Rolled doubles? Roll again. Three doubles in a row sends you to the Traffic Jam. Pass Start to collect ฿20,000.'],th:['ทอยแล้วเดิน','ถึงตาคุณ กดทอยในมือถือแล้วเดินตามแต้ม ได้แต้มคู่? ทอยอีกครั้ง ได้แต้มคู่ 3 ครั้งติดกันต้องไปรถติด ผ่านจุดเริ่มรับ ฿20,000'],vis:'dice'},
+ {en:['Buy places','Land on a place nobody owns and you can buy it. Places come in colour groups. Stations, the Tuk-tuk Co. and the River Ferry can be bought too.'],th:['ซื้อที่ดิน','ถ้ามาถึงที่ที่ยังไม่มีเจ้าของ ซื้อได้เลย ที่ดินแบ่งเป็นกลุ่มสี สถานีรถไฟ บริษัทตุ๊กตุ๊ก และเรือด่วนก็ซื้อได้'],vis:'deed'},
+ {en:['Pay rent','Land on someone else’s place and you pay them rent. Own every place in a colour group and the rent doubles. Stations pay more the more you own; tuk-tuks and ferries charge by the dice.'],th:['จ่ายค่าเช่า','ถ้ามาถึงที่ของคนอื่น ต้องจ่ายค่าเช่าให้เจ้าของ ถ้าคุณมีครบทั้งกลุ่มสี ค่าเช่าเป็น 2 เท่า สถานียิ่งมีมากยิ่งได้มาก ตุ๊กตุ๊กกับเรือคิดตามแต้มลูกเต๋า'],vis:'rent'},
+ {en:['Build houses and hotels','Own a whole colour group? Build houses on your turn, evenly across the group. Four houses, then a hotel. Buildings make the rent much higher.'],th:['สร้างบ้านและโรงแรม','มีครบทั้งกลุ่มสี? สร้างบ้านได้ในตาของคุณ สร้างให้เท่าๆ กันทั้งกลุ่ม บ้าน 4 หลังแล้วเป็นโรงแรม สิ่งปลูกสร้างทำให้ค่าเช่าสูงขึ้นมาก'],vis:'build'},
+ {en:['Cards and corners','🍀 Lucky and 🍜 Street Food cards can move you, pay you or cost you money. 🚓 Stuck in Traffic sends you to the 🚦 Traffic Jam: pay ฿5,000, use a police escort card, or roll doubles to leave (after 3 tries you must pay).'],th:['การ์ดและมุมกระดาน','การ์ด 🍀 โชคดี และ 🍜 สตรีทฟู้ด อาจพาคุณเดิน ให้เงิน หรือเสียเงิน 🚓 ติดไฟแดง ส่งคุณไป 🚦 รถติด: จ่าย ฿5,000 ใช้การ์ดตำรวจนำทาง หรือทอยให้ได้แต้มคู่เพื่อออก (ลอง 3 ครั้งไม่ได้ต้องจ่าย)'],vis:'cards'},
+ {en:['Money trouble and trades','Short of money? Sell houses back for half price or mortgage a place for half its price. If you still can’t pay, you’re bankrupt and out. You can also trade places and cash with other players on your turn.'],th:['เงินไม่พอและการแลกเปลี่ยน','เงินไม่พอ? ขายบ้านคืนครึ่งราคา หรือจำนองที่ดินได้ครึ่งราคา ถ้ายังจ่ายไม่ไหว ถือว่าล้มละลายและออกจากเกม ในตาของคุณยังแลกที่ดินและเงินกับผู้เล่นอื่นได้'],vis:'money'},
+ {en:['Your phone and the big screen','Your phone is your wallet: your money, your places and your buttons. The big screen shows the board, whose turn it is and what just happened.'],th:['มือถือกับจอใหญ่','มือถือคือกระเป๋าเงินของคุณ: เงิน ที่ดิน และปุ่มกด จอใหญ่แสดงกระดาน ตาของใคร และเกิดอะไรขึ้นล่าสุด'],vis:'phone'}];
+function deedHTML(i){const s=SQ[i];if(s.type!=='prop')return '';const t=L();
+  return `<div class="deed"><div class="band" style="background:${GROUPS[s.g].c}">${esc(sqName(i))}</div><div class="rows"><div><span>${t.rent}</span><b>${money(s.rent[0])}</b></div><div><span>${t.houses(1)}</span><b>${money(s.rent[1])}</b></div><div><span>${t.houses(4)}</span><b>${money(s.rent[4])}</b></div><div><span>${t.houses(5)}</span><b>${money(s.rent[5])}</b></div><div><span>${t.housePrice}</span><b>${money(s.hc)}</b></div></div></div>`}
+function tourHTML(i){
+  const s=TOUR[i][LANG],v=TOUR[i].vis,t=L();let vis='';
+  if(v==='goal')vis=`<div class="tile2"><b>🏙️</b>${B('Buy places','ซื้อที่ดิน')}</div><span class="arrow">→</span><div class="tile2"><b>💰</b>${B('Collect rent','เก็บค่าเช่า')}</div><span class="arrow">→</span><div class="tile2"><b>🏆</b>${B('Last one standing wins','คนสุดท้ายที่เหลือชนะ')}</div>`;
+  if(v==='dice')vis=`<span class="die">4</span><span class="die">4</span><span class="arrow">→</span><div class="tile2"><b>🛺 8</b>${B('move 8, then roll again','เดิน 8 แล้วทอยอีก')}</div><div class="tile2"><b>🏁</b>+฿20,000</div>`;
+  if(v==='deed')vis=deedHTML(13)+deedHTML(24)+`<div class="tile2"><b>🚆</b>${esc(sqName(5))}<br>${money(20000)}</div>`;
+  if(v==='rent')vis=`<div class="tile2"><b>🐘 → 🛺</b>${B('pay the owner','จ่ายให้เจ้าของ')}</div><div class="tile2"><b>×2</b>${B('whole colour group','ครบทั้งกลุ่มสี')}</div><div class="tile2"><b>🚆</b>฿2,500 · ฿5,000 · ฿10,000 · ฿20,000</div>`;
+  if(v==='build')vis=`${deedHTML(29)}<div class="tile2"><b><span class="house"></span> <span class="house"></span> <span class="house"></span> <span class="house"></span></b>${B('then','แล้ว')} <span class="hotel"></span></div>`;
+  if(v==='cards')vis=`<div class="tile2"><b>🍀</b>${esc(LUCKY[2][LANG])}</div><div class="tile2"><b>🍜</b>${esc(FOOD[8][LANG])}</div><div class="tile2"><b>🚦</b>฿5,000</div>`;
+  if(v==='money')vis=`<div class="tile2"><b>½</b>${B('sell houses or mortgage','ขายบ้านหรือจำนอง')}</div><div class="tile2"><b>🤝</b>${B('trade with players','แลกกับผู้เล่น')}</div><div class="tile2"><b>💸</b>${B('can’t pay = out','จ่ายไม่ไหว = ออก')}</div>`;
+  if(v==='phone')vis=`<div class="tile2"><b>📱</b>${B('your money, places and buttons','เงิน ที่ดิน และปุ่มกดของคุณ')}</div><div class="tile2"><b>📺</b>${B('the board for everyone','กระดานสำหรับทุกคน')}</div>`;
+  return `<div class="tour"><div class="stepno">${t.step(i+1,TOUR.length)}</div><h3>${esc(s[0])}</h3><p class="tx">${esc(s[1])}</p><div class="vis">${vis}</div><div class="dots">${TOUR.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div></div>`;
+}
+/* ---------- connection: PeerJS between devices, or BroadcastChannel between tabs (?local) ---------- */
+function hostLink(code,onMsg,onReady,onErr){
+  if(LOCAL){const bc=new BroadcastChannel(PREFIX+code);bc.onmessage=e=>{const m=e.data;if(m&&m.to==='host')onMsg(m.from,m.data)};setTimeout(onReady,0);return {send:(to,data)=>bc.postMessage({to,from:'host',data}),close:()=>bc.close()}}
+  if(!window.Peer){setTimeout(()=>onErr('lib'),0);return {send(){},close(){}}}
+  const peer=new Peer(PREFIX+code),conns={};
+  peer.on('open',onReady);
+  peer.on('error',e=>onErr(e.type==='unavailable-id'?'taken':String(e.type||e)));
+  peer.on('connection',c=>{
+    c.on('data',d=>{if(d&&d.pid){conns[d.pid]=c;onMsg(d.pid,d)}});
+    c.on('close',()=>{for(const k in conns)if(conns[k]===c){delete conns[k];onMsg(k,{type:'gone'})}});
+  });
+  return {send:(to,data)=>{const c=conns[to];if(c&&c.open)c.send(data)},close:()=>peer.destroy()};
+}
+function playerLink(code,pid,onMsg,onOpen,onClose,onErr){
+  if(LOCAL){const bc=new BroadcastChannel(PREFIX+code);bc.onmessage=e=>{const m=e.data;if(m&&m.to===pid)onMsg(m.data)};setTimeout(onOpen,0);return {send:d=>bc.postMessage({to:'host',from:pid,data:{...d,pid}})}}
+  if(!window.Peer){setTimeout(()=>onErr({k:'lib'}),0);return {send(){}}}
+  const peer=new Peer();let conn=null;
+  peer.on('open',()=>{conn=peer.connect(PREFIX+code,{reliable:true});conn.on('open',onOpen);conn.on('data',onMsg);conn.on('close',onClose);conn.on('error',()=>onClose())});
+  peer.on('error',e=>onErr(e.type==='peer-unavailable'?{k:'nogame'}:{k:'conn',d:e.type||String(e)}));
+  return {send:d=>{if(conn&&conn.open)conn.send({...d,pid})}};
+}
+const randCode=()=>[...Array(4)].map(()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*32)]).join('');
+const joinURL=code=>location.href.split('?')[0].split('#')[0]+'?join='+code+(LOCAL?'&local':'');
+function qrSVG(text,cell){try{const q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({cellSize:cell||6,margin:2,scalable:true})}catch(e){return ''}}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const die=()=>1+Math.floor(Math.random()*6);
+
+/* ======================= GAME RULES (run on the big screen) ======================= */
+let H=null;
+function startHost(retry=0){
+  const code=randCode();
+  H={code,players:[],phase:'lobby',tour:0,showTour:true,turn:0,step:'roll',dice:[0,0],doubles:0,noAgain:false,pendingBuy:null,debt:null,resume:'after',own:{},log:[],card:null,trade:null,winner:null,err:null,decks:{lucky:shuffle(LUCKY.map((_,i)=>i)),food:shuffle(FOOD.map((_,i)=>i))}};
+  H.link=hostLink(code,hostMsg,()=>renderHost(),e=>{if(e==='taken'&&retry<4){H.link.close();startHost(retry+1);return}H.err=e;renderHost()});
+  renderHost();
+}
+const cur=()=>H.players[H.turn];
+const byId=id=>H.players.find(p=>p.id===id);
+const alive=()=>H.players.filter(p=>!p.out);
+function log(k,a={}){H.log.push({k,...a});if(H.log.length>40)H.log.shift()}
+const ownerOf=i=>H.own[i]&&byId(H.own[i].o);
+const placesOf=p=>Object.keys(H.own).map(Number).filter(i=>H.own[i].o===p.id);
+const hasGroup=(p,g)=>GROUP_SQ[g].every(i=>H.own[i]&&H.own[i].o===p.id);
+const groupHouses=g=>GROUP_SQ[g].map(i=>H.own[i]?H.own[i].h:0);
+function netWorth(p){return p.cash+placesOf(p).reduce((s,i)=>{const o=H.own[i],sq=SQ[i];return s+(o.m?sq.price/2:sq.price)+(o.h||0)*(sq.hc||0)},0)}
+function liquid(p){return p.cash+placesOf(p).reduce((s,i)=>{const o=H.own[i],sq=SQ[i];return s+(o.h||0)*(sq.hc||0)/2+(o.m?0:sq.price/2)},0)}
+function rentFor(i,diceSum,mult){
+  const o=H.own[i],sq=SQ[i];if(!o||o.m)return 0;const owner=byId(o.o);
+  if(sq.type==='prop'){if(o.h)return sq.rent[o.h];return sq.rent[0]*(hasGroup(owner,sq.g)?2:1)}
+  if(sq.type==='stn'){const n=STN.filter(k=>H.own[k]&&H.own[k].o===o.o).length;return 2500*Math.pow(2,n-1)*(mult||1)}
+  if(sq.type==='util'){const n=UTIL.filter(k=>H.own[k]&&H.own[k].o===o.o).length;return diceSum*(mult==='util10'||n===2?1000:400)}
+  return 0;
+}
+/* what a player may do with one of their places right now */
+function canBuild(p,i){const sq=SQ[i],o=H.own[i];if(sq.type!=='prop'||!o||o.o!==p.id||o.m||o.h>=5||!hasGroup(p,sq.g))return false;
+  if(GROUP_SQ[sq.g].some(k=>H.own[k].m))return false;return o.h===Math.min(...groupHouses(sq.g))&&p.cash>=sq.hc}
+function canSell(p,i){const sq=SQ[i],o=H.own[i];if(sq.type!=='prop'||!o||o.o!==p.id||!o.h)return false;return o.h===Math.max(...groupHouses(sq.g))}
+function canMort(p,i){const sq=SQ[i],o=H.own[i];if(!o||o.o!==p.id||o.m)return false;if(sq.type==='prop'&&groupHouses(sq.g).some(h=>h>0))return false;return true}
+function canUnmort(p,i){const o=H.own[i];return o&&o.o===p.id&&o.m&&p.cash>=Math.ceil(SQ[i].price*.55)}
+const tradable=(p,i)=>{const o=H.own[i];if(!o||o.o!==p.id)return false;return SQ[i].type!=='prop'||groupHouses(SQ[i].g).every(h=>!h)};
+
+/* money: pay now if you can, otherwise go into debt until you raise it */
+function charge(p,amt,to){
+  if(amt<=0)return true;
+  if(p.cash>=amt){p.cash-=amt;if(to)to.cash+=amt;return true}
+  H.debt={amt,to:to?to.id:null,who:p.id};H.resume=H.step==='debt'?H.resume:nextStepAfterLanding();H.step='debt';return false;
+}
+function settleDebt(){
+  if(!H.debt)return;const p=byId(H.debt.who);
+  if(p.cash>=H.debt.amt){p.cash-=H.debt.amt;const to=H.debt.to&&byId(H.debt.to);if(to)to.cash+=H.debt.amt;H.debt=null;H.step=H.resume;
+    if(H.step==='move'){H.step='after';moveBy(p,H.pendingMove);land(p)}}
+}
+function nextStepAfterLanding(){const p=cur();return H.dice[0]===H.dice[1]&&!H.noAgain&&p.jail<0&&!p.out?'roll':'after'}
+function goJam(p){p.pos=10;p.jail=0;H.doubles=0;H.noAgain=true;log('jam',{n:p.name})}
+function moveTo(p,to,collect=true){if(collect&&to<p.pos){p.cash+=PASS_START;log('pass',{n:p.name})}p.pos=to}
+function moveBy(p,k){const to=(p.pos+k)%40;if(p.pos+k>=40){p.cash+=PASS_START;log('pass',{n:p.name})}p.pos=to}
+function land(p,mult){
+  const i=p.pos,sq=SQ[i];log('land',{n:p.name,s:i});
+  if(BUYABLE(sq)){
+    const o=H.own[i];
+    if(!o){H.pendingBuy=i;H.step='buy';return}
+    if(o.o===p.id){H.step=nextStepAfterLanding();return}
+    if(o.m){log('mortlanded',{s:i});H.step=nextStepAfterLanding();return}
+    let r;if(mult==='util10')r=rentFor(i,die()+die(),'util10');else r=rentFor(i,H.dice[0]+H.dice[1],mult);
+    const owner=byId(o.o);log('rent',{n:p.name,v:r,o:owner.name});
+    H.step=nextStepAfterLanding();charge(p,r,owner);return;
+  }
+  if(sq.type==='tax'){log('tax',{n:p.name,v:sq.amt});H.step=nextStepAfterLanding();charge(p,sq.amt,null);return}
+  if(sq.type==='gojam'){goJam(p);H.step='after';return}
+  if(sq.type==='lucky'||sq.type==='food'){drawCard(p,sq.type);return}
+  H.step=nextStepAfterLanding();
+}
+function drawCard(p,deck){
+  const d=H.decks[deck];if(!d.length)H.decks[deck]=d.concat(shuffle((deck==='lucky'?LUCKY:FOOD).map((_,i)=>i)).filter(c=>!(H.held||[]).includes(deck+c)));
+  const c=H.decks[deck].shift(),card=(deck==='lucky'?LUCKY:FOOD)[c],fx=card.fx;H.card={deck,c};log('card',{n:p.name,deck,c});
+  H.step=nextStepAfterLanding();
+  if(fx.move!=null){moveTo(p,fx.move);if(fx.move===0){H.step=nextStepAfterLanding();return}land(p);return}
+  if(fx.nearStn){let k=p.pos;do{k=(k+1)%40}while(!STN.includes(k));moveTo(p,k);land(p,2);return}
+  if(fx.nearUtil){let k=p.pos;do{k=(k+1)%40}while(!UTIL.includes(k));moveTo(p,k);land(p,'util10');return}
+  if(fx.back3){p.pos=(p.pos+37)%40;land(p);return}
+  if(fx.jam){goJam(p);H.step='after';return}
+  if(fx.free){p.cards++;return}
+  if(fx.money){if(fx.money>0)p.cash+=fx.money;else charge(p,-fx.money,null);return}
+  if(fx.repairs){let h=0,ho=0;placesOf(p).forEach(i=>{const n=H.own[i].h||0;if(n===5)ho++;else h+=n});charge(p,h*fx.repairs[0]+ho*fx.repairs[1],null);return}
+  if(fx.each){const others=alive().filter(q=>q!==p);log('each',{n:p.name,v:fx.each});
+    if(fx.each>0){others.forEach(q=>{const v=Math.min(fx.each,Math.max(0,q.cash));q.cash-=v;p.cash+=v})}
+    else{const tot=-fx.each*others.length;if(p.cash>=tot){others.forEach(q=>{q.cash-=fx.each;p.cash+=fx.each})}else charge(p,tot,null)}
+    return}
+}
+function doRoll(p){
+  const d1=die(),d2=die();H.dice=[d1,d2];H.card=null;log('roll',{n:p.name,d1,d2});
+  if(p.jail>=0){
+    if(d1===d2){p.jail=-1;H.noAgain=true;log('freed',{n:p.name});moveBy(p,d1+d2);land(p);return}
+    p.jail++;
+    if(p.jail>=3){p.jail=-1;H.noAgain=true;log('fine',{n:p.name});H.step='after';if(!charge(p,JAM_FINE,null)){H.resume='move';H.pendingMove=d1+d2;return}moveBy(p,d1+d2);land(p);return}
+    log('stuck',{n:p.name});H.step='after';return;
+  }
+  H.noAgain=false;
+  if(d1===d2){H.doubles++;if(H.doubles>=3){log('three',{n:p.name});goJam(p);H.step='after';return}}
+  moveBy(p,d1+d2);land(p);
+}
+function endTurn(){
+  H.trade=null;H.card=null;H.pendingBuy=null;H.noAgain=false;H.doubles=0;
+  if(alive().length<=1){finish();return}
+  let k=H.turn;do{k=(k+1)%H.players.length}while(H.players[k].out);H.turn=k;H.step='roll';H.dice=[0,0];
+}
+function bankrupt(p){
+  const to=H.debt&&H.debt.to&&byId(H.debt.to);
+  placesOf(p).forEach(i=>{const o=H.own[i],val=(o.h||0)*(SQ[i].hc||0)/2;if(to){to.cash+=val;o.o=to.id;o.h=0}else delete H.own[i]});
+  if(to){to.cash+=Math.max(0,p.cash);to.cards+=p.cards}
+  p.cash=0;p.cards=0;p.out=true;p.jail=-1;log('broke',{n:p.name,o:to?to.name:''});H.debt=null;
+  if(alive().length<=1){finish();return}
+  if(cur()===p)endTurn();else H.step=H.resume;
+}
+function finish(early){
+  const st=alive().slice().sort((a,b)=>netWorth(b)-netWorth(a));H.winner=st[0]?st[0].id:null;H.phase='over';
+  if(st[0])log(early?'end':'win',{n:st[0].name});
+}
+function act(p,m){
+  if(H.phase!=='play'||p.out)return;
+  const mine=p===cur(),a=m.a,i=m.s;
+  if(a==='treply'){const t=H.trade;if(!t||t.to!==p.id)return;if(m.ok)doTrade(t);H.trade=null;return}
+  if(!mine)return;
+  if(H.step==='roll'){
+    if(a==='roll'){doRoll(p);return}
+    if(a==='jpay'&&p.jail>=0&&p.cash>=JAM_FINE){p.cash-=JAM_FINE;p.jail=-1;log('fine',{n:p.name});return}
+    if(a==='jcard'&&p.jail>=0&&p.cards>0){p.cards--;p.jail=-1;log('free',{n:p.name});return}
+  }
+  if(H.step==='buy'){
+    const s=H.pendingBuy;
+    if(a==='buy'&&s!=null&&p.cash>=SQ[s].price){p.cash-=SQ[s].price;H.own[s]={o:p.id,h:0,m:false};log('buy',{n:p.name,s,v:SQ[s].price});H.pendingBuy=null;H.step=nextStepAfterLanding();return}
+    if(a==='nobuy'){H.pendingBuy=null;H.step=nextStepAfterLanding();return}
+  }
+  if(a==='end'&&H.step==='after'){endTurn();return}
+  const manage=H.step==='roll'||H.step==='after'||H.step==='buy';
+  if(a==='build'&&manage&&canBuild(p,i)){p.cash-=SQ[i].hc;H.own[i].h++;log('build',{n:p.name,s:i});return}
+  if(a==='sell'&&(manage||H.step==='debt')&&canSell(p,i)){H.own[i].h--;p.cash+=SQ[i].hc/2;log('sell',{n:p.name,s:i});settleDebt();return}
+  if(a==='mort'&&(manage||H.step==='debt')&&canMort(p,i)){H.own[i].m=true;p.cash+=SQ[i].price/2;log('mort',{n:p.name,s:i});settleDebt();return}
+  if(a==='unmort'&&manage&&canUnmort(p,i)){H.own[i].m=false;p.cash-=Math.ceil(SQ[i].price*.55);log('unmort',{n:p.name,s:i});return}
+  if(a==='bankrupt'&&H.step==='debt'){bankrupt(p);return}
+  if(a==='trade'&&(H.step==='roll'||H.step==='after')&&!H.trade){
+    const o=byId(m.to);if(!o||o.out||o===p)return;
+    const give=(m.give||[]).filter(k=>tradable(p,k)),get=(m.get||[]).filter(k=>tradable(o,k));
+    const gc=Math.max(0,Math.floor(+m.gc||0)),tc=Math.max(0,Math.floor(+m.tc||0));
+    if(!give.length&&!get.length&&!gc&&!tc)return;
+    H.trade={from:p.id,to:o.id,give,get,gc,tc};return;
+  }
+  if(a==='tcancel'&&H.trade&&H.trade.from===p.id){H.trade=null;return}
+}
+function doTrade(t){
+  const a=byId(t.from),b=byId(t.to);
+  if(!t.give.every(k=>tradable(a,k))||!t.get.every(k=>tradable(b,k))||a.cash<t.gc||b.cash<t.tc)return;
+  t.give.forEach(k=>H.own[k].o=b.id);t.get.forEach(k=>H.own[k].o=a.id);a.cash+=t.tc-t.gc;b.cash+=t.gc-t.tc;log('trade',{n:a.name,o:b.name});
+}
+function hostMsg(pid,m){
+  let p=byId(pid);
+  if(m.type==='hello'){
+    const name=String(m.name||'Player').slice(0,16).trim()||'Player';
+    if(p){p.on=true;p.name=name}
+    else if(H.phase==='play'||H.phase==='over'){H.link.send(pid,{type:'refused',k:'started'});return}
+    else if(H.players.length>=6){H.link.send(pid,{type:'refused',k:'full'});return}
+    else{const k=H.players.length;p={id:pid,name,on:true,tk:TOKENS[k],col:TCOL[k],cash:START_CASH,pos:0,jail:-1,cards:0,out:false};H.players.push(p)}
+    sendAll();return;
+  }
+  if(!p)return;
+  if(m.type==='gone'){p.on=false;sendAll();return}
+  if(m.type==='act'){act(p,m);sendAll()}
+}
+function beginGame(){
+  H.players=H.players.filter(p=>p.on);
+  H.players.forEach((p,k)=>{p.cash=START_CASH;p.pos=0;p.jail=-1;p.cards=0;p.out=false;p.tk=TOKENS[k];p.col=TCOL[k]});
+  H.own={};H.log=[];H.turn=Math.floor(Math.random()*H.players.length);H.step='roll';H.phase='play';H.winner=null;H.trade=null;H.debt=null;H.card=null;H.dice=[0,0];
+  log('start',{n:cur().name});sendAll();
+}
+function view(p){
+  return {type:'state',you:p.id,phase:H.phase,tour:H.tour,code:H.code,turn:H.phase==='play'?cur().id:null,step:H.step,dice:H.dice,pendingBuy:H.pendingBuy,debt:H.debt,own:H.own,card:H.card,trade:H.trade,winner:H.winner,
+    players:H.players.map(q=>({id:q.id,name:q.name,tk:q.tk,col:q.col,cash:q.cash,pos:q.pos,jail:q.jail,cards:q.cards,out:q.out,on:q.on,worth:netWorth(q)})),log:H.log.slice(-5),
+    can:H.phase==='play'?placesOf(p).reduce((o,i)=>{o[i]={b:canBuild(p,i),s:canSell(p,i),m:canMort(p,i),u:canUnmort(p,i),t:tradable(p,i)};return o},{}):{},
+    others:H.phase==='play'?H.players.filter(q=>q!==p&&!q.out).reduce((o,q)=>{o[q.id]=placesOf(q).filter(i=>tradable(q,i));return o},{}):{}};
+}
+function sendAll(){if(!H)return;H.players.forEach(p=>{if(p.on)H.link.send(p.id,view(p))});renderHost()}
+/* ======================= BIG SCREEN ======================= */
+const SKY=`<svg viewBox="0 0 360 120" aria-hidden="true">
+  <rect x="0" y="104" width="360" height="16" rx="6" fill="#bfe0f2"/>
+  <rect x="18" y="60" width="26" height="46" rx="3" fill="#dbe7f7" stroke="#2f2f33" stroke-width="2"/><rect x="48" y="40" width="22" height="66" rx="3" fill="#fde3cc" stroke="#2f2f33" stroke-width="2"/>
+  <rect x="290" y="48" width="24" height="58" rx="3" fill="#d6efdc" stroke="#2f2f33" stroke-width="2"/><rect x="318" y="66" width="26" height="40" rx="3" fill="#fcdce9" stroke="#2f2f33" stroke-width="2"/>
+  <path d="M180 8 L186 30 L192 30 L196 52 L204 52 L210 80 L220 80 L226 106 L134 106 L140 80 L150 80 L156 52 L164 52 L168 30 L174 30 Z" fill="#fff3df" stroke="#2f2f33" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M160 64 h40 M152 90 h56" stroke="#e8892f" stroke-width="3"/>
+  <path d="M92 106 L92 78 L112 62 L132 78 L132 106 Z" fill="#fcdce9" stroke="#2f2f33" stroke-width="2.5" stroke-linejoin="round"/><path d="M86 80 L112 56 L138 80" fill="none" stroke="#d63b30" stroke-width="4" stroke-linecap="round"/>
+  <path d="M232 106 L232 76 L254 58 L276 76 L276 106 Z" fill="#dbe7f7" stroke="#2f2f33" stroke-width="2.5" stroke-linejoin="round"/><path d="M226 78 L254 52 L282 78" fill="none" stroke="#3fa45a" stroke-width="4" stroke-linecap="round"/>
+</svg>`;
+const wmHTML=t=>t.split(' ').map((w,i)=>[...w].map((ch,j)=>`<span${i&&!j?' class="gap"':''}>${ch}</span>`).join('')).join('');
+function cell(i){
+  if(i<=10)return {r:11,c:11-i,side:'bottom'};
+  if(i<20)return {r:11-(i-10),c:1,side:'left'};
+  if(i<=30)return {r:1,c:1+(i-20),side:'top'};
+  return {r:1+(i-30),c:11,side:'right'};
+}
+function boardHTML(){
+  const now=H.phase==='play'?cur().pos:-1;
+  let h='';
+  SQ.forEach((sq,i)=>{
+    const {r,c,side}=cell(i),corner=i%10===0,o=H.own[i],owner=o&&byId(o.o);
+    const toks=H.players.filter(p=>!p.out&&p.pos===i).map(p=>`<span title="${esc(p.name)}">${p.tk}</span>`).join('');
+    const hs=o&&o.h?`<div class="hs">${o.h===5?'<i class="h"></i>':'<i></i>'.repeat(o.h)}</div>`:'';
+    if(corner)h+=`<div class="sq corner${i===now?' now':''}" style="grid-row:${r};grid-column:${c}"><span class="ic">${sq.ic}</span><span class="nm">${esc(sqName(i))}</span><div class="tok">${toks}</div></div>`;
+    else h+=`<div class="sq ${side}${o&&o.m?' mort':''}${i===now?' now':''}" style="grid-row:${r};grid-column:${c};--c:${sqColor(i)}">${sq.type==='prop'?'<div class="bd"></div>':''}
+      ${sq.type!=='prop'?`<span class="ic">${sq.ic}</span>`:''}<span class="nm">${esc(sqName(i))}</span>${sq.price?`<span class="pr">${money(sq.price)}</span>`:sq.amt?`<span class="pr">${money(sq.amt)}</span>`:''}
+      ${owner?`<span class="own" style="--oc:${owner.col}" title="${esc(L().owned(owner.name))}"></span>`:''}${hs}<div class="tok">${toks}</div></div>`;
+  });
+  return h;
+}
+function centerHTML(){
+  const t=L();let mid='';
+  if(H.phase==='over'){const w=byId(H.winner);mid=`<div class="turn">${w?t.wins(esc(w.name)):''}</div>`}
+  else{const p=cur();
+    mid=`<div class="turn">${p.tk} ${t.turnOf(esc(p.name))}</div>${H.dice[0]?`<div class="dice"><span class="die">${H.dice[0]}</span><span class="die">${H.dice[1]}</span></div>`:''}
+      ${H.card?`<div class="card"><b>${H.card.deck==='lucky'?'🍀 '+B('Lucky Card','การ์ดโชคดี'):'🍜 '+B('Street Food','สตรีทฟู้ด')}</b>${esc((H.card.deck==='lucky'?LUCKY:FOOD)[H.card.c][LANG])}</div>`:''}
+      ${H.trade?`<div class="card"><b>🤝 ${B('Trade offer','ข้อเสนอแลกเปลี่ยน')}</b>${esc(byId(H.trade.from).name)} → ${esc(byId(H.trade.to).name)}</div>`:''}`}
+  return `<div class="center"><div class="wm">${wmHTML(B('Bangkok Tycoon','เศรษฐีบางกอก'))}</div><div class="sky">${SKY}</div>${mid}<ol class="log">${H.log.slice(-4).map(l=>`<li>${esc(logText(l))}</li>`).join('')}</ol></div>`;
+}
+function sideHTML(){
+  const t=L(),url=joinURL(H.code);
+  const pl=H.players.map(p=>{const pr=placesOf(p).sort((a,b)=>a-b);
+    return `<div class="pl${H.phase==='play'&&cur()===p?' turn':''}${p.out?' out':''}${p.on?'':' away'}"><span class="tk">${p.tk}</span><div class="who"><b style="color:${p.col}">${esc(p.name)}</b><small>${p.out?t.out:p.jail>=0?'🚦 '+B('in the jam','ติดอยู่'):p.on?'':B('away','หลุด')}${p.cards?' · 🚓×'+p.cards:''}</small><div class="props">${pr.map(i=>`<i class="${H.own[i].m?'m':''}" style="--c:${sqColor(i)}"></i>`).join('')}</div></div><span class="cash">${money(p.cash)}</span></div>`}).join('');
+  let btns='';
+  if(H.phase==='play'){
+    const p=cur();
+    btns=`${!p.on?`<div class="row"><span class="muted">${t.isAway(esc(p.name))}</span><button id="hSkip">${t.skipTurn}</button></div>`:''}<div class="row"><button id="hEnd">${t.endNow}</button></div>`;
+  }else btns=`<div class="row"><button class="go" id="hNew">${t.newGame}</button><button id="hLobby">${t.back2}</button></div>`;
+  return `<div class="side">${pl}${btns}<div class="smallqr"><div class="qr">${qrSVG(url,4)}</div><span>${t.rejoinQR(H.code)}</span></div></div>`;
+}
+function renderHost(){
+  const t=L();
+  if(H.err){$app.innerHTML=`<div class="panel"><h2>${t.cantHost}</h2><p class="err">${esc(H.err==='lib'?t.libFail:t.connProb+H.err)}</p><div class="row"><button class="go" id="hRetry">${t.tryAgain}</button></div></div>`;$('hRetry').onclick=()=>startHost();return}
+  const url=joinURL(H.code);
+  if(H.phase==='lobby'){
+    const on=H.players.filter(p=>p.on).length;
+    $app.innerHTML=`<h2>${t.joinOnPhone}</h2><div class="lobby"><div class="panel"><div class="qr">${qrSVG(url,8)}</div><div class="code">${H.code}</div><p class="link muted">${t.scanOr} <b class="mono">${esc(url)}</b></p></div>
+      <div class="panel"><h2 style="margin-top:0">${t.players} (${H.players.length})</h2><div class="chips">${H.players.length?H.players.map(p=>`<span class="chip${p.on?'':' away'}">${p.tk} ${esc(p.name)}</span>`).join(''):`<span class="muted">${t.waiting}</span>`}</div>
+      <p class="muted">${t.lobbyNote}</p><label class="check"><input type="checkbox" id="hTour" ${H.showTour?'checked':''}> ${t.showTour}</label>
+      <div class="row"><button class="go big" id="hStart" ${on<2?'disabled':''}>${t.start}</button></div></div></div>`;
+    $('hTour').onchange=e=>{H.showTour=e.target.checked};
+    $('hStart').onclick=()=>{if(H.showTour){H.phase='tour';H.tour=0;sendAll()}else beginGame()};return;
+  }
+  if(H.phase==='tour'){
+    const last=H.tour===TOUR.length-1;
+    $app.innerHTML=`<div class="panel">${tourHTML(H.tour)}<div class="row" style="margin-top:14px">${H.tour>0?`<button id="tBack">← ${t.back}</button>`:''}
+      ${last?`<button class="go big" id="tGo">${t.letsPlay}</button>`:`<button class="go big" id="tNext">${t.next} →</button><button id="tSkip">${t.skip}</button>`}</div></div>
+      <div class="chips" style="justify-content:center;margin-top:12px">${H.players.map(p=>`<span class="chip">${p.tk} ${esc(p.name)}</span>`).join('')}</div>`;
+    const go=k=>{H.tour=k;sendAll()};
+    if($('tBack'))$('tBack').onclick=()=>go(H.tour-1);if($('tNext'))$('tNext').onclick=()=>go(H.tour+1);if($('tSkip'))$('tSkip').onclick=beginGame;if($('tGo'))$('tGo').onclick=beginGame;return;
+  }
+  $app.innerHTML=`<div class="game"><div class="board">${boardHTML()}${centerHTML()}</div>${sideHTML()}</div>`;
+  if($('hSkip'))$('hSkip').onclick=()=>{log('skipped',{n:cur().name});if(H.step==='debt'){bankrupt(cur())}else endTurn();sendAll()};
+  if($('hEnd'))$('hEnd').onclick=e=>{const b=e.currentTarget;if(b.dataset.sure){finish(true);sendAll()}else{b.dataset.sure='1';b.textContent=t.endSure;setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent=t.endNow}},3000)}};
+  if($('hNew'))$('hNew').onclick=beginGame;
+  if($('hLobby'))$('hLobby').onclick=()=>{H.phase='lobby';H.showTour=false;sendAll()};
+}
+
+/* ======================= PHONE ======================= */
+let P=null;
+function startPlayer(code){
+  let pid=store.get('bk-pid-'+code);if(!pid){pid=Math.random().toString(36).slice(2,10);store.set('bk-pid-'+code,pid)}
+  P={code,pid,name:(()=>{try{return localStorage.getItem('gr-room-name')}catch(e){return ''}})()||'',S:null,link:null,status:'name',err:null,rules:null,tradeUI:null};
+  renderPlayer();
+}
+function connect(){
+  P.status='connecting';renderPlayer();
+  P.link=playerLink(P.code,P.pid,m=>{
+      if(m.type==='refused'){P.status='name';P.err={k:'refused_'+m.k};renderPlayer();return}
+      if(m.type==='state'){P.S=m;P.status='in';renderPlayer()}
+    },()=>P.link.send({type:'hello',name:P.name}),()=>{P.status='lost';renderPlayer()},e=>{P.status='name';P.err=e;renderPlayer()});
+}
+const sendAct=(a,extra)=>{if(P.link)P.link.send({type:'act',a,...extra})};
+function errText(e){const t=L();if(!e)return '';if(e.k==='lib')return t.libFail;if(e.k==='nogame')return t.noGame(P.code);if(e.k==='conn')return t.connProb+e.d;return t[e.k]||''}
+function rulesSheet(){
+  if(P.rules===null)return '';const t=L(),i=P.rules;
+  return `<div class="sheet"><div class="panel">${tourHTML(i)}<div class="row" style="margin-top:12px">${i>0?`<button id="rBack">← ${t.back}</button>`:''}${i<TOUR.length-1?`<button class="go" id="rNext">${t.next} →</button>`:''}<button id="rClose">${t.close}</button></div></div></div>`;
+}
+function tradeSheet(S,me){
+  const U=P.tradeUI;if(!U)return '';const t=L();
+  const others=S.players.filter(q=>q.id!==me.id&&!q.out);if(!U.to&&others[0])U.to=others[0].id;
+  const myT=Object.keys(S.can).map(Number).filter(i=>S.can[i].t),theirT=(S.others[U.to]||[]);
+  const pick=(list,sel,key)=>list.length?list.map(i=>`<label class="pick"><input type="checkbox" data-${key}="${i}" ${sel.includes(i)?'checked':''}><i style="--c:${sqColor(i)}"></i>${esc(sqName(i))}</label>`).join(''):`<p class="muted">—</p>`;
+  return `<div class="sheet"><div class="panel"><h2 style="margin-top:0">🤝 ${t.trade}</h2>
+    <label class="muted" for="trTo">${t.tradeWith}</label><select id="trTo">${others.map(q=>`<option value="${q.id}" ${q.id===U.to?'selected':''}>${q.tk} ${esc(q.name)}</option>`).join('')}</select>
+    <div class="tradecols" style="margin-top:12px"><div><h4>${t.youGive}</h4>${pick(myT,U.give,'g')}<label class="muted">${t.cash}</label><input id="trGc" type="number" inputmode="numeric" min="0" step="1000" value="${U.gc||''}" placeholder="0"></div>
+      <div><h4>${t.youGet}</h4>${pick(theirT,U.get,'t')}<label class="muted">${t.cash}</label><input id="trTc" type="number" inputmode="numeric" min="0" step="1000" value="${U.tc||''}" placeholder="0"></div></div>
+    <div class="row" style="margin-top:14px"><button class="go" id="trSend">${t.send}</button><button id="trCancel">${t.cancel}</button></div></div></div>`;
+}
+function renderPlayer(){
+  const t=L();
+  if(P.status==='name'){
+    $app.innerHTML=`<div class="phone"><div class="panel"><h2 style="margin-top:0">${t.joinGame(esc(P.code))}</h2><form id="pForm"><label for="pName" class="muted">${t.yourName}</label><input id="pName" maxlength="16" autocomplete="nickname" value="${esc(P.name)}" placeholder="${t.namePh}" required>
+      <div class="row" style="margin-top:14px"><button class="go big">${t.joinBtn}</button></div></form>${P.err?`<p class="err">${esc(errText(P.err))}</p>`:''}</div></div>`;
+    $('pForm').onsubmit=e=>{e.preventDefault();P.name=$('pName').value.trim().slice(0,16);if(!P.name)return;try{localStorage.setItem('gr-room-name',P.name)}catch(er){}P.err=null;connect()};return;
+  }
+  if(P.status==='connecting'){$app.innerHTML=`<div class="phone"><div class="panel"><h2 style="margin:0">${t.joining}</h2><p class="muted" style="text-align:center">${t.connecting}</p></div></div>`;return}
+  if(P.status==='lost'){$app.innerHTML=`<div class="phone"><div class="panel"><h2 style="margin-top:0">${t.lost}</h2><p class="muted">${t.safe}</p><div class="row"><button class="go big" id="pRe">${t.rejoin}</button></div></div></div>`;$('pRe').onclick=()=>location.reload();return}
+  const S=P.S,me=S.players.find(q=>q.id===S.you);
+  if(S.phase==='tour'){$app.innerHTML=`<div class="phone"><div class="panel">${tourHTML(S.tour)}<p class="muted" style="text-align:center;margin:10px 0 0">${t.hostMoves}</p></div></div>`;return}
+  if(S.phase==='lobby'){$app.innerHTML=`<div class="phone"><div class="panel"><h2 style="margin-top:0">${me.tk} ${t.youreIn(esc(me.name))}</h2><p class="muted" style="text-align:center">${t.waitHost}</p><div class="chips" style="justify-content:center">${S.players.map(q=>`<span class="chip">${q.tk} ${esc(q.name)}</span>`).join('')}</div><div class="row"><button id="pRules">${t.seeRules}</button></div></div></div>${rulesSheet()}`;
+    $('pRules').onclick=()=>{P.rules=0;renderPlayer()};bindRules();return}
+  const myTurn=S.turn===me.id&&S.phase==='play'&&!me.out,turnP=S.players.find(q=>q.id===S.turn);
+  let st='',acts='';
+  if(S.phase==='over'){const w=S.players.find(q=>q.id===S.winner);st=`<h3>${w?t.wins(esc(w.name)):''}</h3><p class="muted">${t.netWorth}: ${money(me.worth)}</p>`}
+  else if(me.out)st=`<h3>${t.youreOut}</h3>`;
+  else if(!myTurn)st=`<h3>${turnP?turnP.tk+' '+t.turnOf(esc(turnP.name)):''}</h3>`;
+  else{
+    st=`<h3>${t.yourTurn}</h3>`;
+    if(S.step==='roll'){
+      if(me.jail>=0){st+=`<p class="muted">${t.inJam}</p>`;acts=`<button class="go big" data-a="roll">🎲 ${t.tryDoubles}</button><button data-a="jpay" ${me.cash<JAM_FINE?'disabled':''}>${t.payFine}</button>${me.cards?`<button data-a="jcard">🚓 ${t.useCard}</button>`:''}`}
+      else acts=`<button class="go big" data-a="roll">🎲 ${S.dice[0]&&S.dice[0]===S.dice[1]?t.rollAgain:t.roll}</button>`;
+    }
+    if(S.step==='buy'){const i=S.pendingBuy,sq=SQ[i];st+=`<div class="offer">${sq.type==='prop'?deedHTML(i):`<div class="tile2" style="background:#fff;border:3px solid var(--line);border-radius:14px;padding:10px"><b style="font-size:36px">${sq.ic}</b>${esc(sqName(i))}</div>`}</div>`;
+      acts=`<button class="go big" data-a="buy" ${me.cash<sq.price?'disabled':''}>${t.buy(money(sq.price))}</button><button data-a="nobuy">${t.noBuy}</button>`}
+    if(S.step==='after')acts=`<button class="go big" data-a="end">${t.endTurn}</button>`;
+    if(S.step==='debt'){const to=S.debt&&S.debt.to&&S.players.find(q=>q.id===S.debt.to);st+=`<p>${t.owe(money(S.debt.amt),to?esc(to.name):'')}</p>`;acts=`<button data-a="bankrupt">${t.bankrupt}</button>`}
+    if((S.step==='roll'||S.step==='after')&&!S.trade&&S.players.filter(q=>!q.out).length>1)acts+=`<button id="pTrade">🤝 ${t.trade}</button>`;
+    if(S.trade&&S.trade.from===me.id){const to=S.players.find(q=>q.id===S.trade.to);acts+=`<p class="muted" style="text-align:center;margin:0">${t.waitReply(esc(to.name))}</p><button data-a="tcancel">${t.cancel}</button>`}
+  }
+  const manageOK=myTurn&&(S.step==='roll'||S.step==='after'||S.step==='buy'||S.step==='debt');
+  const mine=Object.keys(S.can).map(Number).sort((a,b)=>a-b);
+  const list=mine.length?mine.map(i=>{const o=S.own[i],c=S.can[i];const bt=manageOK?[
+      c.b&&S.step!=='debt'?`<button data-a="build" data-s="${i}">${t.build} ${money(SQ[i].hc)}</button>`:'',c.s?`<button data-a="sell" data-s="${i}">${t.sell}</button>`:'',
+      c.m?`<button data-a="mort" data-s="${i}">${t.mortgage} +${money(SQ[i].price/2)}</button>`:'',c.u&&S.step!=='debt'?`<button data-a="unmort" data-s="${i}">${t.unmortgage} ${money(Math.ceil(SQ[i].price*.55))}</button>`:''].join(''):'';
+    return `<div class="mp${o.m?' mort':''}"><span class="cb" style="--c:${sqColor(i)}"></span><div class="t"><b>${esc(sqName(i))}</b><small>${o.m?t.mortgaged:o.h?t.houses(o.h):money(SQ[i].price)}</small></div><div class="bt">${bt}</div></div>`}).join(''):`<p class="muted">${t.none}</p>`;
+  const incoming=S.trade&&S.trade.to===me.id?(()=>{const tr=S.trade,f=S.players.find(q=>q.id===tr.from),li=a=>a.map(i=>`<label class="pick"><i style="--c:${sqColor(i)}"></i>${esc(sqName(i))}</label>`).join('');
+    return `<div class="sheet"><div class="panel"><h2 style="margin-top:0">🤝 ${t.offerFrom(esc(f.name))}</h2><div class="tradecols"><div><h4>${t.youGet}</h4>${li(tr.give)}${tr.gc?`<p><b>${money(tr.gc)}</b></p>`:''}</div><div><h4>${t.youGive}</h4>${li(tr.get)}${tr.tc?`<p><b>${money(tr.tc)}</b></p>`:''}</div></div>
+      <div class="row" style="margin-top:12px"><button class="go" id="trYes">${t.accept}</button><button id="trNo">${t.decline}</button></div></div></div>`})():'';
+  $app.innerHTML=`<div class="phone">
+    <div class="panel me"><span class="tk">${me.tk}</span><div class="who"><b style="color:${me.col}">${esc(me.name)}</b><small class="muted">${me.cards?t.cards(me.cards):''}</small></div><span class="cash">${money(me.cash)}</span></div>
+    <div class="panel status ${myTurn?'yourturn':''}">${st}${S.dice[0]?`<div class="row" style="margin:6px 0"><span class="die">${S.dice[0]}</span><span class="die">${S.dice[1]}</span></div>`:''}<div class="acts">${acts}</div></div>
+    <ol class="biglog">${S.log.slice(-3).map(l=>`<li>${esc(logText(l))}</li>`).join('')}</ol>
+    <div class="panel"><h3 style="margin:0 0 10px;font:400 22px 'BBH Bogle','Mitr',sans-serif">${t.myPlaces}</h3><div class="mylist">${list}</div></div>
+    <div class="row"><button id="pRules">${t.rules}</button></div>
+  </div>${incoming}${tradeSheet(S,me)}${rulesSheet()}`;
+  $app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>sendAct(b.dataset.a,b.dataset.s!=null?{s:+b.dataset.s}:{}));
+  $('pRules').onclick=()=>{P.rules=0;renderPlayer()};bindRules();
+  if($('pTrade'))$('pTrade').onclick=()=>{P.tradeUI={to:null,give:[],get:[],gc:0,tc:0};renderPlayer()};
+  if($('trYes'))$('trYes').onclick=()=>sendAct('treply',{ok:true});
+  if($('trNo'))$('trNo').onclick=()=>sendAct('treply',{ok:false});
+  if(P.tradeUI){const U=P.tradeUI;
+    $('trTo').onchange=e=>{U.to=e.target.value;U.get=[];renderPlayer()};
+    $app.querySelectorAll('[data-g]').forEach(x=>x.onchange=()=>{const i=+x.dataset.g;U.give=x.checked?[...U.give,i]:U.give.filter(k=>k!==i)});
+    $app.querySelectorAll('[data-t]').forEach(x=>x.onchange=()=>{const i=+x.dataset.t;U.get=x.checked?[...U.get,i]:U.get.filter(k=>k!==i)});
+    $('trGc').oninput=e=>U.gc=+e.target.value||0;$('trTc').oninput=e=>U.tc=+e.target.value||0;
+    $('trSend').onclick=()=>{sendAct('trade',{to:U.to,give:U.give,get:U.get,gc:U.gc,tc:U.tc});P.tradeUI=null;renderPlayer()};
+    $('trCancel').onclick=()=>{P.tradeUI=null;renderPlayer()};
+  }
+}
+function bindRules(){
+  if($('rBack'))$('rBack').onclick=()=>{P.rules--;renderPlayer()};
+  if($('rNext'))$('rNext').onclick=()=>{P.rules++;renderPlayer()};
+  if($('rClose'))$('rClose').onclick=()=>{P.rules=null;renderPlayer()};
+}
+
+/* ======================= START SCREEN ======================= */
+let startRules=null;
+function renderStart(){
+  const t=L();
+  $app.innerHTML=`<h2>${t.playTogether}</h2><div class="choices">
+    <div class="panel choice"><h3>${t.hostTitle}</h3><p class="muted">${t.hostDesc}</p><button class="go big" id="sHost">${t.hostBtn}</button></div>
+    <div class="panel choice"><h3>${t.joinTitle}</h3><p class="muted">${t.joinDesc}</p><input id="sCode" maxlength="4" placeholder="CODE" style="text-align:center;letter-spacing:.2em;text-transform:uppercase" autocomplete="off"><button id="sJoin">${t.joinBtn}</button></div></div>
+    <div class="panel" style="margin-top:16px">${startRules===null?`<div class="row"><button class="go" id="sRules">${t.seeRules}</button></div>`:
+      `${tourHTML(startRules)}<div class="row" style="margin-top:12px">${startRules>0?`<button id="sBack">← ${t.back}</button>`:''}${startRules<TOUR.length-1?`<button class="go" id="sNext">${t.next} →</button>`:''}<button id="sClose">${t.close}</button></div>`}
+      <p class="muted" style="margin:12px 0 0;text-align:center">${t.wifi}</p></div>`;
+  $('sHost').onclick=()=>startHost();
+  const go=()=>{const c=$('sCode').value.trim().toUpperCase();if(c.length===4)location.href=joinURL(c)};
+  $('sJoin').onclick=go;$('sCode').onkeydown=e=>{if(e.key==='Enter')go()};
+  const on=(id,f)=>{const el=$(id);if(el)el.onclick=()=>{f();renderStart()}};
+  on('sRules',()=>startRules=0);on('sBack',()=>startRules--);on('sNext',()=>startRules++);on('sClose',()=>startRules=null);
+}
+function rerender(){$('mark').innerHTML=wmHTML(B('Bangkok Tycoon','เศรษฐีบางกอก'));document.title=B('Bangkok Tycoon','เศรษฐีบางกอก')+' · Game Room';if(H)renderHost();else if(P)renderPlayer();else renderStart()}
+const langBtn=$('langBtn');
+function setLang(l){LANG=l;try{localStorage.setItem('gr-lang',l)}catch(e){}document.documentElement.lang=l;langBtn.textContent=L().switchTo;rerender()}
+langBtn.onclick=()=>setLang(LANG==='en'?'th':'en');
+addEventListener('storage',e=>{if(e.key==='gr-lang'&&e.newValue&&e.newValue!==LANG)setLang(e.newValue)});
+document.documentElement.lang=LANG;langBtn.textContent=L().switchTo;
+if(JOIN)startPlayer(JOIN);else renderStart();
+rerender();
+window.__bk={get H(){return H},get P(){return P},setLang,act:(p,m)=>{act(p,m);sendAll()}};
+}
+</script>
+</body>
+</html>

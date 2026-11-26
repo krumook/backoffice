@@ -951,7 +951,14 @@ figure.msdemo figcaption{margin-top:6px;text-align:center;font:400 12px/1.4 "Jet
 #tgLock{min-height:48px;padding:0 26px;font-size:14px}
 .tgdemo .tgtarget{width:max-content}
 .cmfan{position:relative;width:170px;height:130px}
-.cmfan.dim{opacity:.45}.card.soon{cursor:default}.card.soon:hover{transform:none}
+.cmfan.dim{opacity:.45}
+.sky .cards.five{display:flex;flex-wrap:wrap;justify-content:center;max-width:980px}.sky .cards.five .card{flex:0 1 290px}
+.bgpic{position:relative;width:132px;height:132px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:4px;padding:4px;background:#e9f2e2;border:3px solid #2f2f33;border-radius:14px}
+.bgpic i{background:#fffdf6;border:2px solid #c9c4b4;border-radius:5px}
+.bgpic i:nth-of-type(1){border-top:7px solid #ee5f9f}.bgpic i:nth-of-type(2){border-top:7px solid #e8892f}.bgpic i:nth-of-type(3){border-top:7px solid #3fa45a}.bgpic i:nth-of-type(4){border-left:7px solid #4f86cf}
+.bgpic i:nth-of-type(5){border-right:7px solid #d63b30}.bgpic i:nth-of-type(6){border-bottom:7px solid #f2c94c}.bgpic i:nth-of-type(7){border-bottom:7px solid #7ec8e3}.bgpic i:nth-of-type(8){border-bottom:7px solid #b98b73}
+.bgpic span{grid-row:2;grid-column:2;display:grid;place-items:center;font-size:34px;order:4}
+.bgpic.dim{opacity:.45}.bgpic.dim span{font:700 30px "DM Sans",sans-serif;color:#b8302a}.card.soon{cursor:default}.card.soon:hover{transform:none}
 .cmfan span{position:absolute;bottom:0;left:50%;width:66px;height:96px;margin-left:-33px;border-radius:11px;border:3px solid;display:grid;place-items:center;font:800 26px/1 "DM Sans","Noto Sans Thai",sans-serif;transform-origin:50% 120%;box-shadow:0 3px 0 rgba(40,40,50,.15)}
 .cmfan .b{background:#dbe7f7;border-color:#4f86cf;color:#2f5f9e;transform:rotate(-24deg)}
 .cmfan .g{background:#d6efdc;border-color:#3fa45a;color:#2c7a3f;transform:rotate(-8deg)}
@@ -1031,6 +1038,8 @@ html.phonemode .site{display:none!important}
 <script>
 const HTML={"Everyone gets the same cards on their phone. Closest to the target scores a point, and hitting it exactly scores a bonus point. First to 7 wins.": "ทุกคนได้ไพ่ชุดเดียวกันในมือถือ ใครใกล้เป้าที่สุดได้ 1 คะแนน ถ้าตรงเป๊ะได้คะแนนโบนัส ใครได้ 7 คะแนนก่อนชนะ","Join on your phones": "เข้าร่วมด้วยมือถือ", "Everyone sees the grid on this screen and answers on their own phone. First right answer: 1 point. A wrong answer is out for that puzzle. Scores are shown at the end of the level.": "ทุกคนดูตารางบนจอนี้ และตอบในมือถือของตัวเอง ตอบถูกคนแรกได้ 1 คะแนน ตอบผิดหมดสิทธิ์ข้อนั้น คะแนนจะแสดงตอนจบระดับ", "Everyone sees the shape on this screen and answers on their own phone. First right answer: 1 point. A wrong answer is out for that shape. Scores are shown after 10 shapes.": "ทุกคนดูรูปทรงบนจอนี้ และตอบในมือถือของตัวเอง ตอบถูกคนแรกได้ 1 คะแนน ตอบผิดหมดสิทธิ์รูปนั้น คะแนนจะแสดงหลังครบ 10 รูป", "<b>Multiplayer:</b> everyone sees the puzzle on the big screen and answers on their own phone. First right answer scores.": "<b>ผู้เล่นหลายคน:</b> ทุกคนดูโจทย์บนจอใหญ่ และตอบในมือถือของตัวเอง ใครตอบถูกก่อนได้คะแนน", "Choose a level": "เลือกระดับ", "Change players": "เปลี่ยนผู้เล่น", "Play this level again": "เล่นระดับนี้อีกครั้ง", "Next level": "ระดับถัดไป", "Level complete": "จบระดับแล้ว","Target": "เป้าหมาย", "How to play": "วิธีเล่น", "<b>Fill every empty square.</b> A 3×3 grid uses the numbers 1 to 9, a 4×4 uses 1 to 16, and so on. Each number is used once.": "<b>เติมทุกช่องที่ว่าง</b> ตาราง 3×3 ใช้เลข 1 ถึง 9 ตาราง 4×4 ใช้ 1 ถึง 16 และต่อไปเรื่อยๆ แต่ละเลขใช้ได้ครั้งเดียว", "<b>The 1 is already placed</b> for you.": "<b>เลข 1 วางไว้ให้แล้ว</b>", "<b>Every row, every column and both diagonals</b> must add up to the same total: the <em>magic total</em>.": "<b>ทุกแถว ทุกคอลัมน์ และเส้นทแยงทั้งสองเส้น</b> ต้องรวมได้เท่ากัน เรียกว่า <em>ผลรวมมหัศจรรย์</em>", "<b>The magic total is shown at the top</b> (15 for a 3×3). Line sums turn green when they match it and red when they don't.": "<b>ผลรวมมหัศจรรย์แสดงอยู่ด้านบน</b> (ตาราง 3×3 คือ 15) ผลรวมแต่ละเส้นจะเป็นสีเขียวเมื่อตรง และเป็นสีแดงเมื่อไม่ตรง", "<b>Tap a square</b> and pick a number from the pad. Stuck? Use Hint or Undo.": "<b>แตะช่อง</b> แล้วเลือกเลขจากแป้น ติดอยู่? ใช้ คำใบ้ หรือ เลิกทำ", "I'm ready!": "พร้อมแล้ว!", "Choose a grid size": "เลือกขนาดตาราง", "Change size": "เปลี่ยนขนาด", "Magic!": "มหัศจรรย์!", "Same size again": "เล่นขนาดเดิมอีกครั้ง", "Next size": "ขนาดถัดไป", "Tap a square to choose a number for it. On a keyboard: arrows to move, type a number, Backspace to clear.": "แตะช่องเพื่อเลือกเลข ใช้คีย์บอร์ดได้: ลูกศรเพื่อเลื่อน พิมพ์เลข Backspace เพื่อลบ", "Undo": "เลิกทำ", "Clear square": "ลบช่องนี้", "Hint": "คำใบ้", "Restart": "เริ่มใหม่", "New puzzle": "โจทย์ใหม่", "Fill the grid using each number once so that every row, every column and both diagonals add up to the same total. Work out what that total must be and type it in the target box; the sums turn green when a line hits your target and red when it misses.": "เติมตารางโดยใช้แต่ละเลขครั้งเดียว ให้ทุกแถว ทุกคอลัมน์ และเส้นทแยงทั้งสองรวมได้เท่ากัน", "← Magic Square": "← Magic Square", "← Grid Games": "← เกมตาราง", "← Game Room": "← หน้าแรก", "<b>Fill every empty square</b> with a number. A 4×4 grid uses 1 to 4, a 9×9 uses 1 to 9, and so on. Sizes are 4×4, 6×6, 8×8, 9×9 and 10×10.": "<b>เติมทุกช่องที่ว่าง</b> ด้วยตัวเลข ตาราง 4×4 ใช้ 1 ถึง 4 ตาราง 9×9 ใช้ 1 ถึง 9 และต่อไป มีขนาด 4×4, 6×6, 8×8, 9×9 และ 10×10", "<b>Every row</b> must have each number exactly once.": "<b>ทุกแถว</b> ต้องมีเลขแต่ละตัวครั้งเดียว", "<b>Every column</b> must have each number exactly once.": "<b>ทุกคอลัมน์</b> ต้องมีเลขแต่ละตัวครั้งเดียว", "<b>Every box</b> (the blocks with thick outlines) must have each number exactly once.": "<b>ทุกกล่อง</b> (บล็อกที่มีเส้นขอบหนา) ต้องมีเลขแต่ละตัวครั้งเดียว", "<b>Tap a square</b> and pick a number from the pad. Turn on <em>Notes</em> to jot down small guesses. Stuck? Use Hint.": "<b>แตะช่อง</b> แล้วเลือกเลขจากแป้น เปิด <em>โน้ต</em> เพื่อจดเลขที่เดาไว้ ติดอยู่? ใช้ คำใบ้", "9×9 puzzles": "โจทย์ 9×9", "Making your puzzle…": "กำลังสร้างโจทย์…", "Change level": "เปลี่ยนระดับ", "Solved!": "สำเร็จ!", "Tap a square to choose a number. Numbers that break a rule turn red. On a keyboard: arrows to move, type a number, Backspace to clear, N for notes.": "แตะช่องเพื่อเลือกเลข เลขที่ผิดกติกาจะเป็นสีแดง ใช้คีย์บอร์ดได้: ลูกศรเพื่อเลื่อน พิมพ์เลข Backspace เพื่อลบ N เพื่อเปิดโน้ต", "Notes: off": "โน้ต: ปิด", "← Grid sizes": "← ขนาดตาราง", "← Sudoku": "← Sudoku", "<b>Fill every square</b> with a number. A 4×4 grid uses 1 to 4, a 6×6 uses 1 to 6, and so on up to 10×10.": "<b>เติมทุกช่อง</b> ด้วยตัวเลข ตาราง 4×4 ใช้ 1 ถึง 4 ตาราง 6×6 ใช้ 1 ถึง 6 ไปจนถึง 10×10", "<b>Every row and every column</b> must have each number exactly once.": "<b>ทุกแถวและทุกคอลัมน์</b> ต้องมีเลขแต่ละตัวครั้งเดียว", "<b>The thick outlines are cages.</b> Each cage has a target and a sign in its corner, like <em>6×</em> or <em>4+</em>.": "<b>เส้นขอบหนาคือกรอบ</b> แต่ละกรอบมีเป้าหมายและเครื่องหมายที่มุม เช่น <em>6×</em> หรือ <em>4+</em>", "<b>The numbers in a cage</b> must make the target with that sign. For <em>−</em> and <em>÷</em> cages, start with the bigger number. A cage with just a number is that number.": "<b>ตัวเลขในกรอบ</b> ต้องคำนวณได้เท่าเป้าหมายด้วยเครื่องหมายนั้น กรอบ <em>−</em> และ <em>÷</em> ให้เริ่มจากเลขที่มากกว่า กรอบที่มีแค่ตัวเลขก็คือเลขนั้นเลย", "<b>Tap a square</b> and pick a number from the pad. Turn on <em>Notes</em> to jot down guesses. Stuck? Use Hint.": "<b>แตะช่อง</b> แล้วเลือกเลขจากแป้น เปิด <em>โน้ต</em> เพื่อจดเลขที่เดาไว้ ติดอยู่? ใช้ คำใบ้", "Tap a square to choose a number. Repeated numbers and cages that miss their target turn red. On a keyboard: arrows to move, type a number (0 for 10), Backspace to clear, N for notes.": "แตะช่องเพื่อเลือกเลข เลขซ้ำและกรอบที่ไม่ตรงเป้าจะเป็นสีแดง ใช้คีย์บอร์ดได้: ลูกศรเพื่อเลื่อน พิมพ์เลข (0 คือ 10) Backspace เพื่อลบ N เพื่อเปิดโน้ต", "← KenKen": "← KenKen", "<b>Four towers of blocks.</b> Light grey blocks are plain numbers (one must go on top). The others carry a sign: <em>+</em> pink, <em>−</em> green, <em>×</em> orange.": "<b>หอคอยบล็อก 4 หอ</b> บล็อกสีเทาอ่อนเป็นตัวเลขธรรมดา (ต้องมีหนึ่งอันอยู่บนสุด) บล็อกอื่นมีเครื่องหมาย: <em>+</em> ชมพู <em>−</em> เขียว <em>×</em> ส้ม", "<b>Each round gives a Target and a number of Floors.</b> Make one tower exactly that tall, with a plain number on top, that equals the target. Read it top down, × first.": "<b>แต่ละรอบมีเป้าหมายและจำนวนชั้น</b> สร้างหอคอยหนึ่งหอให้สูงเท่านั้นพอดี มีตัวเลขธรรมดาอยู่บนสุด และคำนวณได้เท่าเป้าหมาย อ่านจากบนลงล่าง คูณก่อน", "<b>One move</b> = lift one or more blocks off the top of a tower and put them on another tower. Putting them upside down (order reversed) is also one move, even back on the same tower.": "<b>หนึ่งครั้ง</b> = ยกบล็อกหนึ่งอันหรือมากกว่าจากบนหอคอยไปวางบนอีกหอ การวางแบบกลับหัว (สลับลำดับ) ก็นับเป็นหนึ่งครั้ง แม้จะวางกลับหอเดิม", "<b>State your moves:</b> you and the bot each say how many moves you need. You get 5 minutes; after the first person states, the rest have 2. The lowest gets 2 minutes to do it.": "<b>บอกจำนวนครั้ง:</b> คุณกับบอทต่างบอกว่าต้องย้ายกี่ครั้ง มีเวลา 5 นาที หลังจากคนแรกบอกแล้ว คนที่เหลือมีเวลา 2 นาที คนที่บอกน้อยที่สุดมีเวลา 2 นาทีในการทำ", "<b>Points:</b> if only one person stated, ±1; if both did, ±2. The towers carry over to the next round. First to 7 points wins.": "<b>คะแนน:</b> ถ้ามีคนบอกคนเดียว ±1 ถ้าบอกทั้งคู่ ±2 หอคอยจะคงไว้ในรอบถัดไป ใครได้ 7 คะแนนก่อนชนะ", "Who's playing?": "ใครเล่นบ้าง?", "You vs the bot": "คุณ vs บอท", "Race a bot to state the fewest moves.": "แข่งกับบอทว่าใครบอกจำนวนครั้งได้น้อยกว่า", "Multiplayer": "ผู้เล่นหลายคน", "Play together, each on your own phone.": "เล่นด้วยกัน แต่ละคนใช้มือถือของตัวเอง", "Coming soon": "เร็วๆ นี้", "Choose your bot": "เลือกบอท", "Easy bot": "บอทง่าย", "Slower, and often needs an extra move.": "ช้ากว่า และมักต้องย้ายเกินหนึ่งครั้ง", "Smart bot": "บอทเก่ง", "Quick, and usually finds the best number of moves.": "เร็ว และมักหาจำนวนครั้งที่น้อยที่สุดได้", "Build the towers": "สร้างหอคอย", "first to 7": "ใครได้ 7 ก่อนชนะ", "Floors": "ชั้น", "← Equation Tower": "← Equation Tower", "← Equation Games": "← เกมสมการ", "<b>Each round shows a new Target</b> number.": "<b>แต่ละรอบมีตัวเลขเป้าหมายใหม่</b>", "<b>You get number cards and sign cards.</b> Arrange them into one equation using <em>all</em> of them. × and ÷ are worked out before + and −.": "<b>คุณได้ไพ่ตัวเลขและไพ่เครื่องหมาย</b> เรียงให้เป็นสมการเดียวโดยใช้ <em>ทุกใบ</em> คูณและหารทำก่อนบวกและลบ", "<b>Tap two cards to swap them.</b> Your answer and how far it is from the target update as you go. Lock in before the timer ends.": "<b>แตะไพ่สองใบเพื่อสลับกัน</b> คำตอบและระยะห่างจากเป้าจะอัปเดตทันที กดยืนยันก่อนหมดเวลา", "<b>Closest to the target wins the point.</b> Hit it exactly for a bonus point. A tie gives you both a point.": "<b>ใครใกล้เป้าที่สุดได้คะแนน</b> ถ้าได้ตรงเป๊ะได้คะแนนโบนัส ถ้าเสมอได้คะแนนทั้งคู่", "<b>First to 7 points wins.</b> After each round you'll see the best equation you could have made.": "<b>ใครได้ 7 คะแนนก่อนชนะ</b> หลังแต่ละรอบจะเห็นสมการที่ดีที่สุดที่ทำได้", "Race a bot to the closest equation.": "แข่งกับบอทว่าใครทำสมการได้ใกล้เป้ากว่า", "Choose a level": "เลือกระดับ", "Junior": "จูเนียร์", "4 numbers, + and − only, targets up to 20": "ไพ่ 4 ใบ ใช้แค่ + และ − เป้าไม่เกิน 20", "Standard": "มาตรฐาน", "4 numbers, + − × ÷, targets up to 50": "ไพ่ 4 ใบ + − × ÷ เป้าไม่เกิน 50", "Advanced": "ขั้นสูง", "5 numbers, + − × ÷, targets up to 100": "ไพ่ 5 ใบ + − × ÷ เป้าไม่เกิน 100", "Slower, and doesn't always find the best equation.": "ช้ากว่า และไม่ได้หาสมการที่ดีที่สุดเสมอ", "Quick, and usually finds the closest equation.": "เร็ว และมักหาสมการที่ใกล้ที่สุดได้", "Deal the cards": "แจกไพ่", "Time left": "เวลาที่เหลือ", "← Equation Target": "← Equation Target", "<b>A shape made of cubes</b> slowly turns on the screen. Drag it to turn it yourself.": "<b>รูปทรงจากลูกบาศก์</b> ค่อยๆ หมุนบนจอ ลากเพื่อหมุนเองได้", "<b>Every column stands on the floor.</b> Any part you can't see is filled in solid, so count those cubes too.": "<b>ทุกคอลัมน์ตั้งอยู่บนพื้น</b> ส่วนที่มองไม่เห็นถือว่าเต็ม จึงต้องนับลูกบาศก์ตรงนั้นด้วย", "<b>Count every cube</b>, type your answer and press Check. Wrong? Look again and try as many times as you like.": "<b>นับลูกบาศก์ทั้งหมด</b> พิมพ์คำตอบแล้วกด ตรวจ ผิด? ดูอีกครั้งแล้วลองใหม่ได้ไม่จำกัด", "<b>Tip:</b> count one layer at a time, or start from a full box and take away the missing cubes.": "<b>เคล็ดลับ:</b> นับทีละชั้น หรือเริ่มจากกล่องเต็มแล้วลบลูกบาศก์ที่หายไป", "<b>Multiplayer</b> is coming soon. For now, play on your own and beat your best.": "<b>ผู้เล่นหลายคน</b> เร็วๆ นี้ ตอนนี้เล่นคนเดียวและทำลายสถิติตัวเองก่อน", "Single player": "เล่นคนเดียว", "Count, check, and try again until you get it.": "นับ ตรวจ และลองใหม่จนกว่าจะถูก", "Easy": "ง่าย", "Boxes, strips and simple stairs": "กล่อง แถบ และบันไดง่ายๆ", "Medium": "ปานกลาง", "Pyramids, towers, stairs, triangles and diagonals": "พีระมิด หอคอย บันได สามเหลี่ยม และแนวทแยง", "Hard": "ยาก", "Cut-outs, uneven pyramids and diagonal triangle layers": "รูปที่มีส่วนเว้า พีระมิดไม่สม่ำเสมอ และชั้นสามเหลี่ยมแนวทแยง", "← Change player mode": "← เปลี่ยนโหมดผู้เล่น", "Ready?": "พร้อมไหม?", "Show the cubes": "แสดงลูกบาศก์", "The shape keeps turning. Drag it to turn it yourself.": "รูปทรงจะหมุนไปเรื่อยๆ ลากเพื่อหมุนเองได้", "How many cubes?": "มีลูกบาศก์กี่ลูก?", "Check": "ตรวจ", "Your name": "ชื่อของคุณ", "Save time": "บันทึกเวลา", "Pause turning": "หยุดหมุน", "Next shape": "รูปถัดไป", "Show answer": "ดูเฉลย", "New shape": "รูปใหม่", "Scoreboard": "ตารางคะแนน", "Clear this level's scores": "ล้างคะแนนระดับนี้", "← Counting Cubes": "← Counting Cubes", "← Counting Games": "← เกมนับ", "<b>You get a grid of numbers</b> and a target, like <em>10</em>.": "<b>คุณได้ตารางตัวเลข</b> และเป้าหมาย เช่น <em>10</em>", "<b>A rectangle</b> is any block of whole squares, even a single square.": "<b>สี่เหลี่ยม</b> คือกลุ่มช่องที่ต่อกันเป็นรูปสี่เหลี่ยม แม้แต่ช่องเดียวก็นับ", "<b>Count every rectangle</b> whose numbers add up to the target. Empty squares count as 0, and a rectangle can't cross a gap in the board.": "<b>นับสี่เหลี่ยมทั้งหมด</b> ที่ผลรวมตัวเลขเท่ากับเป้า ช่องว่างนับเป็น 0 และสี่เหลี่ยมข้ามช่องที่หายไปไม่ได้", "<b>Type how many</b> and press Check. Afterwards you'll see every rectangle drawn out, with a tip for the trick.": "<b>พิมพ์จำนวน</b> แล้วกด ตรวจ จากนั้นจะเห็นสี่เหลี่ยมทุกอันพร้อมเคล็ดลับ", "Who's racing?": "ใครแข่งบ้าง?", "Players": "ผู้เล่น", "Each puzzle, whoever taps their name first gets to answer. Right answer: 1 point. Wrong answer: out for that puzzle. Scores are shown at the end of the level.": "แต่ละข้อ ใครแตะชื่อก่อนได้ตอบ ตอบถูกได้ 1 คะแนน ตอบผิดหมดสิทธิ์ข้อนั้น คะแนนจะแสดงตอนจบระดับ", "Small grids, simple tricks": "ตารางเล็ก เทคนิคง่ายๆ", "Bigger grids, 1000s, rows and gaps": "ตารางใหญ่ขึ้น หลักพัน แถว และช่องว่าง", "Negatives, magic squares, \"or more\" targets": "เลขลบ ตารางมหัศจรรย์ เป้าแบบ \"หรือมากกว่า\"", "Show the grid": "แสดงตาราง", "How many rectangles?": "มีสี่เหลี่ยมกี่รูป?", "Next puzzle": "ข้อถัดไป", "End level now": "จบระดับเลย", "Level complete": "จบระดับแล้ว", "Next level": "ระดับถัดไป", "Play this level again": "เล่นระดับนี้อีกครั้ง", "Change players": "เปลี่ยนผู้เล่น", "← Counting Rectangles": "← Counting Rectangles", "<b>Everyone gets number cards</b> (one hidden) plus three signs: <em>+</em>, <em>−</em> and <em>÷</em>.": "<b>ทุกคนได้ไพ่ตัวเลข</b> (คว่ำหนึ่งใบ) และเครื่องหมายสามอัน: <em>+</em>, <em>−</em> และ <em>÷</em>", "<b>Bet like poker:</b> fold, check, call or raise over two rounds.": "<b>เดิมพันแบบโป๊กเกอร์:</b> หมอบ ผ่าน ตาม หรือเพิ่ม สองรอบ", "<b>Pick a target in secret:</b> <em>High 20</em> or <em>Low 1</em>.": "<b>เลือกเป้าแบบลับ:</b> <em>สูง 20</em> หรือ <em>ต่ำ 1</em>", "<b>Build one equation</b> using all your numbers and signs. × and ÷ are worked out first.": "<b>สร้างสมการเดียว</b> โดยใช้ตัวเลขและเครื่องหมายทั้งหมด คูณและหารทำก่อน", "<b>Closest to 20 and closest to 1 share the pot.</b> Spades beat hearts, hearts beat diamonds, diamonds beat clubs in a tie.": "<b>ใกล้ 20 ที่สุดกับใกล้ 1 ที่สุดแบ่งกองกลาง</b> ถ้าเสมอ โพดำชนะโพแดง โพแดงชนะข้าวหลามตัด ข้าวหลามตัดชนะดอกจิก", "Take the walk-through": "เรียนวิธีเล่นทีละขั้น", "You against fair bots. They only see what you could see.": "คุณเล่นกับบอทที่ยุติธรรม บอทเห็นแค่สิ่งที่คุณเห็นได้", "Bots": "บอท", "Starting chips": "ชิปเริ่มต้น", "Length": "ความยาว", "Deal the first hand": "แจกไพ่มือแรก", "Quick rules": "กติกาโดยย่อ", "<b>Chips:</b> everyone starts with the same number of chips and pays 1 chip to play each hand.": "<b>ชิป:</b> ทุกคนเริ่มด้วยชิปเท่ากัน และจ่าย 1 ชิปเพื่อเล่นแต่ละมือ", "<b>Your cards:</b> you always have three operators: <b>+</b>, <b>−</b> and <b>÷</b>. You get 1 hidden number card and 2 face-up cards, then a round of betting, then 1 more face-up card and a second round of betting. You end with 4 numbers.": "<b>ไพ่ของคุณ:</b> คุณมีเครื่องหมายสามอันเสมอ: <b>+</b>, <b>−</b> และ <b>÷</b> ได้ไพ่ตัวเลขคว่ำ 1 ใบและหงาย 2 ใบ เดิมพันหนึ่งรอบ ได้ไพ่หงายอีก 1 ใบ แล้วเดิมพันรอบที่สอง สุดท้ายมีตัวเลข 4 ตัว", "<b>Number cards</b> go from 0 to 10 in four suits, ranked Spade &gt; Heart &gt; Diamond &gt; Club.": "<b>ไพ่ตัวเลข</b> มีตั้งแต่ 0 ถึง 10 สี่ดอก เรียงจาก โพดำ &gt; โพแดง &gt; ข้าวหลามตัด &gt; ดอกจิก", "<b>× card:</b> it replaces one of your operators (you choose which), then you draw another card.": "<b>ไพ่ ×:</b> ใช้แทนเครื่องหมายหนึ่งอันของคุณ (คุณเลือกเอง) แล้วจั่วไพ่อีกใบ", "<b>√ card:</b> you must put it on one of your numbers in your equation, and you draw an extra card. You can only have one √: if you draw a second one, it's set aside and you draw again.": "<b>ไพ่ √:</b> ต้องใส่ให้ตัวเลขหนึ่งตัวในสมการ และได้จั่วไพ่เพิ่มหนึ่งใบ มี √ ได้แค่อันเดียว ถ้าจั่วได้อันที่สองจะถูกวางแยกแล้วจั่วใหม่", "<b>Betting:</b> fold, check, call or raise. A raise is 2 chips in the first round and 4 in the second, with up to 3 raises a round.": "<b>การเดิมพัน:</b> หมอบ ผ่าน ตาม หรือเพิ่ม การเพิ่มคือ 2 ชิปในรอบแรกและ 4 ในรอบที่สอง เพิ่มได้สูงสุด 3 ครั้งต่อรอบ", "<b>Target:</b> everyone still in secretly picks <b>High (20)</b> or <b>Low (1)</b>.": "<b>เป้าหมาย:</b> ทุกคนที่ยังอยู่เลือกแบบลับว่า <b>สูง (20)</b> หรือ <b>ต่ำ (1)</b>", "<b>Showdown:</b> arrange all your numbers and operators into one equation. × and ÷ are worked out before + and −. Closest to 20 among the High players and closest to 1 among the Low players split the pot. If everyone picked the same target, the closest one takes it all.": "<b>เปิดไพ่:</b> เรียงตัวเลขและเครื่องหมายทั้งหมดเป็นสมการเดียว คูณและหารทำก่อนบวกและลบ คนที่ใกล้ 20 ที่สุดในกลุ่มสูง และใกล้ 1 ที่สุดในกลุ่มต่ำ แบ่งกองกลาง ถ้าทุกคนเลือกเป้าเดียวกัน คนที่ใกล้ที่สุดได้ทั้งหมด", "<b>Ties:</b> the player with the best number card wins (higher number first, then suit: Spade &gt; Heart &gt; Diamond &gt; Club).": "<b>เสมอ:</b> คนที่มีไพ่ตัวเลขดีที่สุดชนะ (เลขสูงกว่าก่อน แล้วดูดอก: โพดำ &gt; โพแดง &gt; ข้าวหลามตัด &gt; ดอกจิก)", "Close": "ปิด", "Back": "ย้อนกลับ", "Next": "ถัดไป", "Quit game": "ออกจากเกม", "What happened": "เกิดอะไรขึ้น", "Show my cards": "ดูไพ่ของฉัน", "Game over": "จบเกม", "Play again": "เล่นอีกครั้ง", "← Equation Hi-Lo": "← Equation Hi-Lo"};
 const TXT={
+'Fortresses, castles, walls, snakes, tunnels and stepped pyramids':'ป้อม ปราสาท กำแพง งู อุโมงค์ และพีระมิดขั้นบันได','The shape keeps turning. Drag sideways to turn it, or up and down to look from above.':'รูปทรงจะหมุนไปเรื่อยๆ ลากซ้ายขวาเพื่อหมุน หรือลากขึ้นลงเพื่อมองจากด้านบน',
+'Count column by column':'นับทีละคอลัมน์','Every cube stands on the floor or on another cube, so a column of 3 hides 2 cubes underneath.':'ลูกบาศก์ทุกลูกวางบนพื้นหรือบนลูกอื่น คอลัมน์สูง 3 จึงมี 2 ลูกซ่อนอยู่ข้างใต้','Small 11+ style buildings: steps, towers and L-shapes':'อาคารเล็กแบบข้อสอบ 11+: บันได หอคอย และรูปตัว L',
 'Checked':'ผ่าน','Folded':'หมอบ','Dealing':'กำลังแจก','chips':'ชิป','folded':'หมอบ','It costs':'ต้องจ่าย','Showdown':'เปิดไพ่',"You're ready!":'พร้อมแล้ว!',"Choose an operator to give up for it. Then you'll draw another card.":'เลือกเครื่องหมายที่จะทิ้งเพื่อแลก แล้วจะได้จั่วไพ่อีกใบ','Build equations':'สร้างสมการ','Best times: ':'เวลาดีที่สุด: ','Play 3×3 again':'เล่น 3×3 อีกครั้ง','Backspace':'Backspace',
 'Clear':'ลบ','+ and − only':'แค่ + และ −','all four signs':'ครบสี่เครื่องหมาย','bigger cages':'กรอบใหญ่ขึ้น','no free squares':'ไม่มีช่องที่ให้ฟรี','Hints:':'คำใบ้:','target':'เป้า','Until one is left':'จนเหลือคนเดียว','Your name':'ชื่อของคุณ','Choose a level':'เลือกระดับ','Name':'ชื่อ','Choose a number':'เลือกตัวเลข',
 'Easy':'ง่าย','Medium':'ปานกลาง','Hard':'ยาก','Expert':'ผู้เชี่ยวชาญ','Junior':'จูเนียร์','Standard':'มาตรฐาน','Advanced':'ขั้นสูง',
@@ -1064,6 +1073,7 @@ const TXT={
 'Race (2 players)':'แข่ง (2 คน)','won no rounds yet':'ยังไม่ชนะสักรอบ','no rounds won yet':'ยังไม่ชนะสักรอบ','Change level':'เปลี่ยนระดับ','Change size':'เปลี่ยนขนาด','Solved!':'สำเร็จ!','Magic!':'มหัศจรรย์!'
 };
 const PAT=[
+[/^(\d+) columns of (\d+): (.+)$/,(m,a,b,c)=>`${a} คอลัมน์ สูง ${b}: ${c}`],[/^1 column of (\d+) = (\d+)$/,(m,a,b)=>`1 คอลัมน์ สูง ${a} = ${b}`],
 [/^(.+) got it first: (\d+) (cubes|rectangles) in ([\d:]+)\. \+1 point!$/,(m,n,a,u,b)=>`${n} ตอบถูกก่อน: ${a} ${u==='cubes'?'ลูก':'รูป'} ใน ${b} +1 คะแนน!`],
 [/^Not (-?\d+)\. (.+) is out for this (?:round|shape), everyone else keep counting!$/,(m,a,n)=>`ไม่ใช่ ${a} ${n} หมดสิทธิ์ข้อนี้ คนอื่นนับต่อ!`],
 [/^Nobody got it this time\. The answer was (\d+) (cubes|rectangles)\.$/,(m,a,u)=>`รอบนี้ไม่มีใครตอบถูก คำตอบคือ ${a} ${u==='cubes'?'ลูก':'รูป'}`],
@@ -1368,7 +1378,7 @@ const PAT=[
   <section class="sky">
     <span class="spark s1" aria-hidden="true">✦</span><span class="spark s2" aria-hidden="true">✦</span><span class="spark s3" aria-hidden="true">✦</span>
     <h1 class="skyh" data-th="เลือกเกม">Pick a game</h1>
-    <div class="cards two">
+    <div class="cards two five">
       <a class="card" href="#grid-games">
         <div class="pic"><div class="mini sud home" aria-hidden="true"><span>5</span><span></span><span>3</span><span></span><span>7</span><span></span><span>9</span><span></span><span>1</span></div></div>
         <div class="cbody"><h2 data-th="เกมตาราง">Grid Games</h2><p data-th="เติมตัวเลขลงในตาราง">fill the grid with numbers</p><span class="play" data-th="เปิด">Open</span></div>
@@ -1384,6 +1394,10 @@ const PAT=[
       <a class="card" href="#card-games">
         <div class="pic"><div class="cmfan" aria-hidden="true"><span class="b">7</span><span class="g">+2</span><span class="p">⇄</span><span class="w"><i></i></span></div></div>
         <div class="cbody"><h2 data-th="เกมไพ่">Card Games</h2><p data-th="เล่นด้วยกันผ่านมือถือ">play together on your phones</p><span class="play" data-th="เปิด">Open</span></div>
+      </a>
+      <a class="card" href="#board-games">
+        <div class="pic"><div class="bgpic" aria-hidden="true"><span>🛺</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="cbody"><h2 data-th="เกมกระดาน">Board Games</h2><p data-th="ซื้อ ขาย และสร้างเมือง">buy, trade and build a city</p><span class="play" data-th="เปิด">Open</span></div>
       </a>
     </div>
     <p class="soonline" data-th="เกมใหม่เร็วๆ นี้ ♡">More games coming soon ♡</p>
@@ -1401,6 +1415,23 @@ const PAT=[
       <div class="card soon" aria-disabled="true">
         <div class="pic"><div class="cmfan dim" aria-hidden="true"><span class="b">?</span><span class="g">?</span><span class="p">?</span></div></div>
         <div class="cbody"><h2 data-th="เร็วๆ นี้">Coming soon</h2><p data-th="มีเกมไพ่ใหม่กำลังมา">More card games are on the way.</p></div>
+      </div>
+    </div>
+      <a class="back catback" href="#" data-th="← หน้าแรก">← Game Room</a>
+  </section>
+</main>
+<main class="hub" id="v-board-games" hidden>
+  <section class="sky">
+    <span class="spark s1" aria-hidden="true">✦</span><span class="spark s2" aria-hidden="true">✦</span><span class="spark s3" aria-hidden="true">✦</span>
+    <h1 class="skyh" data-th="เกมกระดาน">Board Games</h1>
+    <div class="cards two">
+      <a class="card" href="https://krumook.github.io/backoffice/bangkok.html">
+        <div class="pic"><div class="bgpic" aria-hidden="true"><span>🛺</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="cbody"><h2 data-th="เศรษฐีบางกอก">Bangkok Tycoon</h2><p data-th="ซื้อที่ดินทั่วกรุงเทพฯ เก็บค่าเช่า และเป็นเศรษฐี 2–6 คน">Buy places around Bangkok, collect rent and get rich. 2–6 players.</p><span class="play" data-th="เล่น">Play</span></div>
+      </a>
+      <div class="card soon" aria-disabled="true">
+        <div class="pic"><div class="bgpic dim" aria-hidden="true"><span>?</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="cbody"><h2 data-th="เร็วๆ นี้">Coming soon</h2><p data-th="มีเกมกระดานใหม่กำลังมา">More board games are on the way.</p></div>
       </div>
     </div>
       <a class="back catback" href="#" data-th="← หน้าแรก">← Game Room</a>
@@ -1808,8 +1839,8 @@ const PAT=[
     <h2 class="steph">Choose a level</h2>
     <div class="choices three">
       <button class="choice" data-level="easy"><b>Easy</b><span>Boxes, strips and simple stairs</span></button>
-      <button class="choice" data-level="medium"><b>Medium</b><span>Pyramids, towers, stairs, triangles and diagonals</span></button>
-      <button class="choice" data-level="hard"><b>Hard</b><span>Cut-outs, uneven pyramids and diagonal triangle layers</span></button>
+      <button class="choice" data-level="medium"><b>Medium</b><span>Small 11+ style buildings: steps, towers and L-shapes</span></button>
+      <button class="choice" data-level="hard"><b>Hard</b><span>Fortresses, castles, walls, snakes, tunnels and stepped pyramids</span></button>
     </div>
     <button class="linkbtn" id="ccBackMode">← Change player mode</button>
   </section>
@@ -1831,7 +1862,7 @@ const PAT=[
         </div>
       </div>
     </div>
-    <p class="trayhelp">The shape keeps turning. Drag it to turn it yourself.</p>
+    <p class="trayhelp">The shape keeps turning. Drag sideways to turn it, or up and down to look from above.</p>
 
     <div class="buzz" id="ccBuzz" hidden></div>
     <form id="ccForm" class="answer" autocomplete="off">
@@ -2268,7 +2299,7 @@ document.querySelectorAll('.pagebtns[data-first]').forEach(nav=>{
 function route(){
   setMark(MARKS[location.hash]||'Game Room');
   const h=location.hash,game=h==='#magic-square',cubes=h==='#counting-cubes',rects=h==='#counting-rectangles',hilo=h==='#equation-hilo';
-  const VIEWS={'#equation-target':'v-equation-target','#equation-tower':'v-equation-tower','#kenken':'v-kenken','#sudoku':'v-sudoku','#magic-square':'v-magic-square','#counting-cubes':'v-counting-cubes','#counting-rectangles':'v-counting-rects','#equation-hilo':'v-equation-hilo','#grid-games':'v-grid-games','#counting-games':'v-counting-games','#equation-games':'v-equation-games','#card-games':'v-card-games'};
+  const VIEWS={'#equation-target':'v-equation-target','#equation-tower':'v-equation-tower','#kenken':'v-kenken','#sudoku':'v-sudoku','#magic-square':'v-magic-square','#counting-cubes':'v-counting-cubes','#counting-rectangles':'v-counting-rects','#equation-hilo':'v-equation-hilo','#grid-games':'v-grid-games','#counting-games':'v-counting-games','#equation-games':'v-equation-games','#card-games':'v-card-games','#board-games':'v-board-games'};
   const show=VIEWS[h]||'v-home';
   ['v-home',...Object.values(VIEWS)].forEach(id=>{const el=$(id);if(el)el.hidden=id!==show});
   document.querySelectorAll('.topnav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')===(location.hash||'#')&&!a.classList.contains('wordmark')));
@@ -2297,6 +2328,7 @@ const LEVELS={
 };
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let vox=null,elev=.6,ccFam='';
 let mode='single',level='easy',heights=null,W=0,D=0,total=0,tries=0,t0=0,elapsed=0,timer=null,running=false,solved=false,spin=true,active=false,lastId=null,boardLevel='easy';
 
 /* ---------- hub picture ---------- */
@@ -2322,7 +2354,88 @@ function fillHidden(H,w,d){
     }
   }
 }
+// Medium: small 11+ style buildings. A connected floor plan on a 3×3 to 4×4 grid
+// with gaps, columns of 1 to 4 cubes, 6 to 16 cubes in all (L-shapes, steps, towers, U-shapes).
+function cemShape(rnd){
+  const R=(a,b)=>a+Math.floor(rnd()*(b-a+1));
+  for(let a=0;a<5000;a++){
+    const w=R(3,4),d=R(3,4),cells=w*d,H=new Array(cells).fill(0);
+    const want=R(4,Math.min(8,cells-2));
+    let i=R(0,w-1),j=R(0,d-1);H[i*d+j]=1;let n=1,guard=0;
+    while(n<want&&guard++<200){const [di,dj]=[[1,0],[-1,0],[0,1],[0,-1]][R(0,3)],x=i+di,z=j+dj;if(x<0||z<0||x>=w||z>=d)continue;i=x;j=z;if(!H[i*d+j]){H[i*d+j]=1;n++}}
+    if(n<want)continue;
+    // every row and column of the grid is used, so the shape fills its box
+    let full=true;for(let x=0;x<w;x++){let k=0;for(let z=0;z<d;z++)k+=H[x*d+z];if(!k)full=false}for(let z=0;z<d;z++){let k=0;for(let x=0;x<w;x++)k+=H[x*d+z];if(!k)full=false}
+    if(!full)continue;
+    const style=R(0,2);
+    for(let k=0;k<cells;k++)if(H[k]){
+      if(style===0)H[k]=R(1,3);                                   // mixed heights
+      else if(style===1)H[k]=rnd()<.3?R(3,4):1;                   // flat with towers
+      else{const x=Math.floor(k/d),z=k%d;H[k]=Math.max(1,Math.min(4,1+Math.floor((x+z)*R(1,2)/2)+R(0,1)))} // rising steps
+    }
+    const sum=H.reduce((x,y)=>x+y,0),hs=new Set(H.filter(Boolean));
+    if(sum<6||sum>16||hs.size<2)continue;
+    const before=H.join();fillHidden(H,w,d);if(H.join()!==before)continue;
+    return {w,d,H,sum,fam:'cem'};
+  }
+}
+// Hard: bigger buildings with a pattern to spot: castles, walls, snakes, stepped pyramids,
+// courtyards with staircases, and tunnels (cubes over a gap, so these are stored cube by cube).
+function hardShape(rnd){
+  const R=(a,b)=>a+Math.floor(rnd()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
+  const grid=(w,d,f)=>{const H=[];for(let i=0;i<w;i++)for(let j=0;j<d;j++)H.push(Math.max(0,f(i,j)));return H};
+  const F={
+    castle:()=>{const n=R(6,8),h=R(2,4),fl=R(0,1),cren=R(0,1),tow=R(0,2);
+      return {w:n,d:n,H:grid(n,n,(i,j)=>{const edge=i===0||j===0||i===n-1||j===n-1,corner=(i===0||i===n-1)&&(j===0||j===n-1);
+        if(!edge)return fl;let v=h;if(cren&&(i+j)%2===0)v++;if(corner)v+=tow;return v})}},
+    walls:()=>{const n=R(6,8),t=R(1,2),h=R(3,5),u=R(0,1),cren=R(0,1);
+      return {w:n,d:n,H:grid(n,n,(i,j)=>{const wall=i<t||j<t||(u&&j>=n-t);if(!wall)return 0;return h+(cren&&(i+j)%2===0?1:0)})}},
+    snake:()=>{const n=R(7,9),h=R(2,3),H=new Array(n*n).fill(0),tw=[];let side=0,link=null;
+      for(let i=0;i<n;i+=2){let a=side?R(0,2):R(0,1),b=side?n-1-R(0,1):n-1-R(0,2);if(link!=null){a=Math.min(a,link);b=Math.max(b,link)}
+        for(let j=a;j<=b;j++)H[i*n+j]=h;
+        if(i+2<n){link=side?a:b;H[(i+1)*n+link]=h;tw.push(i*n+link,(i+2)*n+link)}
+        side=1-side}
+      tw.forEach(k=>H[k]=h+1);
+      return {w:n,d:n,H}},
+    stepPyramid:()=>{const w=R(5,7),d=R(3,4),b=R(1,2);return {w,d,H:grid(w,d,(i,j)=>b+Math.min(i,w-1-i,d-1-j))}},
+    ziggurat:()=>{const n=R(5,7),b=R(1,2),g=R(1,2);return {w:n,d:n,H:grid(n,n,(i,j)=>b+g*Math.min(i,j,n-1-i,n-1-j))}},
+    courtyard:()=>{const n=R(8,10),f=R(1,2),back=R(2,4),top=R(4,6),stairs=R(0,1),crenel=R(0,1),c0=Math.floor((n-1)/2),c1=Math.ceil((n-1)/2);
+      // mirror-symmetric: left and right walls match, back wall battlements match from both ends, staircase in the centre
+      return {w:n,d:n,H:grid(n,n,(i,j)=>{
+        const jj=Math.min(j,n-1-j);
+        if(jj===0)return f+Math.max(1,top-Math.floor(i/2));              // side walls step down towards you
+        if(i===0)return f+back+(crenel&&jj%2===0?1:0);                   // back wall
+        if(stairs&&(j===c0||j===c1)&&i<top)return f+top-i;              // staircase of towers down the middle
+        return f})}},
+    // like the show's big yellow build: a thick floor, matching stepped side walls, a back wall,
+    // and one or two walls inside that step down towards you
+    // like the show's big yellow build: the diagonal wall is the highest, and the walls along the
+    // edges step down the further they are from the diagonal (so the two halves mirror each other)
+    fortress:()=>{const n=R(7,9),f=R(1,2),top=R(4,6),st=R(1,2),far=R(0,1),cren=R(0,1),gap=R(0,1);
+      return {w:n,d:n,H:grid(n,n,(i,j)=>{
+        const diag=i===j,near=i===0||j===0,farEdge=far&&(i===n-1||j===n-1);
+        if(!(diag||near||farEdge))return f;
+        if(diag&&gap&&i>0&&i<n-1&&i%3===0)return f;                              // a doorway in the diagonal wall
+        let h=top-Math.floor(Math.abs(i-j)/st);
+        if(cren&&!diag&&(i+j)%2===1)h--;                                        // battlements on the edge walls
+        return f+Math.max(1,h)})}},
+    tunnel:()=>{const w=R(4,6),d=R(2,4),h=R(3,5),tw=w>=6?pick([2,3]):2,th=R(2,h-1),t0=Math.floor((w-tw)/2),step=R(0,2),V=[];
+      for(let x=0;x<w;x++)for(let z=0;z<d;z++)for(let y=0;y<h;y++){if(x>=t0&&x<t0+tw&&y<th)continue;V.push([x,y,z])}
+      for(let x=0;x<w;x++){if(x>=t0&&x<t0+tw)continue;for(let z=d;z<d+step;z++)V.push([x,0,z])}
+      return {w,d:d+step,V}}
+  };
+  const names=['fortress','fortress','fortress','fortress','fortress','castle','walls','snake','stepPyramid','ziggurat','courtyard','tunnel','castle','tunnel'];
+  for(let a=0;a<400;a++){
+    const fam=names[R(0,names.length-1)],sh=F[fam]();
+    if(sh.V){const H=new Array(sh.w*sh.d).fill(0);sh.V.forEach(([x,,z])=>H[x*sh.d+z]++);sh.H=H;sh.sum=sh.V.length}
+    else sh.sum=sh.H.reduce((x,y)=>x+y,0);
+    if(sh.sum<20||sh.sum>420)continue;
+    sh.fam=fam;return sh;
+  }
+}
 function makeShape(lv,rnd){
+  if(lv==='medium')return cemShape(rnd);
+  if(lv==='hard')return hardShape(rnd);
   // Levels go by how a shape looks, not how many cubes it has.
   // Bases are always 3×3, 4×4, 5×5 or 10×10 so every layer is easy to count in your head.
   const L=LEVELS[lv],R=(a,b)=>a+Math.floor(rnd()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
@@ -2369,7 +2482,18 @@ function makeShape(lv,rnd){
   return makeShape(lv,rnd);
 }
 // How to count it: by layers, and by taking away from the full box
+function explainVox(V){
+  const top=Math.max(...V.map(v=>v[1]))+1,areas=[];for(let t=0;t<top;t++)areas.push(V.filter(v=>v[1]===t).length);
+  const g=[];areas.forEach(v=>{const l=g[g.length-1];if(l&&l.v===v)l.n++;else g.push({v,n:1})});
+  return {add:g.map(x=>x.n>1?`${x.n} layers of ${x.v}: ${x.n} × ${x.v} = ${x.n*x.v}`:`1 layer of ${x.v} = ${x.v}`),sub:[],total:V.length,simple:true,tunnel:true};
+}
 function explain(w,d,H){
+  if(H.some(h=>!h)){
+    const by={};H.filter(Boolean).forEach(h=>by[h]=(by[h]||0)+1);
+    const add=Object.keys(by).map(Number).sort((a,b)=>b-a).map(h=>by[h]>1?`${by[h]} columns of ${h}: ${by[h]} × ${h} = ${by[h]*h}`:`1 column of ${h} = ${h}`);
+    const total=H.reduce((a,b)=>a+b,0);
+    return {add,sub:[],total,box:0,takeTot:0,simple:true,cols:true};
+  }
   const top=Math.max(...H),base=w*d,areas=[];
   for(let t=1;t<=top;t++)areas.push(H.filter(h=>h>=t).length);
   const groups=(vals)=>{const g=[];vals.forEach(v=>{const l=g[g.length-1];if(l&&l.v===v)l.n++;else g.push({v,n:1})});return g};
@@ -2411,8 +2535,8 @@ function init3D(){
   group=new THREE.Group();scene.add(group);
   const ro=new ResizeObserver(()=>{const r=stage.getBoundingClientRect();if(!r.width)return;renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;fit();draw()});
   ro.observe(stage);
-  stage.addEventListener('pointerdown',e=>{if(!heights||!$('ccReady').hidden||e.target.closest('button'))return;drag={x:e.clientX,y:e.clientY,ry:group.rotation.y};stage.setPointerCapture(e.pointerId);stage.style.cursor='grabbing'});
-  stage.addEventListener('pointermove',e=>{if(drag){group.rotation.y=drag.ry+(e.clientX-drag.x)*.012;draw()}});
+  stage.addEventListener('pointerdown',e=>{if(!heights||!$('ccReady').hidden||e.target.closest('button'))return;drag={x:e.clientX,y:e.clientY,ry:group.rotation.y,el:elev};stage.setPointerCapture(e.pointerId);stage.style.cursor='grabbing'});
+  stage.addEventListener('pointermove',e=>{if(drag){group.rotation.y=drag.ry+(e.clientX-drag.x)*.012;elev=Math.max(.15,Math.min(1.45,drag.el+(e.clientY-drag.y)*.008));fit();draw()}});
   const up=()=>{drag=null;stage.style.cursor=''};
   stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
   return true;
@@ -2444,15 +2568,16 @@ function build(){
   const mats=[mk(P.a),mk(P.a),mk(P.top),mk(P.top),mk(P.b),mk(P.b)];
   const geo=new THREE.BoxGeometry(1,1,1);
   mesh=new THREE.InstancedMesh(geo,mats,total);
-  const m=new THREE.Matrix4();let k=0,maxH=Math.max(...heights);
-  for(let i=0;i<W;i++)for(let j=0;j<D;j++)for(let y=0;y<heights[i*D+j];y++){m.makeTranslation(i-(W-1)/2,y+.5-maxH/2,j-(D-1)/2);mesh.setMatrixAt(k++,m)}
-  group.add(mesh);group.rotation.y=Math.random()*Math.PI*2;
+  const m=new THREE.Matrix4();let k=0,maxH=vox?Math.max(...vox.map(v=>v[1]+1)):Math.max(...heights);
+  if(vox)vox.forEach(([i,y,j])=>{m.makeTranslation(i-(W-1)/2,y+.5-maxH/2,j-(D-1)/2);mesh.setMatrixAt(k++,m)});
+  else for(let i=0;i<W;i++)for(let j=0;j<D;j++)for(let y=0;y<heights[i*D+j];y++){m.makeTranslation(i-(W-1)/2,y+.5-maxH/2,j-(D-1)/2);mesh.setMatrixAt(k++,m)}
+  group.add(mesh);group.rotation.y=vox?(Math.random()<.5?1:-1)*(.35+Math.random()*.3)+(Math.random()<.5?0:Math.PI):Math.random()*Math.PI*2;
   rad=Math.hypot(W/2,D/2,maxH/2);fit();draw();
 }
 function fit(){
   if(!camera)return;
   const vf=camera.fov*Math.PI/180,hf=2*Math.atan(Math.tan(vf/2)*camera.aspect);
-  const dist=rad/Math.sin(Math.min(vf,hf)/2)*1.08,el=.6;
+  const dist=rad/Math.sin(Math.min(vf,hf)/2)*1.08,el=elev;
   camera.position.set(0,Math.sin(el)*dist,Math.cos(el)*dist);camera.lookAt(0,0,0);camera.updateProjectionMatrix();
 }
 function draw(){if(renderer)renderer.render(scene,camera)}
@@ -2474,10 +2599,10 @@ function msg(t,c){$('ccMsg').textContent=t;$('ccMsg').className='msg '+(c||'')}
 let roundDone=false,finished=false;
 function markDone(){if(roundDone)return;roundDone=true;prog[level]=(prog[level]||0)+1;saveProg()}
 function showHow(){
-  const e=explain(W,D,heights),li=a=>a.map(x=>`<li>${x}</li>`).join('');
-  $('ccHow').innerHTML=`<div><h3>Add up the layers</h3><ol>${li(e.add)}</ol><p class="tot">Total = ${e.total}</p></div>`+
+  const e=vox?explainVox(vox):explain(W,D,heights),li=a=>a.map(x=>`<li>${x}</li>`).join('');
+  $('ccHow').innerHTML=`<div><h3>${e.cols?'Count column by column':'Add up the layers'}</h3><ol>${li(e.add)}</ol><p class="tot">Total = ${e.total}</p></div>`+
     (e.simple?'':`<div><h3>Or take away from a full box</h3><ol>${li(e.sub)}</ol><p class="tot">${e.box} − ${e.takeTot} = ${e.total}</p></div>`)+
-    `<p class="note">Layer 1 is the bottom. Each layer's number is how many cubes it has.</p>`;
+    (e.tunnel?`<p class="note">${tr('Count layer by layer from the bottom. The tunnel takes cubes out of the lower layers only.','นับทีละชั้นจากล่างขึ้นบน อุโมงค์ทำให้ชั้นล่างมีลูกบาศก์น้อยลงเท่านั้น')}</p>`:e.cols?`<p class="note">Every cube stands on the floor or on another cube, so a column of 3 hides 2 cubes underneath.</p>`:`<p class="note">Layer 1 is the bottom. Each layer's number is how many cubes it has.</p>`);
   $('ccHow').hidden=false;
 }
 let lastKey='',played={easy:0,medium:0,hard:0};
@@ -2487,7 +2612,7 @@ function freshShape(){
 function newRound(){
   if(mode==='multi'&&ccIdx>=CCPER){ccSummary();return}
   finished=false;locked=new Set();ccWinner=null;
-  const sh=freshShape();W=sh.w;D=sh.d;heights=sh.H;total=sh.sum;roundDone=false;$('ccHow').hidden=true;
+  const sh=freshShape();W=sh.w;D=sh.d;heights=sh.H;total=sh.sum;vox=sh.V||null;ccFam=sh.fam;elev=vox?.3:level==='hard'?.8:.6;roundDone=false;$('ccHow').hidden=true;
   played[level]++;
   $('ccNum').textContent=played[level];$('ccStart').textContent='Show the cubes';
   tries=0;elapsed=0;running=false;solved=false;clearInterval(timer);
@@ -2597,7 +2722,7 @@ function ccSync(){
     st.game=CCNAME;st.seq=ccIdx;ccRoom.send(rp.id,st);
   });
 }
-window.__ccAns=()=>total;
+window.__ccAns=()=>total;window.__ccVox=()=>!!vox;window.__ccFam=()=>ccFam;
 
 /* ---------- scoreboard ---------- */
 function loadScores(){try{return JSON.parse(localStorage.getItem('cc-scores')||'{}')||{}}catch(e){return {}}}
