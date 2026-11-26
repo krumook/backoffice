@@ -91,7 +91,13 @@ input,select{font:600 18px "DM Sans","Noto Sans Thai",sans-serif;min-height:50px
 .sq.bottom .hs{top:3%;left:50%;transform:translateX(-50%)}.sq.top .hs{bottom:3%;left:50%;transform:translateX(-50%)}.sq.left .hs{right:2%;top:50%;transform:translateY(-50%);flex-direction:column}.sq.right .hs{left:2%;top:50%;transform:translateY(-50%);flex-direction:column}
 .sq .hs i{width:.95em;height:.95em;background:#3fa45a;border:1px solid #1f5e31;border-radius:2px}.sq .hs i.h{background:#d63b30;border-color:#8c241d;width:1.6em}
 .sq .tok{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:0;z-index:3;pointer-events:none}
-.sq .tok span{font-size:clamp(14px,1.9vw,26px);line-height:1;filter:drop-shadow(0 2px 1px rgba(0,0,0,.35));margin:-2px}
+.sq .tok .tk{display:inline-grid;place-items:center;width:clamp(20px,2.4vw,34px);height:clamp(20px,2.4vw,34px);border-radius:50%;background:var(--pc);border:2px solid #fff;box-shadow:0 2px 4px rgba(0,0,0,.35);font-size:clamp(12px,1.5vw,20px);line-height:1;margin:-3px}
+.sq .tok .tk.hop{animation:hop .19s ease-out}
+@keyframes hop{0%{transform:translateY(0) scale(1)}50%{transform:translateY(-35%) scale(1.15)}100%{transform:translateY(0) scale(1)}}
+.die.rolling{animation:shake .14s linear infinite}
+@keyframes shake{0%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}100%{transform:rotate(-12deg)}}
+.pl .tk,.me .tk{display:inline-grid;place-items:center;border-radius:50%;background:var(--pc);border:3px solid #fff;box-shadow:0 0 0 2px var(--ink)}
+.pl .tk{width:42px;height:42px;font-size:24px}.me .tk{width:60px;height:60px;font-size:34px}
 .sq.now{box-shadow:inset 0 0 0 3px #4f86cf}
 .center{grid-column:2/11;grid-row:2/11;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(4px,1vw,12px);padding:clamp(8px,1.6vw,22px);background:radial-gradient(ellipse at 50% 30%,#fffdf6,#eaf3e3 70%)}
 .center .wm{font:400 clamp(26px,3.6vw,52px)/1 "BBH Bogle","Mitr",sans-serif;display:flex}
@@ -211,7 +217,7 @@ const STN=SQ.filter(s=>s.type==='stn').map(s=>s.i),UTIL=SQ.filter(s=>s.type==='u
 const sqName=i=>th()?SQ[i].th:SQ[i].en;
 const sqColor=i=>SQ[i].type==='prop'?GROUPS[SQ[i].g].c:SQ[i].type==='stn'?'#5b5b63':SQ[i].type==='util'?'#9aa5b1':'#ddd';
 const START_CASH=150000,PASS_START=20000,JAM_FINE=5000;
-const TOKENS=['🛺','🐘','🛵','🚤','🍜','🥭','🐓','🪷'],TCOL=['#d63b30','#4f86cf','#3fa45a','#e8892f','#ee5f9f','#7d5ba6','#2f9c9c','#a0703c'];
+const TOKENS=['🐘','🐯','🐵','🐢','🦜','🐓','🐱','🐶'],TCOL=['#d63b30','#4f86cf','#3fa45a','#e8892f','#ee5f9f','#7d5ba6','#2f9c9c','#a0703c'];
 
 /* ---------- cards ---------- */
 // fx: move:{to}, money:{v}, each:{v} (+ collect from each, − pay each), back3, jam, free (keep), repairs:{h,ho}, nearStn, nearUtil
@@ -385,7 +391,7 @@ function settleDebt(){
     if(H.step==='move'){H.step='after';moveBy(p,H.pendingMove);land(p)}}
 }
 function nextStepAfterLanding(){const p=cur();return H.dice[0]===H.dice[1]&&!H.noAgain&&p.jail<0&&!p.out?'roll':'after'}
-function goJam(p){p.pos=10;p.jail=0;H.doubles=0;H.noAgain=true;log('jam',{n:p.name})}
+function goJam(p){p.tp=true;p.pos=10;p.jail=0;H.doubles=0;H.noAgain=true;log('jam',{n:p.name})}
 function moveTo(p,to,collect=true){if(collect&&to<p.pos){p.cash+=PASS_START;log('pass',{n:p.name})}p.pos=to}
 function moveBy(p,k){const to=(p.pos+k)%40;if(p.pos+k>=40){p.cash+=PASS_START;log('pass',{n:p.name})}p.pos=to}
 function land(p,mult){
@@ -411,7 +417,7 @@ function drawCard(p,deck){
   if(fx.move!=null){moveTo(p,fx.move);if(fx.move===0){H.step=nextStepAfterLanding();return}land(p);return}
   if(fx.nearStn){let k=p.pos;do{k=(k+1)%40}while(!STN.includes(k));moveTo(p,k);land(p,2);return}
   if(fx.nearUtil){let k=p.pos;do{k=(k+1)%40}while(!UTIL.includes(k));moveTo(p,k);land(p,'util10');return}
-  if(fx.back3){p.pos=(p.pos+37)%40;land(p);return}
+  if(fx.back3){p.tp=true;p.pos=(p.pos+37)%40;land(p);return}
   if(fx.jam){goJam(p);H.step='after';return}
   if(fx.free){p.cards++;return}
   if(fx.money){if(fx.money>0)p.cash+=fx.money;else charge(p,-fx.money,null);return}
@@ -422,7 +428,7 @@ function drawCard(p,deck){
     return}
 }
 function doRoll(p){
-  const d1=die(),d2=die();H.dice=[d1,d2];H.card=null;log('roll',{n:p.name,d1,d2});
+  const d1=die(),d2=die();H.dice=[d1,d2];H.rollId=(H.rollId||0)+1;H.card=null;log('roll',{n:p.name,d1,d2});
   if(p.jail>=0){
     if(d1===d2){p.jail=-1;H.noAgain=true;log('freed',{n:p.name});moveBy(p,d1+d2);land(p);return}
     p.jail++;
@@ -503,7 +509,7 @@ function hostMsg(pid,m){
 function beginGame(){
   H.players=H.players.filter(p=>p.on);
   H.players.forEach((p,k)=>{p.cash=START_CASH;p.pos=0;p.jail=-1;p.cards=0;p.out=false;p.tk=TOKENS[k];p.col=TCOL[k]});
-  H.own={};H.log=[];H.turn=Math.floor(Math.random()*H.players.length);H.step='roll';H.phase='play';H.winner=null;H.trade=null;H.debt=null;H.card=null;H.dice=[0,0];
+  for(const k in SHOWN)delete SHOWN[k];H.own={};H.log=[];H.turn=Math.floor(Math.random()*H.players.length);H.step='roll';H.phase='play';H.winner=null;H.trade=null;H.debt=null;H.card=null;H.dice=[0,0];
   log('start',{n:cur().name});sendAll();
 }
 function view(p){
@@ -535,12 +541,11 @@ function boardHTML(){
   let h='';
   SQ.forEach((sq,i)=>{
     const {r,c,side}=cell(i),corner=i%10===0,o=H.own[i],owner=o&&byId(o.o);
-    const toks=H.players.filter(p=>!p.out&&p.pos===i).map(p=>`<span title="${esc(p.name)}">${p.tk}</span>`).join('');
     const hs=o&&o.h?`<div class="hs">${o.h===5?'<i class="h"></i>':'<i></i>'.repeat(o.h)}</div>`:'';
-    if(corner)h+=`<div class="sq corner${i===now?' now':''}" style="grid-row:${r};grid-column:${c}"><span class="ic">${sq.ic}</span><span class="nm">${esc(sqName(i))}</span><div class="tok">${toks}</div></div>`;
+    if(corner)h+=`<div class="sq corner${i===now?' now':''}" style="grid-row:${r};grid-column:${c}"><span class="ic">${sq.ic}</span><span class="nm">${esc(sqName(i))}</span><div class="tok" data-t="${i}"></div></div>`;
     else h+=`<div class="sq ${side}${o&&o.m?' mort':''}${i===now?' now':''}" style="grid-row:${r};grid-column:${c};--c:${sqColor(i)}">${sq.type==='prop'?'<div class="bd"></div>':''}
       ${sq.type!=='prop'?`<span class="ic">${sq.ic}</span>`:''}<span class="nm">${esc(sqName(i))}</span>${sq.price?`<span class="pr">${money(sq.price)}</span>`:sq.amt?`<span class="pr">${money(sq.amt)}</span>`:''}
-      ${owner?`<span class="own" style="--oc:${owner.col}" title="${esc(L().owned(owner.name))}"></span>`:''}${hs}<div class="tok">${toks}</div></div>`;
+      ${owner?`<span class="own" style="--oc:${owner.col}" title="${esc(L().owned(owner.name))}"></span>`:''}${hs}<div class="tok" data-t="${i}"></div></div>`;
   });
   return h;
 }
@@ -556,7 +561,7 @@ function centerHTML(){
 function sideHTML(){
   const t=L(),url=joinURL(H.code);
   const pl=H.players.map(p=>{const pr=placesOf(p).sort((a,b)=>a-b);
-    return `<div class="pl${H.phase==='play'&&cur()===p?' turn':''}${p.out?' out':''}${p.on?'':' away'}"><span class="tk">${p.tk}</span><div class="who"><b style="color:${p.col}">${esc(p.name)}</b><small>${p.out?t.out:p.jail>=0?'🚦 '+B('in the jam','ติดอยู่'):p.on?'':B('away','หลุด')}${p.cards?' · 🚓×'+p.cards:''}</small><div class="props">${pr.map(i=>`<i class="${H.own[i].m?'m':''}" style="--c:${sqColor(i)}"></i>`).join('')}</div></div><span class="cash">${money(p.cash)}</span></div>`}).join('');
+    return `<div class="pl${H.phase==='play'&&cur()===p?' turn':''}${p.out?' out':''}${p.on?'':' away'}"><span class="tk" style="--pc:${p.col}">${p.tk}</span><div class="who"><b style="color:${p.col}">${esc(p.name)}</b><small>${p.out?t.out:p.jail>=0?'🚦 '+B('in the jam','ติดอยู่'):p.on?'':B('away','หลุด')}${p.cards?' · 🚓×'+p.cards:''}</small><div class="props">${pr.map(i=>`<i class="${H.own[i].m?'m':''}" style="--c:${sqColor(i)}"></i>`).join('')}</div></div><span class="cash">${money(p.cash)}</span></div>`}).join('');
   let btns='';
   if(H.phase==='play'){
     const p=cur();
@@ -586,12 +591,33 @@ function renderHost(){
     if($('tBack'))$('tBack').onclick=()=>go(H.tour-1);if($('tNext'))$('tNext').onclick=()=>go(H.tour+1);if($('tSkip'))$('tSkip').onclick=beginGame;if($('tGo'))$('tGo').onclick=beginGame;return;
   }
   $app.innerHTML=`<div class="game"><div class="board">${boardHTML()}${centerHTML()}</div>${sideHTML()}</div>`;
+  placeTokens();
+  if(H.rollId&&H.rollId!==seenRoll){seenRoll=H.rollId;tumble()}
   if($('hSkip'))$('hSkip').onclick=()=>{log('skipped',{n:cur().name});if(H.step==='debt'){bankrupt(cur())}else endTurn();sendAll()};
   if($('hEnd'))$('hEnd').onclick=e=>{const b=e.currentTarget;if(b.dataset.sure){finish(true);sendAll()}else{b.dataset.sure='1';b.textContent=t.endSure;setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent=t.endNow}},3000)}};
   if($('hNew'))$('hNew').onclick=beginGame;
   if($('hLobby'))$('hLobby').onclick=()=>{H.phase='lobby';H.showTour=false;sendAll()};
 }
 
+/* ---------- tokens hop square by square; dice tumble ---------- */
+const SHOWN={};let seenRoll=0,hopper=null;
+const tokHTML=(p,hop)=>`<span class="tk${hop?' hop':''}" style="--pc:${p.col}" title="${esc(p.name)}">${p.tk}</span>`;
+function placeTokens(){
+  if(!H)return;
+  document.querySelectorAll('.board .tok').forEach(el=>el.innerHTML='');
+  H.players.forEach(p=>{if(p.out)return;if(SHOWN[p.id]==null)SHOWN[p.id]=p.pos;const el=document.querySelector(`.board .tok[data-t="${SHOWN[p.id]}"]`);if(el)el.insertAdjacentHTML('beforeend',tokHTML(p,p.id===hopper))});
+}
+setInterval(()=>{
+  if(!H||H.phase!=='play')return;let moved=false;hopper=null;
+  H.players.forEach(p=>{const s=SHOWN[p.id];if(s==null||s===p.pos){p.tp=false;return}
+    const d=(p.pos-s+40)%40;if(p.tp||d>24){SHOWN[p.id]=p.pos;p.tp=false}else{SHOWN[p.id]=(s+1)%40;hopper=p.id}moved=true});
+  if(moved)placeTokens();
+},190);
+function tumble(){
+  const ds=document.querySelectorAll('.center .die');if(ds.length!==2)return;const fin=H.dice.slice();let k=0;
+  ds.forEach(d=>d.classList.add('rolling'));
+  const iv=setInterval(()=>{k++;ds.forEach((d,j)=>{d.textContent=k<8?1+Math.floor(Math.random()*6):fin[j]});if(k>=8){clearInterval(iv);ds.forEach(d=>d.classList.remove('rolling'))}},70);
+}
 /* ======================= PHONE ======================= */
 let P=null;
 function startPlayer(code){
@@ -664,7 +690,7 @@ function renderPlayer(){
     return `<div class="sheet"><div class="panel"><h2 style="margin-top:0">🤝 ${t.offerFrom(esc(f.name))}</h2><div class="tradecols"><div><h4>${t.youGet}</h4>${li(tr.give)}${tr.gc?`<p><b>${money(tr.gc)}</b></p>`:''}</div><div><h4>${t.youGive}</h4>${li(tr.get)}${tr.tc?`<p><b>${money(tr.tc)}</b></p>`:''}</div></div>
       <div class="row" style="margin-top:12px"><button class="go" id="trYes">${t.accept}</button><button id="trNo">${t.decline}</button></div></div></div>`})():'';
   $app.innerHTML=`<div class="phone">
-    <div class="panel me"><span class="tk">${me.tk}</span><div class="who"><b style="color:${me.col}">${esc(me.name)}</b><small class="muted">${me.cards?t.cards(me.cards):''}</small></div><span class="cash">${money(me.cash)}</span></div>
+    <div class="panel me"><span class="tk" style="--pc:${me.col}">${me.tk}</span><div class="who"><b style="color:${me.col}">${esc(me.name)}</b><small class="muted">${me.cards?t.cards(me.cards):''}</small></div><span class="cash">${money(me.cash)}</span></div>
     <div class="panel status ${myTurn?'yourturn':''}">${st}${S.dice[0]?`<div class="row" style="margin:6px 0"><span class="die">${S.dice[0]}</span><span class="die">${S.dice[1]}</span></div>`:''}<div class="acts">${acts}</div></div>
     <ol class="biglog">${S.log.slice(-3).map(l=>`<li>${esc(logText(l))}</li>`).join('')}</ol>
     <div class="panel"><h3 style="margin:0 0 10px;font:400 22px 'BBH Bogle','Mitr',sans-serif">${t.myPlaces}</h3><div class="mylist">${list}</div></div>
@@ -714,7 +740,7 @@ addEventListener('storage',e=>{if(e.key==='gr-lang'&&e.newValue&&e.newValue!==LA
 document.documentElement.lang=LANG;langBtn.textContent=L().switchTo;
 if(JOIN)startPlayer(JOIN);else renderStart();
 rerender();
-window.__bk={get H(){return H},get P(){return P},setLang,act:(p,m)=>{act(p,m);sendAll()}};
+window.__bk={get SHOWN(){return SHOWN},get H(){return H},get P(){return P},setLang,act:(p,m)=>{act(p,m);sendAll()}};
 }
 </script>
 </body>
