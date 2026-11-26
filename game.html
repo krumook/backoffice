@@ -950,6 +950,13 @@ figure.msdemo figcaption{margin-top:6px;text-align:center;font:400 12px/1.4 "Jet
 .tgpic .tgtarget.tgmini{margin:0;min-width:110px;box-shadow:0 6px 16px rgba(50,70,110,.14)}.tgpic .tgtarget.tgmini b{font-size:46px;padding:10px 16px 12px}
 #tgLock{min-height:48px;padding:0 26px;font-size:14px}
 .tgdemo .tgtarget{width:max-content}
+.cmfan{position:relative;width:170px;height:130px}
+.cmfan span{position:absolute;bottom:0;left:50%;width:66px;height:96px;margin-left:-33px;border-radius:11px;border:3px solid;display:grid;place-items:center;font:800 26px/1 "DM Sans",sans-serif;transform-origin:50% 120%;box-shadow:0 3px 0 rgba(40,40,50,.15)}
+.cmfan .b{background:#dbe7f7;border-color:#4f86cf;color:#2f5f9e;transform:rotate(-24deg)}
+.cmfan .g{background:#d6efdc;border-color:#3fa45a;color:#2c7a3f;transform:rotate(-8deg)}
+.cmfan .p{background:#fcdce9;border-color:#ee5f9f;color:#b83a74;transform:rotate(8deg)}
+.cmfan .w{background:#2f2f33;border-color:#2f2f33;transform:rotate(24deg)}
+.cmfan .w i{width:38px;height:38px;border-radius:50%;background:conic-gradient(#4f86cf 0 25%,#3fa45a 0 50%,#ee5f9f 0 75%,#e8892f 0)}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
@@ -962,7 +969,7 @@ figure.msdemo figcaption{margin-top:6px;text-align:center;font:400 12px/1.4 "Jet
   <section class="sky">
     <span class="spark s1" aria-hidden="true">✦</span><span class="spark s2" aria-hidden="true">✦</span><span class="spark s3" aria-hidden="true">✦</span>
     <h1 class="skyh">Pick a game</h1>
-    <div class="cards three">
+    <div class="cards two">
       <a class="card" href="#grid-games">
         <div class="pic"><div class="mini sud home" aria-hidden="true"><span>5</span><span></span><span>3</span><span></span><span>7</span><span></span><span>9</span><span></span><span>1</span></div></div>
         <div class="cbody"><h2>Grid Games</h2><p>fill the grid with numbers</p><span class="play">Open</span></div>
@@ -974,6 +981,10 @@ figure.msdemo figcaption{margin-top:6px;text-align:center;font:400 12px/1.4 "Jet
       <a class="card" href="#equation-games">
         <div class="pic"><div class="mini hilopic fan" aria-hidden="true"><span class="ecard n s-spade"><b>7</b><i class="ix"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8 7 3 9.5 3 13.6 3 16.3 5.1 18 7.4 18c1.6 0 2.9-.7 3.6-1.8L10 22h4l-1-5.8c.7 1.1 2 1.8 3.6 1.8 2.3 0 4.4-1.7 4.4-4.4C21 9.5 16 7 12 2Z" fill="currentColor"/></svg></i><i class="pip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8 7 3 9.5 3 13.6 3 16.3 5.1 18 7.4 18c1.6 0 2.9-.7 3.6-1.8L10 22h4l-1-5.8c.7 1.1 2 1.8 3.6 1.8 2.3 0 4.4-1.7 4.4-4.4C21 9.5 16 7 12 2Z" fill="currentColor"/><circle cx="9.6" cy="12.5" r="1.05" fill="#fff"/><circle cx="14.4" cy="12.5" r="1.05" fill="#fff"/><path d="M9.8 14.6q2.2 1.8 4.4 0" stroke="#fff" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg></i></span><span class="ecard op">×</span><span class="ecard n s-heart"><b>3</b><i class="ix"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8.2 2 5.3 4.3 3 7.1 3c2 0 3.6 1.1 4.9 2.9C13.3 4.1 14.9 3 16.9 3 19.7 3 22 5.3 22 8.2 22 12 19 15.5 12 21Z" fill="currentColor"/></svg></i><i class="pip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8.2 2 5.3 4.3 3 7.1 3c2 0 3.6 1.1 4.9 2.9C13.3 4.1 14.9 3 16.9 3 19.7 3 22 5.3 22 8.2 22 12 19 15.5 12 21Z" fill="currentColor"/><circle cx="9.6" cy="10" r="1.05" fill="#fff"/><circle cx="14.4" cy="10" r="1.05" fill="#fff"/><path d="M9.8 12.1q2.2 1.8 4.4 0" stroke="#fff" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg></i></span></div></div>
         <div class="cbody"><h2>Equation Games</h2><p>make equation to win the game</p><span class="play">Open</span></div>
+      </a>
+      <a class="card" href="https://krumook.github.io/backoffice/colour-match.html">
+        <div class="pic"><div class="cmfan" aria-hidden="true"><span class="b">7</span><span class="g">+2</span><span class="p">⇄</span><span class="w"><i></i></span></div></div>
+        <div class="cbody"><h2>Card Games</h2><p>play together on your phones</p><span class="play">Open</span></div>
       </a>
     </div>
     <p class="soonline">More games coming soon ♡</p>
